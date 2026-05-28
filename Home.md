@@ -1,15 +1,14 @@
-Welcome to the PS-ProyectoFinal-A8-Documentacion wiki!
-Equipo:
-- Betanzos Rosas Taylor Anthony
-- Borda Espinoza Gabriela Nayely 
-- Ccorimanya Zamata José Luis 
-- Ccoscco Alvis Italo Frankdux 
-- Garcia Valdivia Ronald Pablo
-- Orbegozo Lescano Joshua Gilbert
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Trabajo Final — Pruebas de Software</h1><h2>Equipo: Mariposa Morpho</h2><h3>Integrantes</h3><ul><li><p>Gabriela Nayely Borda Espinoza</p></li><li><p>[Agregar demás integrantes]</p></li></ul><hr><h2>Descripción del Trabajo</h2><p>El presente trabajo corresponde al proyecto final del curso <strong>Pruebas de Software</strong>, cuyo objetivo principal es aplicar distintas estrategias y técnicas de testing sobre un sistema web desarrollado previamente.</p><p>Durante el desarrollo del proyecto se implementarán pruebas enfocadas en validar la calidad, estabilidad y correcto funcionamiento del sistema, utilizando herramientas modernas de testing para aplicaciones frontend y backend.</p><p>El trabajo contempla la aplicación de:</p><ul><li><p>Pruebas unitarias</p></li><li><p>Pruebas de integración</p></li><li><p>Validación de componentes</p></li><li><p>Verificación de formularios</p></li><li><p>Manejo de errores y excepciones</p></li><li><p>Validación de flujos de usuario</p></li><li><p>Evaluación del comportamiento del sistema ante distintos escenarios</p></li></ul><hr><h2>Objetivos</h2><h3>Objetivo General</h3><p>Aplicar técnicas de pruebas de software para verificar el correcto funcionamiento de los diferentes módulos del sistema desarrollado.</p><h3>Objetivos Específicos</h3><ul><li><p>Implementar pruebas unitarias sobre componentes y funcionalidades críticas.</p></li><li><p>Verificar la integración entre frontend y backend.</p></li><li><p>Validar reglas de negocio y formularios.</p></li><li><p>Detectar errores funcionales antes del despliegue.</p></li><li><p>Evaluar la estabilidad y confiabilidad del sistema.</p></li></ul><hr><h2>Tecnologías Utilizadas</h2><h3>Frontend</h3><ul><li><p>React 19</p></li><li><p>TypeScript</p></li><li><p>Vite</p></li><li><p>Tailwind CSS</p></li><li><p>Zustand</p></li><li><p>Axios</p></li><li><p>React Hook Form</p></li><li><p>Recharts</p></li></ul><h3>Backend</h3><ul><li><p>Python 3.11</p></li><li><p>FastAPI</p></li><li><p>SQLite</p></li><li><p>SQLAlchemy</p></li><li><p>JWT</p></li></ul><h3>Herramientas de Testing</h3><ul><li><p>Vitest</p></li><li><p>React Testing Library (RTL)</p></li></ul><hr><h2>Estrategia de Pruebas</h2><p>Las pruebas serán ejecutadas utilizando un enfoque incremental, comenzando por pruebas unitarias sobre componentes individuales y posteriormente pruebas de integración entre módulos y servicios.</p><p>Las pruebas implementadas buscan validar:</p><ul><li><p>Renderizado correcto de componentes.</p></li><li><p>Funcionamiento de autenticación y manejo de sesiones.</p></li><li><p>Validaciones de formularios.</p></li><li><p>Integración con APIs.</p></li><li><p>Manejo de estados globales.</p></li><li><p>Navegación entre módulos.</p></li><li><p>Respuestas ante entradas inválidas.</p></li><li><p>Persistencia de datos y comportamiento esperado del sistema.</p></li></ul><hr><h2>Estado Actual de las Pruebas</h2><p>Actualmente se han implementado y ejecutado correctamente pruebas unitarias sobre diferentes módulos del sistema.</p><h3>Distribución de pruebas</h3>
+Archivo | Cantidad
+-- | --
+smoke.test.tsx | 2
+auth.test.tsx | 7
+dashboard.test.tsx | 7
+patients.test.tsx | 7
+users.test.tsx | 8
 
-Proyecto evaluado:
-RehabACV es una plataforma clínica web diseñada para apoyar la rehabilitación motora de niños y adolescentes que han sufrido un accidente cerebrovascular (ACV). Permite a especialistas configurar, ejecutar y analizar sesiones terapéuticas basadas en videojuego mediante el dispositivo Kinect.
-
-El sistema integra un módulo de juego desarrollado en Unity donde el paciente controla un kayak con el movimiento de su cuerpo. Los datos biométricos capturados por Kinect (centro de masa, inclinación, pitch) se almacenan y visualizan en tiempo real para el especialista.
-
-La plataforma gestiona roles diferenciados para superadministradores, administradores y especialistas, con trazabilidad de auditoría de todas las acciones del sistema.
+<p>Total de pruebas exitosas: 31 ✅</p><hr><h2>Conclusiones Iniciales</h2><p>La implementación de pruebas de software permitió identificar errores tempranos y validar el correcto funcionamiento de los módulos desarrollados. Asimismo, el uso de pruebas automatizadas contribuye a mejorar la mantenibilidad, estabilidad y calidad general del sistema.</p></body></html><!--EndFragment-->
+</body>
+</html>
