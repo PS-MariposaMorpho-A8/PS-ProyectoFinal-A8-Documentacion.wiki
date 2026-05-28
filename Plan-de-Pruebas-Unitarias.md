@@ -10,12 +10,6 @@ Vite | Entorno de desarrollo y testing
 GitHub | Control de versiones
 GitHub Wiki | Documentación de pruebas
 
-<hr><h1>Organización de Archivos de Testing</h1><pre><code class="language-txt">tests/
-├── smoke.test.tsx
-├── auth.test.tsx
-├── dashboard.test.tsx
-├── patients.test.tsx
-└── users.test.tsx
 </code></pre><hr><h1>Resultado Esperado</h1><p>Se espera validar el funcionamiento correcto de los módulos críticos del frontend mediante pruebas automatizadas, reduciendo errores y mejorando la estabilidad general del sistema.</p></body></html><!--EndFragment-->
 </body>
 </html><html>
