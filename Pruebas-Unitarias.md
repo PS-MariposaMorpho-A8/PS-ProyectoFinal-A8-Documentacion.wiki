@@ -1,8 +1,9 @@
 # Pruebas Unitarias de Caja negra de Backend
 asdsa
 
-| Column 1 | Column 2 | Column 3 |
-|----------|----------|----------|
-| Row 1    | Cell 2   | Cell 3   |
-| Row 2    | Cell 5   | Cell 6   |
-| Row 3    | Cell 8   | Cell 9   |
+| Código     | Nombre del Caso de Prueba                             | Descripción                                                                                                                | Entrada                                                                                        | Salida Esperada         | Resultado Esperado                                                                   |
+|------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|-------------------------|--------------------------------------------------------------------------------------|
+| CP-DEP-001 | Obtención de contexto de solicitud con cliente válido | Verificar que el sistema obtenga correctamente la IP y el User-Agent cuando la solicitud contiene información del cliente. | "type": "http", "client": ("127.0.0.1", 12345), "headers": [(b"user-agent", b"pytest-agent")], | Contexto de solicitud.  | La IP almacenada es 127.0.0.1 y el User-Agent es pytest-agent.                       |
+| CP-DEP-002 | Obtención de contexto sin cliente definido            | Verificar que el sistema asigne valores por defecto cuando la solicitud tiene IP, pero no un cliente.                      | "type": "http", "client": None, "headers": [],                                                 | Contexto de solicitud.  | La IP asignada es 0.0.0.0 y el User-Agent es None.                                   |
+| CP-DEP-003 | Rechazo de autenticación sin credenciales             | Verificar que el sistema impida el acceso cuando no se proporciona un token Bearer.                                        | Credenciales nulas (None).                                                                     | Error de autenticación. | Se genera una excepción HTTP 401 indicando que se requiere un token Bearer.          |
+| CP-DEP-004 | Resolución correcta del contexto de autenticación     | Verificar que el sistema utilice el token recibido para construir el contexto de autenticación.                            | Token abc.token.                                                                               | Contexto autenticado.   | El token es enviado al servicio de autenticación y se devuelve el contexto resuelto. |
