@@ -1,4 +1,4 @@
-
+# Sistema de Rehabilitación ACV — Documentación de Pruebas de Software
 
 > **Curso:** Pruebas de Software  
 > **Equipo:** Mariposa Morpho  
