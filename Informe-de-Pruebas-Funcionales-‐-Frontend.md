@@ -1,7 +1,3 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Diseño de Casos de Prueba Funcionales — RehabACV Frontend</h1>
-<h2>Convenciones</h2>
 
 Campo | Descripción
 -- | --
