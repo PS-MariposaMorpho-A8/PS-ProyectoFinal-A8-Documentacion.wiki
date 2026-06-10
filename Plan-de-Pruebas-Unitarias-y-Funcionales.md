@@ -64,25 +64,54 @@ No forman parte del alcance:
 
 ## 2.1 Componentes Bajo Prueba
 
-### Frontend
+### Frontend (React + TypeScript + Vite)
 
-<!-- Los módulos específicos del Frontend serán definidos por el equipo Frontend -->
+Aplicación web con autenticación por roles (Especialista Clínico y Superadministrador). Los módulos bajo prueba son:
 
-### Backend
+| Módulo | Archivos Principales |
+|---|---|
+| Autenticación | `Login.tsx`, `RecoverPassword.tsx`, `ChangePassword.tsx` |
+| Especialista — Dashboard | `SpecDashboard.tsx` |
+| Especialista — Pacientes | `PatientList.tsx`, `PatientProfile.tsx` |
+| Especialista — Sesiones | `SessionConfig.tsx`, `SessionLaunch.tsx`, `SessionResults.tsx` |
+| Superadmin — Dashboard | `AdminDashboard.tsx` |
+| Superadmin — Usuarios | `UserList.tsx` |
+| Superadmin — Auditoría | `GlobalLog.tsx` |
 
-<!-- Los módulos específicos del Backend serán definidos por el equipo Backend -->
+Las pruebas unitarias cubrirán: lógica de componentes, hooks personalizados, servicios de llamadas a API y funciones de validación de formularios.
 
-### Unity
+### Backend (FastAPI + Python + SQLAlchemy + SQLite)
 
-Los siguientes componentes serán sometidos a pruebas unitarias y funcionales:
+API REST con arquitectura en capas (Router → Service → Model/Repository). Los módulos bajo prueba son:
 
-- Gestión de ejercicios terapéuticos.
-- Detección de movimientos mediante Kinect.
-- Sistema de puntuación.
-- Control de progreso del paciente.
-- Gestión de sesiones de rehabilitación.
-- Validación de rangos de movimiento.
-- Eventos de inicio y finalización de ejercicios.
+| Módulo | Descripción |
+|---|---|
+| `app/core/` | Seguridad (hasheo/verificación de contraseñas), utilidades de zona horaria, constantes. |
+| `app/services/auth` | Lógica de autenticación, generación y validación de tokens JWT. |
+| `app/services/users` | Lógica de gestión de usuarios: creación, actualización, desactivación. |
+| `app/services/patients` | CRUD y lógica de expedientes clínicos. |
+| `app/services/sessions` | Programación, progreso y finalización de sesiones. |
+| `app/services/session_templates` | Gestión de plantillas terapéuticas. |
+| `app/services/dashboards` | Cálculo de indicadores estadísticos. |
+| `app/schemas/` | Validaciones de modelos Pydantic. |
+
+Las pruebas unitarias aislarán la lógica de negocio de la base de datos mediante mocks de repositorios.
+
+### Unity (C# — Unity Test Framework)
+
+Cliente de videojuego terapéutico con un único juego de rehabilitación. Dado que no cuenta con pruebas previas, se implementarán desde cero priorizando los scripts de mayor riesgo.
+
+| Módulo | Descripción |
+|---|---|
+| Gestión de ejercicios terapéuticos | Scripts que controlan el flujo y lógica de cada ejercicio. |
+| Detección de movimientos (Kinect) | Procesamiento de eventos de entrada del dispositivo Kinect. |
+| Sistema de puntuación | Funciones de cálculo y actualización de puntaje del paciente. |
+| Control de progreso | Seguimiento del avance del paciente durante la sesión. |
+| Gestión de sesiones | Lógica de inicio, desarrollo y finalización de sesiones de rehabilitación. |
+| Validación de rangos de movimiento | Verificación de que los movimientos capturados se encuentren dentro de los rangos terapéuticos aceptables. |
+| Eventos de ejercicio | Manejo de eventos de inicio y finalización de cada ejercicio. |
+
+Dado que el dispositivo Kinect no está disponible en el entorno de pruebas unitarias, su comportamiento será simulado mediante mocks. Unity requiere configuración manual del Test Runner en cada máquina del equipo.
 
 ## 2.2 Tipos de Prueba
 
@@ -117,11 +146,12 @@ La comunicación entre los integrantes permitirá coordinar actividades, reporta
 ## 3.1 Medios de Comunicación
 
 | Medio | Propósito |
-|---------|-----------|
-| WhatsApp | Comunicación rápida entre integrantes. |
-| Google Meet | Reuniones de coordinación y seguimiento. |
-| GitHub | Gestión de código, incidencias y evidencias. |
-| Google Drive | Almacenamiento de documentación. |
+|---|---|
+| WhatsApp | Comunicación rápida y coordinación diaria entre integrantes. |
+| Google Meet | Reuniones de coordinación, revisión de avance y resolución de bloqueos. |
+| GitHub Issues | Reporte, asignación y seguimiento de defectos encontrados. |
+| GitHub Projects | Seguimiento del estado de tareas en el tablero Scrum. |
+| GitHub Wiki | Publicación de documentación, planes e informes. |
 
 ## 3.2 Reuniones
 
@@ -153,36 +183,74 @@ La severidad de cada riesgo se obtiene mediante la siguiente fórmula:
 
 ## 5.1 Pruebas Unitarias
 
-Las pruebas unitarias serán ejecutadas sobre los componentes desarrollados por cada subgrupo.
+Cada integrante es responsable de las pruebas unitarias del módulo que desarrolla, siguiendo el principio de que **el desarrollador escribe sus propias pruebas** en el ambiente de desarrollo (DEV). El objetivo mínimo de cobertura es **85% por componente** (Frontend, Backend, Unity).
 
-### Frontend
+### Frontend — Vitest + React Testing Library
 
-- Componentes React.
-- Hooks.
-- Servicios.
-- Validaciones.
+**Entorno:** Node.js. Vitest ya configurado en el proyecto (`npm install` es suficiente).
 
-### Backend
+**Comandos:**
+```bash
+npm install
+npm run test          # Ejecutar pruebas
+npm run test:coverage # Reporte de cobertura
+```
 
-- Modelos.
-- Servicios.
-- Controladores.
-- Reglas de negocio.
+**Unidades bajo prueba y técnicas:**
 
-#### Casos de Prueba Unitarios Unity
+| Tipo de Unidad | Técnica | Herramienta |
+|---|---|---|
+| Componentes React | Render + assertions sobre DOM | React Testing Library |
+| Hooks personalizados | `renderHook` + act | React Testing Library |
+| Servicios (llamadas API) | Mock de `fetch`/`axios` | Vitest mocks |
+| Funciones de validación | Prueba de valores de entrada/salida | Vitest |
 
-| ID | Módulo | Caso de Prueba | Entrada | Resultado Esperado |
-|----|---------|---------------|----------|-------------------|
-| UT-U-01 | Ejercicio Terapéutico | Inicializar ejercicio | Datos válidos del ejercicio | El ejercicio se carga correctamente |
-| UT-U-02 | Ejercicio Terapéutico | Finalizar ejercicio | Tiempo completado | Estado = Completado |
-| UT-U-03 | Detección Kinect | Movimiento válido | Coordenadas dentro del rango | Movimiento aceptado |
-| UT-U-04 | Detección Kinect | Movimiento inválido | Coordenadas fuera del rango | Movimiento rechazado |
-| UT-U-05 | Sistema de Puntuación | Sumar puntos | Acierto de ejercicio | Puntaje incrementado |
-| UT-U-06 | Sistema de Puntuación | No sumar puntos | Movimiento incorrecto | Puntaje sin cambios |
-| UT-U-07 | Progreso del Paciente | Actualizar progreso | Ejercicio completado | Progreso incrementado |
-| UT-U-08 | Progreso del Paciente | Guardar progreso | Datos válidos | Registro almacenado |
-| UT-U-09 | Sesión Terapéutica | Iniciar sesión | Paciente válido | Estado = Activa |
-| UT-U-10 | Sesión Terapéutica | Finalizar sesión | Sesión activa | Estado = Finalizada |
+**Criterio de aislamiento:** Todas las llamadas HTTP serán mockeadas. No se realizarán llamadas reales al backend durante las pruebas unitarias.
+
+### Backend — Pytest
+
+**Entorno:** Python. Pytest disponible en `requirements.txt` (`pip install -r requirements.txt`).
+
+**Comandos:**
+```bash
+pip install -r requirements.txt
+pytest                          # Ejecutar pruebas
+pytest --cov=app --cov-report=html  # Reporte de cobertura
+```
+
+**Unidades bajo prueba y técnicas:**
+
+| Tipo de Unidad | Técnica | Herramienta |
+|---|---|---|
+| Servicios (`app/services/`) | Mock de repositorios/BD | `pytest-mock` / `unittest.mock` |
+| Lógica de seguridad (`app/core/`) | Prueba directa de funciones puras | Pytest |
+| Esquemas Pydantic (`app/schemas/`) | Validación de entradas válidas e inválidas | Pytest |
+| Modelos SQLAlchemy | BD en memoria (SQLite) | Pytest + fixtures |
+
+**Criterio de aislamiento:** La base de datos real (`data/app.db`) no será tocada durante las pruebas unitarias. Se usará una BD en memoria o mocks de repositorio según el caso.
+
+> **Nota importante:** Los casos de prueba CP-AUTH, CP-DASH, CP-PAT, CP-TEMP, CP-DEP identificados en el diseño inicial prueban endpoints HTTP completos con base de datos real. Estos se clasifican como **pruebas de integración** y serán documentados en el plan de pruebas de integración correspondiente, no en este plan.
+
+### Unity — Unity Test Framework
+
+**Entorno:** Unity Editor. Configuración manual requerida en cada máquina.
+
+**Pasos de configuración:**
+1. Abrir el proyecto en Unity Editor.
+2. Ir a `Window > General > Test Runner`.
+3. Seleccionar modo `EditMode` para pruebas de lógica pura.
+4. Ejecutar pruebas desde el panel Test Runner.
+
+**Unidades bajo prueba (a confirmar durante diseño):**
+
+| Tipo de Unidad | Modo | Descripción |
+|---|---|---|
+| Scripts de mecánicas de juego | EditMode | Lógica de puntuación, estados del juego. |
+| Procesamiento de eventos de entrada | EditMode | Simulación de eventos sin Kinect real. |
+| Funciones de cálculo de progreso | EditMode | Cálculos de métricas terapéuticas. |
+
+**Estado inicial:** Unity parte desde cero en cobertura de pruebas. Se implementarán casos incrementalmente priorizando los scripts de mayor riesgo clínico o complejidad lógica.
+
 
 ## 5.2 Pruebas Funcionales
 
@@ -223,42 +291,9 @@ Las pruebas se considerarán finalizadas cuando:
 | GitHub | Gestión de incidencias y evidencias. |
 
 ---
+# 6. Personal
 
-# 6. Actividades y Estimados
-
-## 6.1 Planificación de Pruebas
-
-Definición del alcance, estrategia y cronograma de pruebas.
-
-## 6.2 Diseño de Casos de Prueba
-
-Elaboración de casos de prueba unitarios y funcionales.
-
-## 6.3 Configuración del Entorno
-
-Preparación de herramientas y recursos necesarios.
-
-## 6.4 Ejecución de Pruebas
-
-Ejecución de los casos de prueba planificados.
-
-## 6.5 Registro y Seguimiento de Defectos
-
-Documentación y control de defectos encontrados.
-
-## 6.6 Re-testing
-
-Validación de correcciones realizadas.
-
-## 6.7 Informe Final
-
-Consolidación de resultados y cierre del proceso de pruebas.
-
----
-
-# 7. Personal
-
-## 7.1 Organización del Equipo
+## 6.1 Organización del Equipo
 
 ### Líder General del Proyecto
 
@@ -297,7 +332,7 @@ Consolidación de resultados y cierre del proceso de pruebas.
 - Joshua Gilbert Orbegozo Lescano
 - Italo Frankdux Ccoscco Alvis
 
-## 7.2 Responsabilidades
+## 6.2 Responsabilidades
 
 | Rol | Responsabilidad |
 |------|----------------|
@@ -305,7 +340,7 @@ Consolidación de resultados y cierre del proceso de pruebas.
 | Líder de Subgrupo | Coordinar las pruebas de su módulo. |
 | Integrantes | Diseñar, ejecutar y documentar pruebas. |
 
-## 7.3 Matriz RACI
+## 6.3 Matriz RACI
 
 | Actividad | Líder General | Líderes de Subgrupo | Integrantes |
 |------------|---------------|-------------------|-------------|
@@ -321,18 +356,3 @@ Consolidación de resultados y cierre del proceso de pruebas.
 - **A** = Aprobador
 - **C** = Consultado
 - **I** = Informado
-
-## 7.4 Necesidades de Capacitación
-
-Antes del inicio de las pruebas, todos los integrantes deberán familiarizarse con:
-
-- Arquitectura general del sistema.
-- Funcionalidades principales del proyecto.
-- Herramientas de pruebas seleccionadas.
-- Flujo de reporte y seguimiento de defectos.
-
----
-
-# 8. Cronograma
-
-El cronograma detallado de actividades será elaborado por el equipo de pruebas y actualizado periódicamente para realizar el seguimiento del avance, cumplimiento de tareas y ejecución de los ciclos de prueba planificados.
