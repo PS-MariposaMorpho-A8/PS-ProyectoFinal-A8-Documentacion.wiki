@@ -1,5 +1,5 @@
-# Pruebas Unitarias de Caja negra de Backend
-Las pruebas unitarias estaban en una carpeta en específico llamada Test, en total se encontraron 119 pruebas de las cuales se clasificaron para obtener únicamente las pruebas unitarias, se dividieron en módulos:
+# Pruebas Unitarias de Backend
+Las pruebas unitarias estaban en una carpeta en específico llamada Test, las carpetas de esta se clasificaron para obtener únicamente las pruebas unitarias; que en total fueron un total de 44. Estas pruebas se dividieron en los siguientes módulos módulos:
 
 ## 1. Módulo de Bootstrap de Base de Datos
 
