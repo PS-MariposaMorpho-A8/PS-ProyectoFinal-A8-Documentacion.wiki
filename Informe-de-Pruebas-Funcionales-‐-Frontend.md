@@ -1,3 +1,4 @@
+## Convenciones
 
 Campo | Descripción
 -- | --
