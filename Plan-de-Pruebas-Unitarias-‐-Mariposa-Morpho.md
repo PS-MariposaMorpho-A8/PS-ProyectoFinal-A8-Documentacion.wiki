@@ -74,7 +74,15 @@ No forman parte del alcance:
 
 ### Unity
 
-<!-- Los módulos específicos de Unity serán definidos por el equipo Unity -->
+Los siguientes componentes serán sometidos a pruebas unitarias y funcionales:
+
+- Gestión de ejercicios terapéuticos.
+- Detección de movimientos mediante Kinect.
+- Sistema de puntuación.
+- Control de progreso del paciente.
+- Gestión de sesiones de rehabilitación.
+- Validación de rangos de movimiento.
+- Eventos de inicio y finalización de ejercicios.
 
 ## 2.2 Tipos de Prueba
 
@@ -161,11 +169,20 @@ Las pruebas unitarias serán ejecutadas sobre los componentes desarrollados por 
 - Controladores.
 - Reglas de negocio.
 
-### Unity
+#### Casos de Prueba Unitarios Unity
 
-- Scripts.
-- Mecánicas de juego.
-- Procesamiento de eventos.
+| ID | Módulo | Caso de Prueba | Entrada | Resultado Esperado |
+|----|---------|---------------|----------|-------------------|
+| UT-U-01 | Ejercicio Terapéutico | Inicializar ejercicio | Datos válidos del ejercicio | El ejercicio se carga correctamente |
+| UT-U-02 | Ejercicio Terapéutico | Finalizar ejercicio | Tiempo completado | Estado = Completado |
+| UT-U-03 | Detección Kinect | Movimiento válido | Coordenadas dentro del rango | Movimiento aceptado |
+| UT-U-04 | Detección Kinect | Movimiento inválido | Coordenadas fuera del rango | Movimiento rechazado |
+| UT-U-05 | Sistema de Puntuación | Sumar puntos | Acierto de ejercicio | Puntaje incrementado |
+| UT-U-06 | Sistema de Puntuación | No sumar puntos | Movimiento incorrecto | Puntaje sin cambios |
+| UT-U-07 | Progreso del Paciente | Actualizar progreso | Ejercicio completado | Progreso incrementado |
+| UT-U-08 | Progreso del Paciente | Guardar progreso | Datos válidos | Registro almacenado |
+| UT-U-09 | Sesión Terapéutica | Iniciar sesión | Paciente válido | Estado = Activa |
+| UT-U-10 | Sesión Terapéutica | Finalizar sesión | Sesión activa | Estado = Finalizada |
 
 ## 5.2 Pruebas Funcionales
 
