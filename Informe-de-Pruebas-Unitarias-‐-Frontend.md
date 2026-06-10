@@ -117,8 +117,6 @@ El Smoke Test tiene como objetivo verificar que la aplicación pueda inicializar
 ---
 # Cobertura de Pruebas
 
-La cobertura de pruebas representa el porcentaje del código fuente que es ejecutado durante la ejecución de la suite de pruebas automatizadas. Esta métrica permite identificar componentes que han sido validados mediante pruebas unitarias y detectar áreas que requieren una mayor verificación.
-
 En el proyecto RehabACV, las pruebas unitarias se enfocan en los módulos críticos de la aplicación, incluyendo autenticación, dashboard, gestión de pacientes, gestión de sesiones, gestión de usuarios e inicialización general del sistema. La cobertura obtenida permite evaluar el nivel de confianza sobre el correcto funcionamiento de las funcionalidades principales y minimizar la probabilidad de regresiones durante futuras modificaciones del sistema.
 
 La cobertura es medida utilizando Vitest y su integración con V8 Coverage, generando reportes detallados sobre:
@@ -129,9 +127,8 @@ La cobertura es medida utilizando Vitest y su integración con V8 Coverage, gene
 - Cobertura de sentencias (Statements)
 
 Estas métricas permiten determinar qué partes del sistema han sido ejercitadas por la suite de pruebas y facilitan la toma de decisiones para la incorporación de nuevos casos de prueba.
+![Covertura de pruebas](url)
 ---
-
-
 
 **Conclusión:**  
 El módulo de autenticación superó satisfactoriamente todos los casos de prueba definidos, garantizando el correcto funcionamiento de los procesos de autenticación, validación de credenciales y gestión de roles.
