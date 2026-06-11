@@ -50,12 +50,12 @@
 | **Pasos** | 1. Con sesión activa en `/admin/dashboard`, presionar F5. 2. Observar si el sistema solicita login nuevamente o mantiene la sesión. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El sistema mantiene la sesión activa y muestra el dashboard sin solicitar nuevas credenciales. |
-| **Resultado real** | El sistema mantiene la sesión activa, no obstante muestra un error al redirigir al dashboard. |
-| **Estado** | ❌ FAIL |
+| **Resultado real** | El sistema mantiene la sesión activa y muestra el dashboard sin solicitar nuevas credenciales. |
+| **Estado** | ✅ PASS|
 
 **Evidencia:**
 
-<img src="https://github.com/user-attachments/assets/a9b9dd13-dccd-4a6f-843e-712c2d94a322" width="600"/>
+<img src="https://github.com/user-attachments/assets/2c996d83-4817-43ae-84cb-67a449611cdd" width="600"/>
 
 ---
 
@@ -69,12 +69,12 @@
 | **Pasos** | 1. Localizar la opción de cerrar sesión. 2. Ejecutar el logout. 3. Intentar navegar de vuelta a `/admin/dashboard` manualmente. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El sistema cierra la sesión y redirige a `/login`. Al intentar acceder al dashboard sin sesión, redirige nuevamente a `/login`. |
-| **Resultado real** | El sistema cierra la sesión y redirige a `/login`. Al intentar acceder al dashboard se muestra una página de error 404. |
-| **Estado** | ❌ FAIL |
+| **Resultado real** | El sistema cierra la sesión y redirige a `/login`. Al intentar acceder al dashboard sin sesión, redirige nuevamente a `/login`.  |
+| **Estado** | ✅ PASS |
 
 **Evidencia:**
 
-<img src="https://github.com/user-attachments/assets/d12e5451-01bd-4fe8-bb6c-df7b83dc319e" width="600"/>
+<img src="https://github.com/user-attachments/assets/4ed0a0d1-9e35-41b2-a616-babc9d342769" width="600"/>
 
 ---
 
@@ -223,12 +223,12 @@
 | **Pasos** | 1. Sin iniciar sesión, ingresar directamente `/admin/dashboard` en el navegador. |
 | **Datos de entrada** | URL: `/admin/dashboard` |
 | **Resultado esperado** | Redirige automáticamente a `/login`. No se muestra contenido del dashboard. |
-| **Resultado real** | El sistema muestra una página de error 404. |
-| **Estado** | ❌ FAIL |
+| **Resultado real** |Redirige automáticamente a `/login`. No se muestra contenido del dashboard.|
+| **Estado** | ✅ PASS |
 
 **Evidencia:**
 
-<img src="https://github.com/user-attachments/assets/f4faeaf5-1e14-4e59-b436-d45bfa67bc36" width="600"/>
+<img src="https://github.com/user-attachments/assets/7d0bbac5-682b-4c77-a4fd-e7f0e3fc6bac" width="600"/>
 
 ---
 
@@ -242,12 +242,12 @@
 | **Pasos** | 1. Con sesión de superadmin activa, ingresar manualmente `/specialist/dashboard`. |
 | **Datos de entrada** | URL: `/specialist/dashboard` |
 | **Resultado esperado** | Redirige a `/admin/dashboard` con mensaje "No tienes permisos para acceder a esta sección." |
-| **Resultado real** | Se redirige a una página de error. |
-| **Estado** | ❌ FAIL |
+| **Resultado real** | Redirige a `/admin/dashboard` con mensaje "No tienes permisos para acceder a esta sección."  |
+| **Estado** | ✅ PASS |
 
 **Evidencia:**
 
-<img src="https://github.com/user-attachments/assets/4d0085d2-bb42-4201-8302-84af21de8489" width="600"/>
+<img src="https://github.com/user-attachments/assets/7ef01dbd-cc37-4477-895e-685087faf69c" width="600"/>
 
 ---
 
@@ -261,14 +261,13 @@
 | **Pasos** | 1. Con sesión activa, ingresar manualmente `/admin/users`. 2. Luego ingresar `/admin/logs`. |
 | **Datos de entrada** | URLs: `/admin/users`, `/admin/logs` |
 | **Resultado esperado** | Ambas rutas cargan correctamente sin errores de acceso. |
-| **Resultado real** | Se redirige a una página de error en ambas rutas. |
-| **Estado** | ❌ FAIL |
+| **Resultado real** |Ambas rutas cargan correctamente sin errores de acceso. |
+| **Estado** | ✅ PASS  |
 
 **Evidencia:**
 
-<img src="https://github.com/user-attachments/assets/74a18455-f4c1-4e96-89a7-e45f7aa92849" width="600"/>
+<img src="https://github.com/user-attachments/assets/aedd3518-1918-48ee-9b3d-2bae88ae7b14" width="600"/>
 
-<img src="https://github.com/user-attachments/assets/e459c291-09a1-427f-8793-9ef062d410cc" width="600"/>
 
 ---
 
