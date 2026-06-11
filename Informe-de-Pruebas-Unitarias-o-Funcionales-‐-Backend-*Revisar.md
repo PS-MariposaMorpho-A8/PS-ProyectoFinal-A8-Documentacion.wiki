@@ -157,7 +157,7 @@ Este módulo se encarga del manejo completo de la información de los pacientes.
 | PF-BACK-24 | Consistencia de estado e indicador de actividad | Verificar que el estado del paciente y el indicador de actividad sean consistentes y que solo se acepten estados válidos.            | Actualización con status="active" e is_active=False, y estado inválido "unknown".          | Error de validación.                | El sistema genera HTTP 422 cuando los datos son inconsistentes o el estado no es válido. | PASS   |
 | PF-BACK-25 | Archivado de paciente previamente archivado     | Verificar el comportamiento al intentar archivar un paciente que ya se encuentra archivado.                                          | Paciente archivado previamente.                                                            | Confirmación del estado archivado.  | El sistema mantiene el estado "archived" sin generar errores.                            | PASS   |
 
-## 5. Módulo de Gestión de Sesiones
+## 4. Módulo de Gestión de Sesiones
 
 Este módulo se encarga de todo el flujo de una sesión terapéutica, desde su creación e inicio hasta su finalización o cancelación. Durante la sesión se registran datos clínicos, información proveniente de dispositivos como Kinect, notas del especialista y resúmenes finales, asegurando un seguimiento completo del proceso terapéutico.
 
@@ -174,7 +174,7 @@ Este módulo se encarga de todo el flujo de una sesión terapéutica, desde su c
 | PF-BACK-34 | Limpieza interna de sesiones y filtrado de registros | Verificar la limpieza de sesiones en ejecución y la consulta interna de registros con filtros.                                   | Sesión activa y filtros de búsqueda de registros.                                                | Lista de registros filtrados.                                                  | El sistema libera correctamente las sesiones activas y devuelve los registros esperados.        | PASS   |
 | PF-BACK-35 | Aplicación de objetos adicionales en SQLite          | Verificar que la función apply_sqlite_extras() cree correctamente las vistas e índices adicionales requeridos por la aplicación. | Base de datos SQLite en memoria con esquema inicial creado y ejecución de apply_sqlite_extras(). | Existencia de la vista v_sessions_summary y del índice uq_sessions_single_run. | Los objetos adicionales son creados correctamente y pueden ser consultados desde sqlite_master. | PASS   |
 
-## 6. Módulo de Integración Unity Runtime
+## 5. Módulo de Integración Unity Runtime
 
 Este módulo se encarga de la comunicación en tiempo real entre el sistema y el entorno de Unity. Gestiona el lanzamiento de Unity, la sincronización de datos de la sesión con la aplicación y el monitoreo del estado de ejecución.
 
@@ -184,7 +184,7 @@ Este módulo se encarga de la comunicación en tiempo real entre el sistema y el
 | PF-BACK-37 | Propagación de error al consultar estado Unity | Verificar que los errores de autorización se propaguen correctamente al consultar el estado de Unity.                 | Solicitud de estado de Unity sin permisos suficientes.                             | Mensaje de error.      | HTTP 403. Se devuelve el mensaje "Sin permisos para esta sesión".             | PASS   |
 | PF-BACK-38 | Inicio de Unity deshabilitado                  | Verificar que el sistema impida iniciar Unity cuando la funcionalidad se encuentra deshabilitada en la configuración. | Usuario administrador, sesión válida y parámetro UNITY_DEV_LAUNCH_ENABLED = False. | Error de autorización. | Se genera una excepción HTTP con código 403 Forbidden y Unity no es iniciado. | PASS   |
 
-## 9. Módulo de Gestión de Usuarios y Auditoría
+## 6. Módulo de Gestión de Usuarios y Auditoría
 
 Este módulo se encarga de la administración completa de los usuarios del sistema y del registro de sus actividades. Permite crear, modificar, activar o desactivar cuentas, así como generar contraseñas y consultar información de auditoría.
 
