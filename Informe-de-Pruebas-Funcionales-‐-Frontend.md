@@ -1406,8 +1406,8 @@
 
 | Módulo | FUNC | NEG | VAL | Total | PASS | FAIL |
 |---|---|---|---|---|---|---|
-| Autenticación | 4 | 5 | 1 | **10** | 8 | 2 |
-| Control de Acceso | 3 | — | — | **3** | 0 | 3 |
+| Autenticación | 4 | 5 | 1 | **10** | 10 | 0 |
+| Control de Acceso | 3 | — | — | **3** | 3 | 0 |
 | Dashboard Superadmin | 3 | — | — | **3** | 3 | 0 |
 | Gestión de Usuarios | 7 | 4 | 1 | **12** | 7 | 5 |
 | Trazabilidad | 8 | 1 | — | **9** | 4 | 5 |
@@ -1416,6 +1416,6 @@
 | Gestión de Pacientes | 9 | 3 | — | **12** | 11 | 1 |
 | Configuración de Sesión | 5 | 2 | — | **7** | 3 | 4 |
 | Mi Cuenta | 3 | 2 | 1 | **6** | 4 | 2 |
-| **TOTAL** | **48** | **20** | **3** | **71** | **49** | **22** |
+| **TOTAL** | **48** | **20** | **3** | **71** | **54** | **17** |
 
 ---
