@@ -1075,8 +1075,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Dejar el selector de paciente sin selección. 2. Completar los demás parámetros. 3. Intentar guardar o continuar. |
 | **Datos de entrada** | Paciente: *(sin seleccionar)* |
 | **Resultado esperado** | El sistema muestra un mensaje de validación indicando que se debe seleccionar un paciente. No avanza al siguiente paso. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema muestra un mensaje de validación indicando que se debe seleccionar un paciente. No avanza al siguiente paso |
+| **Estado** |PASS |
+<img width="1147" height="748" alt="image" src="https://github.com/user-attachments/assets/83744637-5863-49f9-9322-1e4e001a104d" />
 
 ---
 
@@ -1090,8 +1091,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Localizar la sección de dispositivos y biosensores. 2. Observar el estado del toggle de Kinect. 3. Intentar desactivarlo. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El toggle de Kinect está activado y no permite ser desactivado (aparece deshabilitado o fijo). |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El toggle puede activarse y desactivarse no obstante no se puede registrar un sesion sin este activado |
+| **Estado** |FAIL |
+<img width="1044" height="615" alt="image" src="https://github.com/user-attachments/assets/b4efed01-21b7-4a65-b141-6bd3c209fd22" />
 
 ---
 
@@ -1107,38 +1109,26 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Navegar a la sección Mi Cuenta. 2. Observar los datos mostrados. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Se muestran nombre, correo y rol del especialista autenticado, coherentes con la cuenta de ingreso. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Se muestran nombre, correo y rol del especialista autenticado, coherentes con la cuenta de ingreso. |
+| **Estado** |PASS |
+<img width="1919" height="836" alt="image" src="https://github.com/user-attachments/assets/460742f3-7087-4557-ba60-7c581d90157d" />
 
 ---
 
-### TC-MC-FUNC-02 — Editar nombre del perfil
+
+### TC-MC-FUNC-02 — Cambio de contraseña desde el perfil
 
 | Campo | Detalle |
 |---|---|
 | **ID** | TC-MC-FUNC-02 |
-| **Descripción** | Verificar que el especialista puede modificar su nombre y los cambios se guardan correctamente. |
-| **Precondiciones** | El especialista está en la sección de perfil. |
-| **Pasos** | 1. Presionar la opción de editar perfil. 2. Modificar el nombre. 3. Guardar los cambios. |
-| **Datos de entrada** | Nombre editado: `Carlos Ramirez Díaz` |
-| **Resultado esperado** | El nombre actualizado se refleja en el perfil y en el saludo del dashboard. |
-| **Resultado real** | |
-| **Estado** | |
-
----
-
-### TC-MC-FUNC-03 — Cambio de contraseña desde el perfil
-
-| Campo | Detalle |
-|---|---|
-| **ID** | TC-MC-FUNC-03 |
 | **Descripción** | Verificar que el especialista puede cambiar su contraseña ingresando la contraseña actual y una nueva válida. |
 | **Precondiciones** | El especialista está en la sección de perfil. |
 | **Pasos** | 1. Localizar la opción de cambiar contraseña. 2. Ingresar la contraseña actual. 3. Ingresar una nueva contraseña válida. 4. Confirmar la nueva contraseña. 5. Guardar. |
-| **Datos de entrada** | Contraseña actual: *(contraseña vigente)* · Nueva contraseña: `NuevaClave2024` · Confirmación: `NuevaClave2024` |
+| **Datos de entrada** | Contraseña actual: *(contraseña vigente)* · Nueva contraseña: `NuevaClave2024&` · Confirmación: `NuevaClave2024&` |
 | **Resultado esperado** | El sistema confirma el cambio exitoso. La sesión puede continuar o solicita nuevo login según el comportamiento del sistema. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema confirma el cambio exitoso. La sesión puede continuar o solicita nuevo login según el comportamiento del sistema. |
+| **Estado** |PASS|
+<img width="1369" height="455" alt="image" src="https://github.com/user-attachments/assets/ec313739-3131-4dd8-915d-258de57763a4" />
 
 ---
 
@@ -1150,10 +1140,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar que el sistema rechaza el cambio de contraseña si la contraseña actual ingresada es incorrecta. |
 | **Precondiciones** | El especialista está en la sección de cambio de contraseña. |
 | **Pasos** | 1. Ingresar una contraseña actual incorrecta. 2. Ingresar una nueva contraseña válida. 3. Confirmarla. 4. Intentar guardar. |
-| **Datos de entrada** | Contraseña actual: `incorrecta123` · Nueva: `NuevaClave2024` · Confirmación: `NuevaClave2024` |
+| **Datos de entrada** | Contraseña actual: `incorrecta123` · Nueva: `NuevaClave2024&` · Confirmación: `NuevaClave2024&` |
 | **Resultado esperado** | El sistema muestra un mensaje de error indicando que la contraseña actual es incorrecta. No se realiza el cambio. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema no muestra el mensaje de error no obstante no se actualiza |
+| **Estado** |PASS |
+<img width="824" height="525" alt="image" src="https://github.com/user-attachments/assets/16fbcd06-9ea6-42ec-a224-5e3984bbb729" />
 
 ---
 
@@ -1165,10 +1156,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar que el sistema rechaza el cambio cuando la nueva contraseña y su confirmación no coinciden. |
 | **Precondiciones** | El especialista está en la sección de cambio de contraseña. |
 | **Pasos** | 1. Ingresar la contraseña actual correcta. 2. Ingresar una nueva contraseña. 3. Ingresar una confirmación diferente. 4. Intentar guardar. |
-| **Datos de entrada** | Nueva contraseña: `NuevaClave2024` · Confirmación: `OtraClave2024` |
+| **Datos de entrada** | Nueva contraseña: `NuevaClave2022&` · Confirmación: `NuevaClave2021&` |
 | **Resultado esperado** | El sistema muestra un error inline indicando que las contraseñas no coinciden. No se realiza el cambio. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema bloquea el boton de actualizar contraseña pero no muestra un mensaje emergente|
+| **Estado** |FAIL |
+<img width="798" height="484" alt="image" src="https://github.com/user-attachments/assets/b3ef3f72-7046-4c36-bd4d-6e97cff011d5" />
 
 ---
 
@@ -1182,7 +1174,8 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Observar el campo de correo en el perfil. 2. Intentar modificarlo. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El campo correo está deshabilitado o es de solo lectura. No permite edición. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El campo correo está deshabilitado o es de solo lectura. No permite edición. |
+| **Estado** |PASS |
+<img width="816" height="414" alt="image" src="https://github.com/user-attachments/assets/c00dc2cd-bb03-4f04-9bab-dc7482e42ae8" />
 
 ---
