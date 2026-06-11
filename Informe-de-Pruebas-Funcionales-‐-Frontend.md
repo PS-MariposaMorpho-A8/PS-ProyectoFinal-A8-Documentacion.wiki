@@ -995,8 +995,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Navegar a `/specialist/sessions/config`. 2. Observar las secciones del formulario. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El formulario carga con las secciones: Selección de paciente, Parámetros de sesión (sliders), Dispositivos y planificación. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El formulario carga con las secciones: Selección de paciente, Parámetros de sesión (sliders), Dispositivos y planificación.  |
+| **Estado** |PASS |
+<img width="1275" height="958" alt="image" src="https://github.com/user-attachments/assets/e6ebab9f-d06e-4b82-aa07-2f63f4e65575" />
 
 ---
 
@@ -1010,8 +1011,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Abrir el selector de paciente. 2. Revisar los pacientes disponibles. 3. Buscar si aparece algún paciente archivado. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Solo aparecen pacientes con estado activo. Los pacientes archivados no están disponibles para selección. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Aparece un paciente con estado archivado |
+| **Estado** |FAIL |
+<img width="529" height="228" alt="image" src="https://github.com/user-attachments/assets/ef98d085-3ee4-4f33-aba4-086514acfdf9" />
 
 ---
 
@@ -1025,8 +1027,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Ajustar el slider de Velocidad del río. 2. Ajustar el slider de Rocas. 3. Ajustar el slider de Monedas. 4. Ajustar el slider de Duración. 5. Ajustar el slider de Sensibilidad. 6. Verificar que cada valor se actualiza visualmente. |
 | **Datos de entrada** | Velocidad: `2.0` · Rocas: `20` · Monedas: `35` · Duración: `300s` · Sensibilidad: `7` |
 | **Resultado esperado** | Cada slider acepta el valor dentro de su rango y lo muestra actualizado. Ningún slider permite valores fuera de su rango. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Cada slider acepta el valor dentro de su rango y lo muestra actualizado. Ningún slider permite valores fuera de su rango. |
+| **Estado** |PASS |
+<img width="567" height="631" alt="image" src="https://github.com/user-attachments/assets/dde83a3c-f030-4642-9f16-660b235aaa72" />
 
 ---
 
@@ -1040,8 +1043,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Configurar los parámetros deseados. 2. Presionar "Guardar como plantilla". 3. Ingresar un nombre para la plantilla. 4. Confirmar. |
 | **Datos de entrada** | Nombre de plantilla: `Sesión inicial estándar` |
 | **Resultado esperado** | La plantilla queda guardada y aparece disponible en el selector de plantillas del formulario. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |La plantila no queda guardada boton no hace nada |
+| **Estado** |FAIL |
+<img width="515" height="304" alt="image" src="https://github.com/user-attachments/assets/0d7f09a1-afb6-4d6e-9bfc-e0da1eb66282" />
 
 ---
 
@@ -1055,8 +1059,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Abrir el selector de plantillas en la cabecera del formulario. 2. Seleccionar una plantilla existente. 3. Verificar que los sliders se actualizan. |
 | **Datos de entrada** | Plantilla: `Sesión inicial estándar` |
 | **Resultado esperado** | Todos los parámetros del formulario (velocidad, rocas, monedas, duración, sensibilidad) se actualizan con los valores de la plantilla seleccionada. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Al no poder registrar plantillas no se pueden acceder a estas y no hay un apartado paraestas|
+| **Estado** |FAIL |
+<img width="1919" height="861" alt="image" src="https://github.com/user-attachments/assets/18d5c48f-26d1-4344-9a3b-bf16ee6610cb" />
 
 ---
 
