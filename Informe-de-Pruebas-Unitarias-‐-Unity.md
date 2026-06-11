@@ -105,10 +105,8 @@ Fuente: Unity Code Coverage + ReportGenerator.
 
 ## Herramientas Utilizadas
 
-- Unity Test Framework (UTF)
-- NUnit
 - Unity Code Coverage
-- Unity 6000.3.6f1
+- Unity 6000.3.8f1
 
 ## Conclusión
 
