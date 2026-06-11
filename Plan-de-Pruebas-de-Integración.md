@@ -1,7 +1,7 @@
 Asignado a Jose, Joshua y Ronald
 
 # Plan de Integración de Backend
-En backend se relacionan varias partes del programa, se distribuyeron según qué partes del relacionan:
+En backend se relacionan varias partes del programa, se organizó el plan de pruebas de integración encontrados según qué partes relacionan.
 
 ## 1. Autenticación + sesiones + BD
 
