@@ -108,3 +108,6 @@ Tiene la responsabilidad de proporcionar información y servicios comunes que lo
 | PU-BACK-43 | Verificar la extracción correcta de IP y User-Agent desde una petición HTTP.             | Request con IP 127.0.0.1 y User-Agent pytest-agent. | Retorna un contexto con ip_address="127.0.0.1" y user_agent="pytest-agent". |
 | PU-BACK-44 | Verificar la asignación de valores por defecto cuando no existe información del cliente. | Request sin cliente y sin cabeceras.                | Retorna un contexto con ip_address="0.0.0.0" y user_agent=None.             |
 
+## Alcance de las pruebas
+
+<img width="806" height="431" alt="image" src="https://github.com/user-attachments/assets/2846a8be-8b71-4e0d-8948-0254f711e407" />
