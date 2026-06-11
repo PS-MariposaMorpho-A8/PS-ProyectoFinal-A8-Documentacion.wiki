@@ -209,10 +209,24 @@ La cobertura es medida utilizando Vitest y su integración con V8 Coverage, gene
 - Cobertura de funciones (Functions)
 - Cobertura de ramas condicionales (Branches)
 - Cobertura de sentencias (Statements)
+<p align="center">
+  <img width="800" height="400" src="https://github.com/user-attachments/assets/3031d079-80e3-4dad-98ee-d4f2426c5860" />
+  <br>
+  <b>Figura 1:</b> Dashboard de pruebas en Vitest
+</p>
 
-![Cobertura de pruebas](./images/cobertura-pruebas.png)
+<br>
 
----
+<p align="center">
+  <img width="800" height="400" src="https://github.com/user-attachments/assets/380cfd02-27bc-470a-b4c5-e850f137a237" />
+  <br>
+  <b>Figura 2:</b> Cobertura de pruebas
+</p>
+
+
+***
 
 **Conclusión:**  
-El módulo de autenticación superó satisfactoriamente todos los casos de prueba definidos, garantizando el correcto funcionamiento de los procesos de autenticación, validación de credenciales y gestión de roles.
+El proceso de pruebas realizado permitió validar de manera integral el correcto funcionamiento de los distintos módulos del sistema, abarcando desde la capa de interfaz (frontend), la gestión de rutas y autenticación, hasta la capa de acceso a datos (API Layer) tanto en modo simulado(mock) como en servicios reales. Los casos de prueba ejecutados cubren escenarios positivos y negativos, lo que asegura un comportamiento consistente frente a diferentes condiciones de uso.
+
+En general, los resultados obtenidos evidencian que el sistema responde adecuadamente a las operaciones principales, con un coverage mayor a 70% en la mayoria de modulos.
