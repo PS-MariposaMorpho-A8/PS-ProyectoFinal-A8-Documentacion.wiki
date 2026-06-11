@@ -100,7 +100,7 @@
 | Métodos totales | 372 |
 | Cobertura de métodos | 100 % |
 
-<img width="1040" height="746" alt="Coverage unity" src="https://github.com/user-attachments/assets/e2d35235-f7f0-4566-8ef2-31a93f3a6a81" />
+<img width="1040" height="500" alt="Coverage unity" src="https://github.com/user-attachments/assets/e2d35235-f7f0-4566-8ef2-31a93f3a6a81" />
 
 
 Fuente: Unity Code Coverage + ReportGenerator.
