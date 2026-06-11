@@ -1,4 +1,3 @@
-# Diseño de Casos de Prueba Funcionales — RehabACV Frontend
 
 ## Convenciones
 
