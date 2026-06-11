@@ -630,3 +630,554 @@ Estado | PASS / FAIL / BLOQUEADO
 
 ---
 
+## 6. Primer Login — Cambio de Contraseña Temporal
+
+### TC-PL-FUNC-01 — Modal de cambio de contraseña al primer ingreso
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-PL-FUNC-01 |
+| **Descripción** | Verificar que al iniciar sesión con una cuenta recién creada el sistema muestra automáticamente el modal de cambio de contraseña temporal. |
+| **Precondiciones** | Existe una cuenta de especialista recién creada que nunca ha iniciado sesión. |
+| **Pasos** | 1. Iniciar sesión con las credenciales de la cuenta recién creada. 2. Observar si aparece un modal o pantalla de cambio de contraseña. |
+| **Datos de entrada** | Credenciales de cuenta nueva con contraseña temporal. |
+| **Resultado esperado** | El sistema muestra automáticamente el modal `FirstLoginModal` solicitando el cambio de contraseña antes de acceder al dashboard. |
+| **Resultado real** |El sistema muestra automáticamente el modal `FirstLoginModal` solicitando el cambio de contraseña antes de acceder al dashboard. |
+| **Estado** |PASS |
+<img width="546" height="649" alt="image" src="https://github.com/user-attachments/assets/1565795f-e7d6-4e1a-8fcf-4c949e543f0f" />
+
+---
+
+### TC-PL-FUNC-02 — Cambio exitoso de contraseña temporal
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-PL-FUNC-02 |
+| **Descripción** | Verificar que el especialista puede cambiar la contraseña temporal por una nueva válida y acceder al dashboard. |
+| **Precondiciones** | El modal de cambio de contraseña está visible tras el primer login. |
+| **Pasos** | 1. Ingresar la contraseña temporal en el campo correspondiente. 2. Ingresar una contraseña nueva que cumpla los requisitos. 3. Confirmar la nueva contraseña. 4. Guardar el cambio. |
+| **Datos de entrada** | Contraseña actual: *(contraseña temporal generada)* · Nueva contraseña: `Rehab2024!` · Confirmación: `Rehab2024!` |
+| **Resultado esperado** | El sistema acepta el cambio, cierra el modal y redirige al especialista a `/specialist/dashboard`. |
+| **Resultado real** |El sistema acepta el cambio, cierra el modal y redirige al especialista a `/specialist/dashboard`. |
+| **Estado** |PASS |
+<img width="492" height="610" alt="image" src="https://github.com/user-attachments/assets/11c03274-2cac-4548-96d6-c0a3ee9fd1f6" />
+<img width="1919" height="793" alt="image" src="https://github.com/user-attachments/assets/505879f4-977d-494c-a090-c6e26e1990df" />
+
+---
+
+### TC-PL-NEG-01 — Intentar guardar con nueva contraseña y confirmación distintas
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-PL-NEG-01 |
+| **Descripción** | Verificar que el sistema rechaza el cambio cuando la nueva contraseña y su confirmación no coinciden. |
+| **Precondiciones** | El modal de cambio de contraseña está visible. |
+| **Pasos** | 1. Ingresar la contraseña temporal. 2. Ingresar una nueva contraseña. 3. Ingresar una confirmación diferente. 4. Intentar guardar. |
+| **Datos de entrada** | Nueva contraseña: `Rehab2024!` · Confirmación: `Rehab2025!` |
+| **Resultado esperado** | El sistema muestra un mensaje de error inline indicando que las contraseñas no coinciden. No se realiza el cambio. |
+| **Resultado real** |El sistema muestra un mensaje de error inline indicando que las contraseñas no coinciden. No se realiza el cambio. |
+| **Estado** |PASS |
+<img width="488" height="670" alt="image" src="https://github.com/user-attachments/assets/a0ab73c2-422f-48be-94ba-5a4ce67832c2" />
+
+---
+
+### TC-PL-NEG-02 — Intentar guardar nueva contraseña que no cumple requisitos
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-PL-NEG-02 |
+| **Descripción** | Verificar que el sistema rechaza una nueva contraseña con menos de 8 caracteres o sin número. |
+| **Precondiciones** | El modal de cambio de contraseña está visible. |
+| **Pasos** | 1. Ingresar la contraseña temporal. 2. Ingresar `abc12` como nueva contraseña. 3. Repetir la misma en confirmación. 4. Intentar guardar. |
+| **Datos de entrada** | Nueva contraseña: `abc12` · Confirmación: `abc12` |
+| **Resultado esperado** | El sistema muestra un error inline indicando que la contraseña no cumple los requisitos mínimos. No se realiza el cambio. |
+| **Resultado real** |El sistema muestra un error inline indicando que la contraseña no cumple los requisitos mínimos. No se realiza el cambio. |
+| **Estado** |PASS |
+<img width="471" height="640" alt="image" src="https://github.com/user-attachments/assets/19b39fe9-fa25-4532-8fc9-795b749a8075" />
+
+---
+
+### TC-PL-NEG-03 — Intentar omitir el cambio de contraseña y acceder directamente al dashboard
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-PL-NEG-03 |
+| **Descripción** | Verificar que el sistema impide acceder al dashboard sin completar el cambio de contraseña en el primer login. |
+| **Precondiciones** | El modal de cambio de contraseña está visible tras el primer login. |
+| **Pasos** | 1. Con el modal visible, intentar cerrarlo o navegar manualmente a `/specialist/dashboard`. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | El sistema mantiene el modal activo o redirige de vuelta al flujo de cambio de contraseña. No es posible acceder al dashboard sin completar el cambio. |
+| **Resultado real** |El sistema mantiene el modal activo o redirige de vuelta al flujo de cambio de contraseña. No es posible acceder al dashboard sin completar el cambio. |
+| **Estado** |PASS |
+<img width="567" height="680" alt="image" src="https://github.com/user-attachments/assets/204cddcc-2375-4c6d-9bb7-ffa181924a68" />
+
+---
+
+## 7. Dashboard Especialista
+
+### TC-DE-FUNC-01 — Saludo personalizado con nombre del especialista
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-DE-FUNC-01 |
+| **Descripción** | Verificar que el dashboard muestra un saludo con el nombre del especialista autenticado. |
+| **Precondiciones** | El especialista tiene sesión activa en `/specialist/dashboard`. |
+| **Pasos** | 1. Observar la sección de saludo en el dashboard. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | El saludo incluye el nombre del especialista en formato "Dr. MARÍA LÓPEZ TORRES" y es coherente con la cuenta autenticada. |
+| **Resultado real** |El saludo incluye el nombre del especialista en formato "Dr. MARÍA LÓPEZ TORRES" y es coherente con la cuenta autenticada. |
+| **Estado** |PASS |
+<img width="1919" height="690" alt="image" src="https://github.com/user-attachments/assets/0c825466-b177-4cf6-b089-1586c8963a29" />
+
+---
+
+### TC-DE-FUNC-02 — Visualización de métricas del dashboard
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-DE-FUNC-02 |
+| **Descripción** | Verificar que las tarjetas de métricas del dashboard muestran valores numéricos correctos. |
+| **Precondiciones** | El especialista está en `/specialist/dashboard`. |
+| **Pasos** | 1. Observar las tarjetas de métricas. 2. Verificar que cada una tiene un valor numérico visible. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | Se muestran las métricas: Pacientes Activos, Pacientes Totales, Sesiones programadas y Sesiones Totales, todas con valores numéricos sin errores. |
+| **Resultado real** |Se muestran las métricas: Pacientes Activos, Pacientes Totales, Sesiones programadas y Sesiones Totales, todas con valores numéricos sin errores. |
+| **Estado** |PASS |
+<img width="1668" height="596" alt="image" src="https://github.com/user-attachments/assets/c6509e66-96f3-44ea-b997-f3a273546976" />
+
+---
+
+### TC-DE-FUNC-03 — Lista de pacientes recientes
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-DE-FUNC-03 |
+| **Descripción** | Verificar que la sección de pacientes recientes muestra un máximo de 5 entradas y que cada una es navegable. |
+| **Precondiciones** | El especialista tiene pacientes registrados. |
+| **Pasos** | 1. Observar la lista de pacientes recientes. 2. Contar las entradas mostradas. 3. Presionar sobre un paciente de la lista. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | Se muestran máximo 5 pacientes. Al presionar sobre uno, navega a la ficha de detalle del paciente. |
+| **Resultado real** |Se muestran máximo 5 pacientes. Al presionar sobre uno, navega a la ficha de detalle del paciente. |
+| **Estado** |PASS |
+<img width="820" height="606" alt="image" src="https://github.com/user-attachments/assets/9d58cedc-2c1b-475d-a53e-6ed4b20c0929" />
+
+---
+
+### TC-DE-FUNC-04 — Accesos rápidos del dashboard de especialista
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-DE-FUNC-04 |
+| **Descripción** | Verificar que los botones de acceso rápido navegan a las secciones correctas. |
+| **Precondiciones** | El especialista está en `/specialist/dashboard`. |
+| **Pasos** | 1. Presionar "Nuevo paciente". 2. Verificar la URL destino. 3. Regresar. 4. Presionar "Nueva sesión". 5. Verificar la URL destino. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | "Nuevo paciente" navega a `/specialist/patients`. "Nueva sesión" navega a `/specialist/sessions/config`. |
+| **Resultado real** | "Nuevo paciente" navega a `/specialist/patients`. "Nueva sesión" navega a `/specialist/sessions/config`. |
+| **Estado** |PASS |
+<img width="1919" height="534" alt="image" src="https://github.com/user-attachments/assets/cfc58963-93e9-44d8-bb74-bebdba552082" />
+<img width="1919" height="784" alt="image" src="https://github.com/user-attachments/assets/6a4a3a43-57ec-4683-afb8-9c046d6d56c8" />
+
+---
+
+## 8. Gestión de Pacientes
+
+### TC-GP-FUNC-01 — Visualización de la lista de pacientes
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-01 |
+| **Descripción** | Verificar que la tabla de pacientes carga con las columnas esperadas y datos paginados. |
+| **Precondiciones** | El especialista está en `/specialist/patients`. |
+| **Pasos** | 1. Observar la tabla de pacientes. 2. Verificar las columnas presentes. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | La tabla muestra columnas: nombre, diagnóstico, edad, sesiones, última sesión y estado. Los datos están paginados. |
+| **Resultado real** |La tabla muestra columnas: nombre, diagnóstico, edad, sesiones, última sesión y estado. Los datos están paginados.|
+| **Estado** |PASS |
+<img width="1674" height="262" alt="image" src="https://github.com/user-attachments/assets/793de955-80de-4eba-8eed-22c9da4766f6" />
+
+---
+
+### TC-GP-FUNC-02 — Registrar un paciente con datos válidos
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-02 |
+| **Descripción** | Verificar que el especialista puede registrar un nuevo paciente con todos los campos requeridos válidos. |
+| **Precondiciones** | El especialista está en `/specialist/patients`. |
+| **Pasos** | 1. Presionar el botón de crear paciente. 2. Completar los datos del paciente. 3. Completar los datos del apoderado. 4. Confirmar el registro. |
+| **Datos de entrada** | Nombre: `Juan` · Apellidos: `Quispe Mamani` · Fecha de nacimiento: `2012-03-15` · DNI: `30456789` · Diagnóstico: `ACV isquémico` · Género: `Masculino` · Apoderado: `Rosa Mamani` · DNI apoderado: `45678901` · Relación: `Madre` · Teléfono apoderado: `987111333` · Correo apoderado: `mamani@gmail.com`|
+| **Resultado esperado** | El paciente aparece en la lista con estado "Activo". El formulario se cierra sin errores. |
+| **Resultado real** |El paciente aparece en la lista con estado "Activo". El formulario se cierra sin errores. |
+| **Estado** |PASS |
+<img width="590" height="660" alt="image" src="https://github.com/user-attachments/assets/88181675-5d4f-4c88-92ed-63b262894c8a" />
+<img width="1669" height="217" alt="image" src="https://github.com/user-attachments/assets/2dd6a267-9512-498c-a83e-b930a22e6c4e" />
+
+---
+
+### TC-GP-FUNC-03 — Editar datos de un paciente existente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-03 |
+| **Descripción** | Verificar que el especialista puede editar los datos de un paciente y los cambios se reflejan en la lista. |
+| **Precondiciones** | Existe al menos un paciente registrado. |
+| **Pasos** | 1. Presionar "Editar" sobre un paciente. 2. Modificar el diagnóstico. 3. Guardar los cambios. |
+| **Datos de entrada** | Diagnóstico editado: `ACV isquémico con hemiparesia derecha` |
+| **Resultado esperado** | La ficha del paciente refleja el diagnóstico actualizado. |
+| **Resultado real** |La ficha del paciente refleja el diagnóstico actualizado. |
+| **Estado** |PASS |
+<img width="1648" height="174" alt="image" src="https://github.com/user-attachments/assets/0491b379-62e9-4aa1-a5b6-fc4d3c0f51d9" />
+
+---
+
+### TC-GP-FUNC-04 — Archivar un paciente activo
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-04 |
+| **Descripción** | Verificar que el especialista puede archivar un paciente y que el sistema solicita confirmación antes de ejecutar. |
+| **Precondiciones** | Existe un paciente con estado "Activo". |
+| **Pasos** | 1. Localizar un paciente activo. 2. Presionar "Archivar". 3. Verificar que aparece un diálogo de confirmación. 4. Confirmar. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | El diálogo de confirmación se muestra con el nombre del paciente. Tras confirmar, el paciente aparece con estado "Archivado" y no desaparece del historial. |
+| **Resultado real** |El diálogo de confirmación se muestra con el nombre del paciente. Tras confirmar, el paciente aparece con estado "Archivado" y no desaparece del historial |
+| **Estado** |PASS |
+<img width="413" height="240" alt="image" src="https://github.com/user-attachments/assets/72ddf6f0-340f-4b55-bf7b-3cef11f6d40e" />
+<img width="1657" height="144" alt="image" src="https://github.com/user-attachments/assets/a9dd862c-12ef-4f3f-9760-56d74df36247" />
+
+---
+
+### TC-GP-FUNC-05 — Reactivar un paciente archivado
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-05 |
+| **Descripción** | Verificar que el especialista puede restaurar un paciente archivado a estado activo. |
+| **Precondiciones** | Existe un paciente con estado "Archivado". |
+| **Pasos** | 1. Filtrar la lista por estado "Archivado". 2. Localizar el paciente. 3. Presionar la acción de reactivar. 4. Confirmar. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | El paciente regresa al estado "Activo" y aparece en la lista de pacientes activos. |
+| **Resultado real** |No se puede reactivar un paciente archivado |
+| **Estado** |FAIL |
+<img width="1662" height="143" alt="image" src="https://github.com/user-attachments/assets/e245a9be-7ede-4c3d-aab9-596a0ab1df98" />
+
+---
+
+### TC-GP-FUNC-06 — Buscar paciente por nombre en tiempo real
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-06 |
+| **Descripción** | Verificar que el buscador filtra pacientes por nombre dinámicamente. |
+| **Precondiciones** | Existen al menos dos pacientes con nombres distintos. |
+| **Pasos** | 1. Escribir parte del nombre de un paciente en el campo de búsqueda. 2. Observar la tabla mientras se escribe. |
+| **Datos de entrada** | Texto de búsqueda: primeras letras del nombre de un paciente conocido. |
+| **Resultado esperado** | La tabla se filtra en tiempo real mostrando solo los pacientes cuyo nombre coincide. |
+| **Resultado real** |La tabla se filtra en tiempo real mostrando solo los pacientes cuyo nombre coincide. |
+| **Estado** |PASS |
+<img width="1693" height="228" alt="image" src="https://github.com/user-attachments/assets/180a54eb-7178-4d17-b002-c28050b5413c" />
+<img width="1683" height="286" alt="image" src="https://github.com/user-attachments/assets/f4d8fe8f-29e1-4110-aa27-74bc2a2769dd" />
+
+---
+
+### TC-GP-FUNC-07 — Filtrar pacientes por estado
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-07 |
+| **Descripción** | Verificar que el filtro por estado muestra correctamente pacientes activos, archivados o todos. |
+| **Precondiciones** | Existen pacientes activos y archivados. |
+| **Pasos** | 1. Seleccionar filtro "Activo". 2. Verificar resultados. 3. Seleccionar "Archivado". 4. Verificar resultados. 5. Seleccionar "Todos". |
+| **Datos de entrada** | Filtros: `Activo`, `Archivado`, `Todos` |
+| **Resultado esperado** | Cada filtro muestra únicamente los pacientes en el estado correspondiente. Con "Todos" aparecen ambos. |
+| **Resultado real** |Cada filtro muestra únicamente los pacientes en el estado correspondiente. Con "Todos" aparecen ambos |
+| **Estado** |PASS |
+<img width="1674" height="249" alt="image" src="https://github.com/user-attachments/assets/e63a3630-12e3-4ffb-bb25-10d45fa7c93b" />
+<img width="1655" height="226" alt="image" src="https://github.com/user-attachments/assets/9390f306-2d2e-45cd-8681-abe873e5bba4" />
+
+---
+
+### TC-GP-FUNC-08 — Ver ficha individual de paciente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-08 |
+| **Descripción** | Verificar que la ficha de paciente muestra correctamente todas sus secciones. |
+| **Precondiciones** | Existe al menos un paciente registrado. |
+| **Pasos** | 1. Presionar sobre un paciente para acceder a su ficha. 2. Verificar la sección de cabecera. 3. Revisar la pestaña de información del apoderado. 4. Revisar la pestaña de historial de sesiones. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | La cabecera muestra nombre, DNI, género, edad calculada, diagnóstico y estado. Las pestañas de apoderado e historial cargan correctamente. |
+| **Resultado real** | La cabecera muestra nombre, DNI, género, edad calculada, diagnóstico y estado. Las pestañas de apoderado e historial cargan correctamente |
+| **Estado** |PASS |
+<img width="1189" height="786" alt="image" src="https://github.com/user-attachments/assets/91291415-3937-4778-8948-f71b1c7cf96f" />
+
+---
+
+### TC-GP-FUNC-09 — Edad calculada automáticamente desde fecha de nacimiento
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-FUNC-09 |
+| **Descripción** | Verificar que la edad mostrada en la ficha del paciente es calculada correctamente a partir de la fecha de nacimiento. |
+| **Precondiciones** | Existe un paciente con fecha de nacimiento conocida. |
+| **Pasos** | 1. Acceder a la ficha del paciente. 2. Verificar el campo edad. 3. Calcular manualmente la edad según la fecha de nacimiento registrada. |
+| **Datos de entrada** | Paciente con `birth_date` conocida (ej. `1975-03-15`). |
+| **Resultado esperado** | La edad mostrada coincide con la edad real calculada desde la fecha de nacimiento hasta la fecha actual. |
+| **Resultado real** |La edad mostrada coincide con la edad real calculada desde la fecha de nacimiento hasta la fecha actual. |
+| **Estado** |PASS |
+<img width="1086" height="215" alt="image" src="https://github.com/user-attachments/assets/84e47382-820d-42f6-ba3c-989f3b80596a" />
+
+---
+
+### TC-GP-NEG-01 — Crear paciente sin nombre
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-NEG-01 |
+| **Descripción** | Verificar que el sistema impide registrar un paciente con el campo nombre vacío. |
+| **Precondiciones** | El formulario de creación de paciente está abierto. |
+| **Pasos** | 1. Dejar el campo nombre vacío. 2. Completar los demás campos requeridos. 3. Intentar guardar. |
+| **Datos de entrada** | Nombre: *(vacío)* |
+| **Resultado esperado** | El sistema muestra un error de validación inline. El paciente no se registra. |
+| **Resultado real** | El sistema muestra un error de validación inline. El paciente no se registra.  |
+| **Estado** |PASS |
+<img width="586" height="653" alt="image" src="https://github.com/user-attachments/assets/a6cdebfc-f532-4d71-8c40-d023ab9891e4" />
+
+---
+
+
+### TC-GP-NEG-02 — Crear paciente con DNI de longitud incorrecta
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-NEG-02 |
+| **Descripción** | Verificar que el sistema rechaza un DNI con más o menos de 8 dígitos. |
+| **Precondiciones** | El formulario de creación de paciente está abierto. |
+| **Pasos** | 1. Ingresar todos los campos válidos. 2. Ingresar `1234567` (7 dígitos) en el campo DNI. 3. Intentar guardar. |
+| **Datos de entrada** | DNI: `1234567` (7 dígitos) |
+| **Resultado esperado** | El sistema muestra un error de validación indicando que el DNI debe tener 8 dígitos. El paciente no se registra. |
+| **Resultado real** |El sistema muestra un error de validación indicando que el DNI debe tener 8 dígitos. El paciente no se registra.  |
+| **Estado** |PASS |
+<img width="283" height="119" alt="image" src="https://github.com/user-attachments/assets/87c98df5-6d04-417a-a870-1a0eeff04cd4" />
+
+---
+
+### TC-GP-NEG-03 — Crear paciente sin fecha de nacimiento
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-GP-NEG-03 |
+| **Descripción** | Verificar que el sistema impide registrar un paciente sin fecha de nacimiento. |
+| **Precondiciones** | El formulario de creación de paciente está abierto. |
+| **Pasos** | 1. Completar todos los campos excepto la fecha de nacimiento. 2. Intentar guardar. |
+| **Datos de entrada** | Fecha de nacimiento: *(vacía)* |
+| **Resultado esperado** | El sistema muestra un error de validación inline. El paciente no se registra. |
+| **Resultado real** |El sistema muestra un error de validación inline. El paciente no se registra. |
+| **Estado** |PASS |
+<img width="300" height="127" alt="image" src="https://github.com/user-attachments/assets/336cbaee-61fc-4912-a730-4c896f17af05" />
+
+---
+
+## 9. Configuración de Sesión
+
+> **Nota:** Las pruebas de esta sección cubren únicamente la configuración y guardado de parámetros. Las pruebas de lanzamiento con Kinect están **BLOQUEADAS** por falta de acceso al dispositivo físico.
+
+---
+
+### TC-CS-FUNC-01 — Acceder al formulario de configuración de sesión
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-CS-FUNC-01 |
+| **Descripción** | Verificar que el formulario de configuración de sesión carga correctamente con todas sus secciones. |
+| **Precondiciones** | El especialista está autenticado. |
+| **Pasos** | 1. Navegar a `/specialist/sessions/config`. 2. Observar las secciones del formulario. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | El formulario carga con las secciones: Selección de paciente, Parámetros de sesión (sliders), Dispositivos y planificación. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-CS-FUNC-02 — Seleccionar un paciente activo para la sesión
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-CS-FUNC-02 |
+| **Descripción** | Verificar que el selector de paciente solo muestra pacientes con estado activo. |
+| **Precondiciones** | Existen pacientes activos y archivados. El formulario de configuración está abierto. |
+| **Pasos** | 1. Abrir el selector de paciente. 2. Revisar los pacientes disponibles. 3. Buscar si aparece algún paciente archivado. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | Solo aparecen pacientes con estado activo. Los pacientes archivados no están disponibles para selección. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-CS-FUNC-03 — Configurar parámetros de sesión con sliders
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-CS-FUNC-03 |
+| **Descripción** | Verificar que los sliders de parámetros funcionan dentro de sus rangos definidos y actualizan el valor mostrado. |
+| **Precondiciones** | El formulario de configuración está abierto. |
+| **Pasos** | 1. Ajustar el slider de Velocidad del río. 2. Ajustar el slider de Rocas. 3. Ajustar el slider de Monedas. 4. Ajustar el slider de Duración. 5. Ajustar el slider de Sensibilidad. 6. Verificar que cada valor se actualiza visualmente. |
+| **Datos de entrada** | Velocidad: `2.0` · Rocas: `20` · Monedas: `35` · Duración: `300s` · Sensibilidad: `7` |
+| **Resultado esperado** | Cada slider acepta el valor dentro de su rango y lo muestra actualizado. Ningún slider permite valores fuera de su rango. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-CS-FUNC-04 — Guardar configuración como plantilla
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-CS-FUNC-04 |
+| **Descripción** | Verificar que el especialista puede guardar los parámetros actuales como una plantilla reutilizable. |
+| **Precondiciones** | El formulario de configuración tiene parámetros definidos. |
+| **Pasos** | 1. Configurar los parámetros deseados. 2. Presionar "Guardar como plantilla". 3. Ingresar un nombre para la plantilla. 4. Confirmar. |
+| **Datos de entrada** | Nombre de plantilla: `Sesión inicial estándar` |
+| **Resultado esperado** | La plantilla queda guardada y aparece disponible en el selector de plantillas del formulario. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-CS-FUNC-05 — Cargar una plantilla existente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-CS-FUNC-05 |
+| **Descripción** | Verificar que al seleccionar una plantilla todos los parámetros del formulario se autocompletan con los valores guardados. |
+| **Precondiciones** | Existe al menos una plantilla guardada (puede usarse la de TC-CS-FUNC-04). |
+| **Pasos** | 1. Abrir el selector de plantillas en la cabecera del formulario. 2. Seleccionar una plantilla existente. 3. Verificar que los sliders se actualizan. |
+| **Datos de entrada** | Plantilla: `Sesión inicial estándar` |
+| **Resultado esperado** | Todos los parámetros del formulario (velocidad, rocas, monedas, duración, sensibilidad) se actualizan con los valores de la plantilla seleccionada. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-CS-NEG-01 — Intentar crear sesión sin seleccionar paciente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-CS-NEG-01 |
+| **Descripción** | Verificar que el sistema impide avanzar en la configuración si no se ha seleccionado un paciente. |
+| **Precondiciones** | El formulario de configuración está abierto con el campo de paciente vacío. |
+| **Pasos** | 1. Dejar el selector de paciente sin selección. 2. Completar los demás parámetros. 3. Intentar guardar o continuar. |
+| **Datos de entrada** | Paciente: *(sin seleccionar)* |
+| **Resultado esperado** | El sistema muestra un mensaje de validación indicando que se debe seleccionar un paciente. No avanza al siguiente paso. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-CS-NEG-02 — Verificar que Kinect aparece como dispositivo no desactivable
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-CS-NEG-02 |
+| **Descripción** | Verificar que el dispositivo Kinect está siempre habilitado en la sección de dispositivos y no puede desactivarse. |
+| **Precondiciones** | El formulario de configuración está abierto. |
+| **Pasos** | 1. Localizar la sección de dispositivos y biosensores. 2. Observar el estado del toggle de Kinect. 3. Intentar desactivarlo. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | El toggle de Kinect está activado y no permite ser desactivado (aparece deshabilitado o fijo). |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+## 10. Mi Cuenta
+
+### TC-MC-FUNC-01 — Visualización de datos del perfil
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-MC-FUNC-01 |
+| **Descripción** | Verificar que la sección Mi Cuenta muestra los datos del especialista autenticado. |
+| **Precondiciones** | El especialista tiene sesión activa y accede a la sección de perfil. |
+| **Pasos** | 1. Navegar a la sección Mi Cuenta. 2. Observar los datos mostrados. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | Se muestran nombre, correo y rol del especialista autenticado, coherentes con la cuenta de ingreso. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-MC-FUNC-02 — Editar nombre del perfil
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-MC-FUNC-02 |
+| **Descripción** | Verificar que el especialista puede modificar su nombre y los cambios se guardan correctamente. |
+| **Precondiciones** | El especialista está en la sección de perfil. |
+| **Pasos** | 1. Presionar la opción de editar perfil. 2. Modificar el nombre. 3. Guardar los cambios. |
+| **Datos de entrada** | Nombre editado: `Carlos Ramirez Díaz` |
+| **Resultado esperado** | El nombre actualizado se refleja en el perfil y en el saludo del dashboard. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-MC-FUNC-03 — Cambio de contraseña desde el perfil
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-MC-FUNC-03 |
+| **Descripción** | Verificar que el especialista puede cambiar su contraseña ingresando la contraseña actual y una nueva válida. |
+| **Precondiciones** | El especialista está en la sección de perfil. |
+| **Pasos** | 1. Localizar la opción de cambiar contraseña. 2. Ingresar la contraseña actual. 3. Ingresar una nueva contraseña válida. 4. Confirmar la nueva contraseña. 5. Guardar. |
+| **Datos de entrada** | Contraseña actual: *(contraseña vigente)* · Nueva contraseña: `NuevaClave2024` · Confirmación: `NuevaClave2024` |
+| **Resultado esperado** | El sistema confirma el cambio exitoso. La sesión puede continuar o solicita nuevo login según el comportamiento del sistema. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-MC-NEG-01 — Cambiar contraseña con contraseña actual incorrecta
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-MC-NEG-01 |
+| **Descripción** | Verificar que el sistema rechaza el cambio de contraseña si la contraseña actual ingresada es incorrecta. |
+| **Precondiciones** | El especialista está en la sección de cambio de contraseña. |
+| **Pasos** | 1. Ingresar una contraseña actual incorrecta. 2. Ingresar una nueva contraseña válida. 3. Confirmarla. 4. Intentar guardar. |
+| **Datos de entrada** | Contraseña actual: `incorrecta123` · Nueva: `NuevaClave2024` · Confirmación: `NuevaClave2024` |
+| **Resultado esperado** | El sistema muestra un mensaje de error indicando que la contraseña actual es incorrecta. No se realiza el cambio. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-MC-NEG-02 — Cambiar contraseña con nueva contraseña y confirmación distintas
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-MC-NEG-02 |
+| **Descripción** | Verificar que el sistema rechaza el cambio cuando la nueva contraseña y su confirmación no coinciden. |
+| **Precondiciones** | El especialista está en la sección de cambio de contraseña. |
+| **Pasos** | 1. Ingresar la contraseña actual correcta. 2. Ingresar una nueva contraseña. 3. Ingresar una confirmación diferente. 4. Intentar guardar. |
+| **Datos de entrada** | Nueva contraseña: `NuevaClave2024` · Confirmación: `OtraClave2024` |
+| **Resultado esperado** | El sistema muestra un error inline indicando que las contraseñas no coinciden. No se realiza el cambio. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
+
+### TC-MC-VAL-01 — Verificar que el correo no es editable desde el perfil
+
+| Campo | Detalle |
+|---|---|
+| **ID** | TC-MC-VAL-01 |
+| **Descripción** | Verificar que el campo correo electrónico no permite edición desde la sección de perfil. |
+| **Precondiciones** | El especialista está en la sección Mi Cuenta. |
+| **Pasos** | 1. Observar el campo de correo en el perfil. 2. Intentar modificarlo. |
+| **Datos de entrada** | N/A |
+| **Resultado esperado** | El campo correo está deshabilitado o es de solo lectura. No permite edición. |
+| **Resultado real** | |
+| **Estado** | |
+
+---
