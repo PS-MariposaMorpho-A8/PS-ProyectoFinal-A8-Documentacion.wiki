@@ -210,7 +210,7 @@ La cobertura es medida utilizando Vitest y su integración con V8 Coverage, gene
 - Cobertura de ramas condicionales (Branches)
 - Cobertura de sentencias (Statements)
 
-[Covertura de pruebas](url)
+![Cobertura de pruebas](./images/cobertura-pruebas.png)
 ---
 
 **Conclusión:**  
