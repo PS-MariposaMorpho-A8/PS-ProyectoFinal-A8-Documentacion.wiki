@@ -152,7 +152,7 @@ Desarrollar una plataforma web capaz de gestionar sesiones de rehabilitación te
 
 | Hito | Fecha | Estado |
 |---|---|---|
-| Hito 1 — Plan de Pruebas Unitarias | 27 May 2026 | ✅ Entregado |
-| Hito 2 — Pruebas Unitarias + Funcionales + Plan Integración | 10 Jun 2026 | 🔄 En progreso |
-| Hito 3 — Pruebas de Sistema y Aceptación | 08 Jul 2026 | ⏳ Pendiente |
-| Sustentación Final | 16/17 Jul 2026 | ⏳ Pendiente |
+| Hito 1 — Plan de Pruebas Unitarias | 27 May 2026 | Entregado |
+| Hito 2 — Pruebas Unitarias + Funcionales + Plan Integración | 10 Jun 2026 | En progreso |
+| Hito 3 — Pruebas de Sistema y Aceptación | 08 Jul 2026 | Pendiente |
+| Sustentación Final | 16/17 Jul 2026 | Pendiente |
