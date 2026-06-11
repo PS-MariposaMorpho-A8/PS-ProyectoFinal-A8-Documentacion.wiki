@@ -87,13 +87,21 @@
 ---
 
 # Resumen General
+## Cobertura de Código
 
 | Métrica | Valor |
 |----------|--------|
-| Total de pruebas unitarias | 37 |
-| Pruebas aprobadas | 37 |
-| Pruebas fallidas | 0 |
-| Porcentaje de éxito | 100% |
+| Archivos evaluados | 37 |
+| Clases evaluadas | 38 |
+| Líneas cubiertas | 1614 |
+| Líneas cubribles | 1629 |
+| Cobertura de líneas | 99 % |
+| Métodos cubiertos | 372 |
+| Métodos totales | 372 |
+| Cobertura de métodos | 100 % |
+
+Fuente: Unity Code Coverage + ReportGenerator.
+
 
 ## Herramientas Utilizadas
 
