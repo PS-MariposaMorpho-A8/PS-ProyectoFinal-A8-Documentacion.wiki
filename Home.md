@@ -7,6 +7,90 @@
 
 ---
 
+# Índice
+
+1. Introducción
+   - Descripción del Proyecto
+   - Objetivo General
+   - Equipo de Desarrollo
+   - Arquitectura del Sistema
+   - Stack Tecnológico
+   - Herramientas de Testing
+   - Módulos del Sistema
+   - Herramientas de Gestión del Proyecto
+   - Estructura de la Wiki
+   - Estado del Proyecto
+
+2. Informe de Pruebas Funcionales – Backend
+   - Módulo de Autenticación y Seguridad
+   - Módulo de Gestión Documental
+   - Módulo de Gestión de Pacientes
+   - Módulo de Gestión de Sesiones
+   - Módulo de Integración Unity Runtime
+   - Módulo de Gestión de Usuarios y Auditoría
+
+3. Informe de Pruebas Funcionales – Frontend
+   - Convenciones
+   - Pruebas de Autenticación
+   - Control de Acceso por Roles
+   - Dashboard Superadmin
+   - Gestión de Usuarios
+   - Trazabilidad (Audit Logs)
+   - Primer Login y Cambio de Contraseña
+   - Dashboard Especialista
+   - Gestión de Pacientes
+   - Configuración de Sesiones
+   - Mi Cuenta
+   - Resumen de Casos de Prueba
+
+4. Informe de Pruebas Unitarias – Backend
+   - Objetivo y Alcance
+   - Pruebas por Módulo
+   - Cobertura de Pruebas
+
+5. Informe de Pruebas Unitarias – Frontend
+   - Objetivo
+   - Pruebas por Módulo
+   - Smoke Test
+   - Configuración HTTP
+   - API Layer
+   - Cobertura de Pruebas
+
+6. Informe de Pruebas Unitarias – Unity
+   - Pruebas por Módulo
+   - Resumen General
+   - Cobertura de Código
+   - Herramientas Utilizadas
+   - Conclusión
+
+7. Plan de Pruebas de Integración
+   - Integración de Autenticación y Base de Datos
+   - Integración de Dashboard y Usuarios
+   - Integración de Documentos
+   - Integración de Pacientes
+   - Integración de Plantillas y Sesiones
+   - Integración con Unity
+   - Integración General del Sistema
+   - Migraciones y Base de Datos
+
+8. Plan de Pruebas Unitarias y Funcionales
+   - Introducción
+   - Contexto de las Pruebas
+   - Tipos de Prueba
+   - Comunicación de las Pruebas
+   - Registro de Riesgos
+   - Estrategia de Pruebas
+   - Entregables y Criterios de Finalización
+   - Herramientas de Prueba
+   - Organización del Equipo
+   - Responsabilidades
+   - Matriz RACI
+   - Leyenda
+
+
+
+
+
 ## Descripción del Proyecto
 
 El **Sistema de Rehabilitación ACV** es una plataforma clínica orientada a la rehabilitación de pacientes pediátricos de entre 4 y 17 años que han sufrido accidentes cerebrovasculares (ACV). Integra tecnologías web modernas con el dispositivo **Kinect** y videojuegos terapéuticos desarrollados en **Unity** para apoyar el seguimiento clínico y la ejecución de sesiones de rehabilitación.
