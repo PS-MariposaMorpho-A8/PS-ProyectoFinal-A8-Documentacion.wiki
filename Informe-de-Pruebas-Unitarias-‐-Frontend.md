@@ -211,6 +211,7 @@ La cobertura es medida utilizando Vitest y su integración con V8 Coverage, gene
 - Cobertura de sentencias (Statements)
 
 ![Cobertura de pruebas](./images/cobertura-pruebas.png)
+
 ---
 
 **Conclusión:**  
