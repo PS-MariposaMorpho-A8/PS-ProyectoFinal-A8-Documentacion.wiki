@@ -1,5 +1,5 @@
 # Pruebas de Funcionalidad
-Para las pruebas de funcionalidad, como en la parte anterior de Pruebas unitarias; se distribuyeron en módulos, que son los siguientes:
+Para las pruebas de funcionalidad se distribuyeron en módulos, que son los siguientes:
 
 ## 1. Módulo de Autenticación y Seguridad
 
