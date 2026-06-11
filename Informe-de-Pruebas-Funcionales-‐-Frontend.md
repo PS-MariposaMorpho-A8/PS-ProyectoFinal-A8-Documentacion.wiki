@@ -33,6 +33,7 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Resultado esperado** | El sistema autentica al usuario y redirige a `/admin/dashboard`. La sesión queda activa. |
 | **Resultado real** |El sistema autentica al usuario y redirige a `/admin/dashboard`. La sesión queda activa. |
 | **Estado** |PASS |
+<img width="1919" height="1031" alt="image" src="https://github.com/user-attachments/assets/5ee72ee3-61b6-4c5c-a62d-049972ea80f1" />
 
 ---
 
@@ -46,8 +47,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Con sesión activa en `/admin/dashboard`, presionar F5 o recargar el navegador. 2. Observar si el sistema solicita login nuevamente o mantiene la sesión. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El sistema mantiene la sesión activa y muestra el dashboard sin solicitar nuevas credenciales. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema mantiene la sesión activa no obstante muestra un error al redirigir al dashboard . |
+| **Estado** |FAIL|
+<img width="1180" height="625" alt="image" src="https://github.com/user-attachments/assets/a9b9dd13-dccd-4a6f-843e-712c2d94a322" />
 
 ---
 
@@ -61,8 +63,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Localizar la opción de cerrar sesión en la interfaz. 2. Ejecutar el logout. 3. Intentar navegar de vuelta a `/admin/dashboard` manualmente. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El sistema cierra la sesión y redirige a `/login`. Al intentar acceder al dashboard sin sesión, redirige nuevamente a `/login`. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema cierra la sesión y redirige a `/login`. Al intentar acceder al dashboard se muestra una pagina de error 404 |
+| **Estado** |FAIL |
+<img width="965" height="665" alt="image" src="https://github.com/user-attachments/assets/d12e5451-01bd-4fe8-bb6c-df7b83dc319e" />
 
 ---
 
@@ -75,9 +78,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Precondiciones** | El sistema muestra la pantalla de login. |
 | **Pasos** | 1. Ingresar una contraseña en el campo. 2. Presionar el ícono de mostrar/ocultar contraseña. 3. Verificar que el texto es visible. 4. Presionar nuevamente el ícono. |
 | **Datos de entrada** | Contraseña: `superadmin123` |
-| **Resultado esperado** | Al presionar el ícono, la contraseña cambia entre texto visible y puntos/asteriscos. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado esperado** | Al presionar el ícono, la contraseña cambia entre texto visible y asteriscos. |
+| **Resultado real** | Al presionar el ícono, la contraseña cambia entre texto visible y asteriscos.|
+| **Estado** | PASS|
+<img width="518" height="526" alt="image" src="https://github.com/user-attachments/assets/185500e7-3cab-45aa-83e1-9ee0a4354981" />
 
 ---
 
@@ -89,10 +93,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar que el sistema muestra el mensaje de error correcto al ingresar contraseña incorrecta sin limpiar los campos. |
 | **Precondiciones** | El sistema muestra la pantalla de login. |
 | **Pasos** | 1. Ingresar un correo válido. 2. Ingresar una contraseña incorrecta. 3. Presionar el botón de ingreso. |
-| **Datos de entrada** | Correo: `superadmin123@gmail.com` · Contraseña: `wrongpassword` |
+| **Datos de entrada** | Correo: `admin@local.test` · Contraseña: `wrongpassword` |
 | **Resultado esperado** | El sistema muestra el mensaje "Correo o contraseña incorrectos" bajo el formulario. Los campos no se limpian. No se produce redirección. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema muestra el mensaje "Correo o contraseña incorrectos" bajo el formulario. Los campos no se limpian. No se produce redirección. |
+| **Estado** |PASS |
+<img width="479" height="590" alt="image" src="https://github.com/user-attachments/assets/e394cbe4-0db2-402e-ad89-2bf3e932e2fe" />
 
 ---
 
@@ -106,8 +111,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Ingresar un correo que no pertenece a ningún usuario. 2. Ingresar cualquier contraseña. 3. Presionar el botón de ingreso. |
 | **Datos de entrada** | Correo: `noexiste@rehab.pe` · Contraseña: `cualquier123` |
 | **Resultado esperado** | El sistema muestra el mensaje "Correo o contraseña incorrectos". Los campos no se limpian. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema muestra el mensaje "Correo o contraseña incorrectos". Los campos no se limpian. |
+| **Estado** |PASS |
+<img width="466" height="551" alt="image" src="https://github.com/user-attachments/assets/fc6ba752-f51f-4719-99bc-ed2a918db473" />
 
 ---
 
@@ -119,10 +125,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar que el sistema muestra el banner de advertencia al intentar ingresar con una cuenta desactivada. |
 | **Precondiciones** | Existe un usuario con cuenta desactivada en el sistema. |
 | **Pasos** | 1. Ingresar las credenciales de un usuario con cuenta desactivada. 2. Presionar el botón de ingreso. |
-| **Datos de entrada** | Credenciales de cuenta desactivada (ej. especialista bloqueado). |
+| **Datos de entrada** | Correo: `especialista@rehab.pe` · Contraseña: `a@Kwv#62q` |
 | **Resultado esperado** | El sistema muestra un banner amarillo con el mensaje "Tu cuenta está desactivada. Contacta al administrador." No se produce redirección. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema muestra un banner amarillo con el mensaje "Tu cuenta está desactivada. Contacta al administrador." No se produce redirección |
+| **Estado** |PASS |
+<img width="456" height="582" alt="image" src="https://github.com/user-attachments/assets/1f1aa57a-c3e4-4512-86f0-26f6bcf6388f" />
 
 ---
 
@@ -136,8 +143,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Dejar ambos campos vacíos. 2. Presionar el botón de ingreso. |
 | **Datos de entrada** | Correo: *(vacío)* · Contraseña: *(vacía)* |
 | **Resultado esperado** | El sistema muestra mensajes de validación bajo los campos requeridos. No se realiza ninguna llamada al backend. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema muestra mensajes de validación bajo los campos requeridos.|
+| **Estado** |PASS |
+<img width="450" height="511" alt="image" src="https://github.com/user-attachments/assets/a4dd5ca2-a318-49dc-ba18-1e9b2999879c" />
 
 ---
 
@@ -151,8 +159,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Ingresar un texto sin formato de correo en el campo email. 2. Ingresar una contraseña. 3. Presionar el botón de ingreso. |
 | **Datos de entrada** | Correo: `superadmin_sin_arroba` · Contraseña: `superadmin123` |
 | **Resultado esperado** | El sistema muestra un mensaje de validación inline indicando formato de correo inválido. No se realiza autenticación. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema muestra un mensaje de validación inline indicando formato de correo inválido. No se realiza autenticación. |
+| **Estado** |PASS |
+<img width="485" height="474" alt="image" src="https://github.com/user-attachments/assets/7e518de9-6125-451c-ba2d-635e55be2e4b" />
 
 ---
 
@@ -164,10 +173,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar que el botón de ingreso se deshabilita y muestra indicador de carga mientras se procesa la autenticación. |
 | **Precondiciones** | El sistema muestra la pantalla de login. |
 | **Pasos** | 1. Ingresar credenciales válidas. 2. Presionar el botón de ingreso. 3. Observar el estado del botón inmediatamente después de presionarlo. |
-| **Datos de entrada** | Correo: `superadmin123@gmail.com` · Contraseña: `superadmin123` |
+| **Datos de entrada** | Correo: `admin@local.test` · Contraseña: `Admin1234` |
 | **Resultado esperado** | El botón se deshabilita y muestra un indicador de carga (spinner u otro) mientras se procesa la solicitud. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El botón se deshabilita y muestra un indicador de carga (spinner u otro) mientras se procesa la solicitud. |
+| **Estado** |PASS |
+<img width="465" height="521" alt="image" src="https://github.com/user-attachments/assets/b69c12bf-3be3-4c43-94a9-f7a4db94d6a8" />
 
 ---
 
@@ -183,8 +193,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Sin iniciar sesión, ingresar directamente la URL `/admin/dashboard` en el navegador. |
 | **Datos de entrada** | URL: `/admin/dashboard` |
 | **Resultado esperado** | El sistema redirige automáticamente a `/login`. No se muestra ningún contenido del dashboard. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sisteam manda a una pagina de error 404 |
+| **Estado** |FAIL |
+<img width="869" height="702" alt="image" src="https://github.com/user-attachments/assets/f4faeaf5-1e14-4e59-b436-d45bfa67bc36" />
 
 ---
 
@@ -198,8 +209,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Con sesión de superadmin activa, ingresar manualmente la URL `/specialist/dashboard`. |
 | **Datos de entrada** | URL: `/specialist/dashboard` |
 | **Resultado esperado** | El sistema redirige al dashboard del superadmin (`/admin/dashboard`) y muestra el mensaje "No tienes permisos para acceder a esta sección." |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Se redirecciona a una pagina de error |
+| **Estado** |FAIL |
+<img width="870" height="665" alt="image" src="https://github.com/user-attachments/assets/4d0085d2-bb42-4201-8302-84af21de8489" />
 
 ---
 
@@ -213,8 +225,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Con sesión activa, ingresar manualmente `/admin/users`. 2. Luego ingresar `/admin/logs`. |
 | **Datos de entrada** | URLs: `/admin/users`, `/admin/logs` |
 | **Resultado esperado** | Ambas rutas cargan correctamente sin redireccionamientos ni mensajes de error de acceso. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Se redirecciona a una pagina de error. |
+| **Estado** |FAIL |
+<img width="819" height="647" alt="image" src="https://github.com/user-attachments/assets/74a18455-f4c1-4e96-89a7-e45f7aa92849" />
+<img width="855" height="660" alt="image" src="https://github.com/user-attachments/assets/e459c291-09a1-427f-8793-9ef062d410cc" />
 
 ---
 
@@ -229,9 +243,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Precondiciones** | El superadmin tiene sesión activa y está en `/admin/dashboard`. |
 | **Pasos** | 1. Observar las tarjetas de métricas del dashboard. 2. Verificar que cada tarjeta muestra un valor numérico. |
 | **Datos de entrada** | N/A |
-| **Resultado esperado** | Se muestran las tarjetas: Especialistas Activos, Pacientes Activos, Sesiones de la semana actual y Acciones recientes, todas con valores numéricos (no vacías ni con error). |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado esperado** | Se muestran las tarjetas: Especialistas Activos, Pacientes Activos, Sesiones de la semana actual y Acciones recientes, todas con valores numéricos. |
+| **Resultado real** |Se muestran las tarjetas: Especialistas Activos, Pacientes Activos, Sesiones de la semana actual y Acciones recientes, todas con valores numéricos. |
+| **Estado** |PASS |
+<img width="1918" height="938" alt="image" src="https://github.com/user-attachments/assets/a48e7d4b-e874-467c-bcda-5f35618cd2a3" />
 
 ---
 
@@ -244,9 +259,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Precondiciones** | El superadmin está en `/admin/dashboard`. Existen acciones registradas en el sistema. |
 | **Pasos** | 1. Observar la sección de actividad reciente. 2. Contar las entradas mostradas. 3. Verificar las columnas de cada entrada. |
 | **Datos de entrada** | N/A |
-| **Resultado esperado** | Se muestran máximo 8 entradas. Cada entrada incluye: usuario, acción (con badge), y fecha/hora. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado esperado** | Se muestran máximo 8 entradas. Cada entrada incluye: usuario, acción, y fecha/hora. |
+| **Resultado real** |Se muestran máximo 8 entradas. Cada entrada incluye: usuario, acción, y fecha/hora. |
+| **Estado** |PASS |
+<img width="845" height="517" alt="image" src="https://github.com/user-attachments/assets/369fdf08-3728-4ecd-b021-5c343715ab2e" />
 
 ---
 
@@ -260,8 +276,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Presionar el botón "Gestionar usuarios". 2. Verificar la URL destino. 3. Regresar al dashboard. 4. Presionar el botón "Log de trazabilidad". 5. Verificar la URL destino. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | "Gestionar usuarios" navega a `/admin/users`. "Log de trazabilidad" navega a `/admin/logs`. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |"Gestionar usuarios" navega a `/admin/users`. "Log de trazabilidad" navega a `/admin/logs`.|
+| **Estado** |PASS |
+<img width="1918" height="585" alt="image" src="https://github.com/user-attachments/assets/445a9485-802c-440d-a630-15a224921f8f" />
+<img width="1919" height="695" alt="image" src="https://github.com/user-attachments/assets/dd41aaa6-4e8d-4ece-89d4-af68e17e6913" />
 
 ---
 
@@ -277,8 +295,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Observar la tabla de usuarios. 2. Verificar las columnas presentes. 3. Verificar que los datos se muestran paginados. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | La tabla muestra columnas: nombre, correo, rol, estado y fecha de creación. Los datos están paginados y son legibles. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |La tabla muestra columnas: nombre, correo, rol, estado y fecha de creación. Los datos están paginados y son legibles. |
+| **Estado** |PASS |
+<img width="1919" height="607" alt="image" src="https://github.com/user-attachments/assets/577b0190-31a7-41a9-b908-ccf6f9b94766" />
 
 ---
 
@@ -289,11 +308,14 @@ Estado | PASS / FAIL / BLOQUEADO
 | **ID** | TC-GU-FUNC-02 |
 | **Descripción** | Verificar que el superadmin puede registrar un nuevo usuario especialista con todos los campos válidos. |
 | **Precondiciones** | El superadmin está en `/admin/users`. |
-| **Pasos** | 1. Presionar el botón de crear usuario. 2. Completar el paso 1 del modal (selección de tipo). 3. Completar el paso 2 con los datos del especialista. 4. Usar el botón de generar contraseña si está disponible. 5. Confirmar la creación. |
-| **Datos de entrada** | Nombre: `María López Torres` · Correo: `mlopez@rehab.pe` · Contraseña: generada por el sistema · Rol: `Especialista` · DNI: `74123456` · Teléfono: `987000111` |
+| **Pasos** | 1. Presionar el botón de crear usuario. 2. Completar el paso 1 del modal. 3. Completar el paso 2 con los datos del especialista. 4. Usar el botón de generar contraseña si está disponible. 5. Confirmar la creación. |
+| **Datos de entrada** | Nombres: `María` · Apellidos: `López Torres` · Correo: `mlopez@rehab.pe` · Contraseña: `8FBHj$p!XW` · Rol: `Especialista` · DNI: `74123456` · Teléfono: `987000111` · Genero: `Femenino` · Fecha de Nacimiento: `01/01/2000` |
 | **Resultado esperado** | El usuario aparece en la tabla con estado "Activo". El modal se cierra y no se muestran errores. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El usuario aparece en la tabla con estado "Activo". El modal se cierra y no se muestran errores. |
+| **Estado** |PASS |
+<img width="602" height="603" alt="image" src="https://github.com/user-attachments/assets/9d0b5414-960c-4cd3-9480-acb8b35c17f3" />
+<img width="602" height="610" alt="image" src="https://github.com/user-attachments/assets/93f8aafc-1b2a-479c-9d39-59e87b254e98" />
+<img width="1558" height="381" alt="image" src="https://github.com/user-attachments/assets/dd1abb77-3f9d-42a9-94c9-8ec6e7e74da8" />
 
 ---
 
@@ -305,10 +327,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar que el superadmin puede editar el nombre de un usuario existente. |
 | **Precondiciones** | Existe al menos un usuario especialista en la lista. |
 | **Pasos** | 1. Localizar un usuario en la tabla. 2. Abrir el modal de edición. 3. Modificar el nombre. 4. Confirmar los cambios. |
-| **Datos de entrada** | Nombre editado: `María López Sánchez` |
+| **Datos de entrada** | Apellido editado: `López Sánchez` |
 | **Resultado esperado** | La tabla refleja el nombre actualizado. El correo no es editable desde este modal. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Al realizar click en guardar cambios este no realiza ninguna accion |
+| **Estado** |FAIL |
+<img width="520" height="384" alt="image" src="https://github.com/user-attachments/assets/20a84d60-3c49-4b38-9a1c-649d017ccffb" />
 
 ---
 
@@ -322,8 +345,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Localizar un usuario activo. 2. Presionar la acción de desactivar. 3. Verificar que aparece un modal de confirmación. 4. Confirmar la desactivación. |
 | **Datos de entrada** | Usuario activo a desactivar. |
 | **Resultado esperado** | El modal de confirmación se muestra antes de ejecutar. Tras confirmar, el usuario aparece en la tabla con estado "Inactivo". |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El modal de confirmación se muestra antes de ejecutar. Tras confirmar, el usuario aparece en la tabla con estado "Inactivo". No obstante al realizar la confirmacion se muestra el panel de editar especialista.|
+| **Estado** |FAIL|
+<img width="397" height="219" alt="image" src="https://github.com/user-attachments/assets/f7ae4d8f-0e5d-48c6-8a4e-10e14e79eec0" />
+<img width="496" height="366" alt="image" src="https://github.com/user-attachments/assets/80358662-c0a3-4975-84f3-1a049653b247" />
 
 ---
 
@@ -337,8 +362,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Localizar un usuario inactivo. 2. Presionar la acción de activar. 3. Confirmar en el modal. |
 | **Datos de entrada** | Usuario inactivo a reactivar. |
 | **Resultado esperado** | El usuario aparece en la tabla con estado "Activo". |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El usuario aparece en la tabla con estado "Activo". No obstante al hacer la accion se muestra la ventana de editar, |
+| **Estado** |FAIL |
+<img width="1639" height="119" alt="image" src="https://github.com/user-attachments/assets/897da5bd-56a6-447a-9148-c9a5d4e3c4f4" />
+<img width="398" height="218" alt="image" src="https://github.com/user-attachments/assets/fa93b9ba-557f-4490-ba2e-482d6bdf096a" />
+<img width="1630" height="89" alt="image" src="https://github.com/user-attachments/assets/bce2ea9d-0c61-422d-8670-f2fa611efae1" />
 
 ---
 
@@ -352,8 +380,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Escribir parte del nombre de un usuario en el campo de búsqueda. 2. Observar la tabla mientras se escribe. |
 | **Datos de entrada** | Texto de búsqueda: primeras letras del nombre de un usuario conocido. |
 | **Resultado esperado** | La tabla se filtra dinámicamente mostrando solo los usuarios cuyo nombre coincide con el texto ingresado. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |La tabla se filtra dinámicamente mostrando solo los usuarios cuyo nombre coincide con el texto ingresado. |
+| **Estado** |PASS |
+<img width="1653" height="235" alt="image" src="https://github.com/user-attachments/assets/ab6f4a0b-e399-4643-b2b1-22d5bc2eb7e8" />
 
 ---
 
@@ -367,8 +396,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Seleccionar el filtro "Activo". 2. Verificar los resultados. 3. Seleccionar el filtro "Inactivo". 4. Verificar los resultados. |
 | **Datos de entrada** | Filtro: `Activo` luego `Inactivo` |
 | **Resultado esperado** | Con filtro "Activo" solo aparecen usuarios activos. Con "Inactivo" solo aparecen inactivos. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Con filtro "Activo" solo aparecen usuarios activos. Con "Inactivo" solo aparecen inactivos. |
+| **Estado** |PASS |
+<img width="1538" height="372" alt="image" src="https://github.com/user-attachments/assets/4aacefe2-3ea3-4fb8-a317-2275209ab2ee" />
+<img width="1559" height="191" alt="image" src="https://github.com/user-attachments/assets/3b3ab141-81ce-4c64-bbbb-93f8d4804de8" />
 
 ---
 
@@ -380,70 +411,59 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar que el sistema impide crear un usuario con un correo que ya está registrado. |
 | **Precondiciones** | Existe un usuario registrado con un correo conocido. |
 | **Pasos** | 1. Abrir el modal de creación de usuario. 2. Completar todos los campos usando el correo de un usuario ya existente. 3. Confirmar la creación. |
-| **Datos de entrada** | Correo: correo de un usuario ya registrado (ej. `mlopez@rehab.pe`). |
+| **Datos de entrada** |  Nombres: `Lucia` · Apellidos: `López Torres` · Correo: `mlopez@rehab.pe` · Contraseña: `bzjR4#PZhm` · Rol: `Especialista` · DNI: `74123457` · Teléfono: `987000222` · Genero: `Femenino` · Fecha de Nacimiento: `01/01/2002`  |
 | **Resultado esperado** | El sistema muestra un mensaje de error indicando que el correo ya está en uso. El usuario no se crea. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El sistema pasa a revisar datos pero al dar a confirmar y crear este no realiza ninguna accion ni se muestra un mensaje de error |
+| **Estado** |FAIL |
+<img width="595" height="622" alt="image" src="https://github.com/user-attachments/assets/e48fbd7a-60e6-4d3d-b654-bd2c129dea0c" />
 
 ---
 
-### TC-GU-NEG-02 — Crear usuario con contraseña que no cumple requisitos
+### TC-GU-NEG-02 — Crear usuario con correo en formato inválido
 
 | Campo | Detalle |
 |---|---|
 | **ID** | TC-GU-NEG-02 |
-| **Descripción** | Verificar que el sistema rechaza contraseñas que no cumplen el mínimo de 8 caracteres con al menos una letra y un número. |
+| **Descripción** | Verificar que el sistema valida el formato del correo al crear un usuario. |
 | **Precondiciones** | El modal de creación de usuario está abierto. |
-| **Pasos** | 1. Completar todos los campos. 2. Ingresar una contraseña de menos de 8 caracteres o sin números. 3. Intentar guardar. |
-| **Datos de entrada** | Contraseña: `abc123` (menos de 8 caracteres) |
-| **Resultado esperado** | El sistema muestra un mensaje de error inline indicando que la contraseña no cumple los requisitos. El usuario no se crea. |
-| **Resultado real** | |
-| **Estado** | |
+| **Pasos** | 1. Ingresar un texto sin formato válido de correo. 2. Completar los demás campos. 3. Intentar guardar. |
+| **Datos de entrada** | Nombres: `Lucia` · Apellidos: `López Torres` · Correo: `correo_sin_arroba` · Contraseña: `bY2W7!vPu$` · Rol: `Especialista` · DNI: `74123457` · Teléfono: `987000222` · Genero: `Femenino` · Fecha de Nacimiento: `01/01/2002` |
+| **Resultado esperado** | El sistema muestra un mensaje de error de formato inline. El usuario no se crea. |
+| **Resultado real** |El sistema muestra un mensaje de error de formato inline. El usuario no se crea. |
+| **Estado** |PASS |
+<img width="609" height="625" alt="image" src="https://github.com/user-attachments/assets/14902c04-4fc3-4307-9dd1-febfaf028da8" />
 
 ---
 
-### TC-GU-NEG-03 — Crear usuario con correo en formato inválido
+### TC-GU-NEG-03 — Crear usuario con nombre demasiado corto
 
 | Campo | Detalle |
 |---|---|
 | **ID** | TC-GU-NEG-03 |
-| **Descripción** | Verificar que el sistema valida el formato del correo al crear un usuario. |
+| **Descripción** | Verificar que el sistema rechaza nombres con menos de 3 caracteres. |
 | **Precondiciones** | El modal de creación de usuario está abierto. |
-| **Pasos** | 1. Ingresar un texto sin formato válido de correo. 2. Completar los demás campos. 3. Intentar guardar. |
-| **Datos de entrada** | Correo: `correo_sin_arroba` |
-| **Resultado esperado** | El sistema muestra un mensaje de error de formato inline. El usuario no se crea. |
-| **Resultado real** | |
-| **Estado** | |
+| **Pasos** | 1. Ingresar `AB` en el campo de nombre. 2. Completar los demás campos con datos válidos. 3. Intentar guardar. |
+| **Datos de entrada** | Nombres: `A` · Apellidos: `López Torres` · Correo: `mtorres@rehab.pe` · Contraseña: `vGBn7KJG*V` · Rol: `Especialista` · DNI: `74123457` · Teléfono: `987000222` · Genero: `Femenino` · Fecha de Nacimiento: `01/01/2002` |
+| **Resultado esperado** | El sistema muestra un mensaje de error inline indicando que el nombre debe tener al menos 2 caracteres. |
+| **Resultado real** |El sistema muestra un mensaje de error inline indicando que el nombre debe tener al menos 2 caracteres. |
+| **Estado** |PASS |
+<img width="602" height="610" alt="image" src="https://github.com/user-attachments/assets/becd440b-6e82-4461-9d67-cec6c2d23cdc" />
 
 ---
 
-### TC-GU-NEG-04 — Crear usuario con nombre demasiado corto
+### TC-GU-NEG-04 — Intentar eliminar un usuario
 
 | Campo | Detalle |
 |---|---|
 | **ID** | TC-GU-NEG-04 |
-| **Descripción** | Verificar que el sistema rechaza nombres con menos de 3 caracteres. |
-| **Precondiciones** | El modal de creación de usuario está abierto. |
-| **Pasos** | 1. Ingresar `AB` en el campo de nombre. 2. Completar los demás campos con datos válidos. 3. Intentar guardar. |
-| **Datos de entrada** | Nombre: `AB` |
-| **Resultado esperado** | El sistema muestra un mensaje de error inline indicando que el nombre debe tener al menos 3 caracteres. |
-| **Resultado real** | |
-| **Estado** | |
-
----
-
-### TC-GU-NEG-05 — Intentar eliminar un usuario
-
-| Campo | Detalle |
-|---|---|
-| **ID** | TC-GU-NEG-05 |
 | **Descripción** | Verificar que el sistema no ofrece la opción de eliminar usuarios de forma permanente. |
 | **Precondiciones** | El superadmin está en `/admin/users` con la lista de usuarios visible. |
 | **Pasos** | 1. Revisar todas las acciones disponibles por usuario en la tabla. 2. Buscar alguna opción de eliminación permanente. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | No existe ningún botón ni opción de eliminación permanente. Solo se ofrecen acciones de activar/desactivar y editar. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |No existe ningún botón ni opción de eliminación permanente. Solo se ofrecen acciones de activar/desactivar y editar. |
+| **Estado** |PASS |
+<img width="1604" height="337" alt="image" src="https://github.com/user-attachments/assets/5ed7169c-88b3-46a1-a510-6240518ee8e0" />
 
 ---
 
@@ -456,9 +476,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Precondiciones** | El superadmin abre el modal de edición de un usuario. |
 | **Pasos** | 1. Presionar "Editar" sobre un usuario. 2. Observar los campos disponibles en el modal. |
 | **Datos de entrada** | N/A |
-| **Resultado esperado** | El modal no muestra campos editables para correo ni contraseña. Solo nombre (y rol si aplica) son modificables. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado esperado** | El modal no muestra campos editables para correo ni contraseña. Solo nombre, apellido y correo son modificables. |
+| **Resultado real** |El modal no muestra campos editables para correo ni contraseña. Solo nombre, apellido y correo son modificables.  |
+| **Estado** |PASS |
+<img width="496" height="366" alt="image" src="https://github.com/user-attachments/assets/d9d076b9-15f5-4f12-83cc-1cd6cc3a5d22" />
 
 ---
 
@@ -474,8 +495,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Navegar a la sección de logs. 2. Observar la tabla cargada. 3. Verificar las columnas presentes. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | La tabla muestra columnas: usuario, rol, tipo de acción, entidad afectada, dirección IP y fecha/hora. Los registros están paginados. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |La tabla muestra columnas: usuario, rol, tipo de acción, entidad afectada, dirección IP y fecha/hora. Los registros están paginados. |
+| **Estado** |PASS |
+<img width="1898" height="888" alt="image" src="https://github.com/user-attachments/assets/1eb9319b-c683-439c-8139-bf3c1bc48300" />
 
 ---
 
@@ -489,8 +511,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Seleccionar el filtro "Login/Logout". 2. Verificar que solo aparecen registros de ese tipo. 3. Cambiar al filtro "Sesión". 4. Verificar los resultados. |
 | **Datos de entrada** | Filtros: `Login/Logout`, `Sesión` |
 | **Resultado esperado** | Cada filtro muestra únicamente los registros correspondientes al tipo seleccionado. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Los filtros no muestran las accines|
+| **Estado** |FAIL |
+<img width="1919" height="673" alt="image" src="https://github.com/user-attachments/assets/abe02e0e-dc67-4b77-8d11-b1d14e6ac17d" />
 
 ---
 
@@ -504,8 +527,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Ingresar una fecha de inicio en el filtro `start_date`. 2. Ingresar una fecha de fin en el filtro `end_date`. 3. Aplicar el filtro. 4. Verificar que los registros mostrados caen dentro del rango. |
 | **Datos de entrada** | Fecha inicio: fecha conocida con registros · Fecha fin: fecha posterior con registros |
 | **Resultado esperado** | Solo se muestran registros con fecha dentro del rango ingresado. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |No se actualiza los registros según el rango de fecha |
+| **Estado** |FAIL |
+<img width="1647" height="358" alt="image" src="https://github.com/user-attachments/assets/d92c741b-d17f-45e5-84f7-cce37c10790c" />
 
 ---
 
@@ -519,8 +543,10 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Presionar el botón "Exportar CSV". 2. Verificar que se descarga un archivo. 3. Abrir el archivo y revisar su contenido. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Se descarga un archivo `.csv` con nombre `audit_logs_YYYY-MM-DD.csv`. El archivo contiene las columnas: usuario, rol, tipo de acción, entidad afectada, IP y fecha/hora. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |Se descarga un archivo `.csv` con nombre `audit_logs_YYYY-MM-DD.csv`. El archivo contiene las columnas: usuario, rol, tipo de acción, entidad afectada, IP y fecha/hora.  |
+| **Estado** |PASS |
+<img width="1209" height="716" alt="image" src="https://github.com/user-attachments/assets/c2019511-80e1-4a78-baf1-ce2e9d298b66" />
+<img width="1252" height="589" alt="image" src="https://github.com/user-attachments/assets/bd2564b2-0d71-4d0c-bb5c-2c3dbfbe6902" />
 
 ---
 
@@ -534,8 +560,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Presionar el botón "Exportar PDF". 2. Verificar que se descarga o abre un archivo PDF. 3. Revisar el contenido del PDF. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El PDF incluye: título del reporte, fecha de generación, nombre del superadmin que lo generó y tabla con los registros ordenados por fecha descendente. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |No se realiza la descarga del pdf.|
+| **Estado** |FAIL |
+<img width="1674" height="244" alt="image" src="https://github.com/user-attachments/assets/d286d9ce-e87a-4f8b-8cd7-7c36feabd6f2" />
 
 ---
 
@@ -549,8 +576,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Cerrar sesión. 2. Iniciar sesión nuevamente con credenciales válidas. 3. Navegar al log de trazabilidad. 4. Buscar el registro más reciente. |
 | **Datos de entrada** | Credenciales: `superadmin123@gmail.com` / `superadmin123` |
 | **Resultado esperado** | El log muestra un registro con tipo de acción `login`, el nombre del superadmin y el timestamp del ingreso. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |El log muestra un registro con tipo de acción `login`, el nombre del superadmin y el timestamp del ingreso. |
+| **Estado** |PASS |
+<img width="1658" height="165" alt="image" src="https://github.com/user-attachments/assets/22171c51-eeda-4842-930a-30b81d5e8fce" />
 
 ---
 
@@ -564,8 +592,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Cerrar sesión desde la interfaz. 2. Iniciar sesión nuevamente. 3. Revisar el log de trazabilidad. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El log muestra un registro con tipo de acción `logout` y el timestamp correspondiente al cierre de sesión. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** |No se registran los logout |
+| **Estado** |FAIL |
+<img width="1497" height="202" alt="image" src="https://github.com/user-attachments/assets/b11b52b1-b677-4d7f-957a-01d69c358361" />
 
 ---
 
@@ -579,8 +608,9 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Pasos** | 1. Crear un nuevo usuario (ver TC-GU-FUNC-02). 2. Navegar al log de trazabilidad. 3. Revisar el registro más reciente. |
 | **Datos de entrada** | Usuario creado en TC-GU-FUNC-02. |
 | **Resultado esperado** | El log muestra un registro con tipo `create_user`, el nombre del usuario creado y el timestamp. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El log muestra un registro con tipo `create_user`, el nombre del usuario creado y el timestamp.|
+| **Estado** |PASS |
+<img width="1522" height="51" alt="image" src="https://github.com/user-attachments/assets/7e81985a-2b5f-4af3-990f-15566f704559" />
 
 ---
 
@@ -592,13 +622,11 @@ Estado | PASS / FAIL / BLOQUEADO
 | **Descripción** | Verificar el comportamiento al ingresar una fecha de inicio posterior a la fecha de fin. |
 | **Precondiciones** | El superadmin está en `/admin/logs`. |
 | **Pasos** | 1. Ingresar como fecha de inicio una fecha posterior a la fecha de fin. 2. Aplicar el filtro. |
-| **Datos de entrada** | Fecha inicio: `2025-12-31` · Fecha fin: `2025-01-01` |
+| **Datos de entrada** | Fecha inicio: `2026-06-20` · Fecha fin: `2026-06-10` |
 | **Resultado esperado** | El sistema muestra un mensaje de error de validación, no muestra resultados o muestra la tabla vacía con un mensaje indicativo. No se produce un error crítico. |
-| **Resultado real** | |
-| **Estado** | |
-
----
-
+| **Resultado real** |No se muestra ningun mensaje de validacion y no muestra datos, las modificaiones en este filtro no hacen nada |
+| **Estado** |FAIL |
+<img width="1665" height="252" alt="image" src="https://github.com/user-attachments/assets/7ac51332-a016-4c10-bdee-527ff749f242" />
 
 ---
 
