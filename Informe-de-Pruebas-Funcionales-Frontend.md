@@ -1,5 +1,16 @@
 # Pruebas de Funcionalidad
 
+## Entorno de Pruebas (QA)
+
+Las pruebas funcionales fueron ejecutadas en un entorno de pruebas controlado y compartido, 
+accesible para todos los integrantes del equipo. Este entorno es independiente del entorno 
+de desarrollo local, garantizando condiciones homogéneas durante la ejecución de los casos de prueba.
+
+| Componente | URL |
+|------------|-----|
+| Frontend | https://ps-proyecto-final-a8-frontend.vercel.app |
+| Backend / API (Swagger) | https://rehab-backend-qa.onrender.com/docs |
+
 ## Convenciones
 
 | Campo | Descripción |
