@@ -1,0 +1,1 @@
+# Informe de Pruebas de Integración Frontend - Backend
