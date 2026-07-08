@@ -45,8 +45,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Ingresar un correo y/o contraseña incorrectos. 2. Presionar **Iniciar sesión**. |
 | **Datos de entrada** | Correo o contraseña inválidos. |
 | **Resultado esperado** | El sistema muestra el mensaje **"Credenciales inválidas"**, no crea la sesión, no revela si el correo existe y registra el intento fallido en el log de trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | Se |
 | **Estado** | PASS |
+
+**Evidencia:**
+
+<img width="466" height="551" alt="image" src="https://github.com/user-attachments/assets/6b78f5ef-9b6b-4748-9771-0c68b705fa0a" />
 
 ---
 
@@ -63,6 +67,10 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
+
+<img width="456" height="582" alt="image" src="https://github.com/user-attachments/assets/16a3d996-aeb0-4858-b3ef-2f5a0b2c0d48" />
+
 ---
 
 ## PA-AUTH-004 — Recuperar contraseña
@@ -78,6 +86,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-AUTH-005 — Cambiar contraseña desde enlace de recuperación
@@ -92,6 +101,8 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El sistema actualiza la contraseña, invalida el enlace de recuperación, registra el cambio en la trazabilidad, muestra un mensaje de éxito y redirige al usuario a la pantalla de inicio de sesión. |
 | **Resultado real** |  |
 | **Estado** | PASS |
+
+**Evidencia:**
 ---
 
 
@@ -109,6 +120,8 @@ Esto según los distintos módulos.
 | **Resultado esperado** | La tabla muestra nombre, correo, rol y estado. Los filtros restringen correctamente los resultados, la búsqueda admite coincidencias parciales y los filtros pueden utilizarse de forma combinada. |
 | **Resultado real** |  |
 | **Estado** | PASS |
+
+**Evidencia:**
 ---
 
 ## PA-USR-002 — Crear usuario
@@ -123,6 +136,8 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El sistema crea el usuario en estado activo, valida los campos obligatorios y el formato del correo, impide correos duplicados, muestra un mensaje de confirmación, agrega el usuario al listado y registra la acción en el log de trazabilidad. |
 | **Resultado real** |  |
 | **Estado** | PASS |
+
+**Evidencia:**
 
 ---
 
@@ -139,6 +154,8 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
+
 ---
 
 ## PA-USR-004 — Activar / Desactivar cuenta de usuario
@@ -153,6 +170,8 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El estado del usuario cambia correctamente, un usuario desactivado no puede continuar realizando acciones o iniciar sesión, un usuario inactivo puede reactivarse y la acción queda registrada en el log de trazabilidad. |
 | **Resultado real** |  |
 | **Estado** | PASS |
+
+**Evidencia:**
 
 ---
 
@@ -169,6 +188,9 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
+
+
 ## 3. Dashboard de Administración (ADM) — Superadmin
 
 ## PA-ADM-001 — Conteo de usuarios activos
@@ -184,6 +206,8 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
+
 ---
 
 ## PA-ADM-002 — Accesos rápidos del dashboard
@@ -198,6 +222,7 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El acceso **Crear usuario** redirige al formulario de creación de usuarios y **Ver logs** redirige al log global de trazabilidad. |
 | **Resultado real** |  |
 | **Estado** | PASS |
+
 
 ---
 
