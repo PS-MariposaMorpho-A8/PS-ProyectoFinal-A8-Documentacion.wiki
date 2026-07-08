@@ -1,142 +1,241 @@
-# Informe de Pruebas de Integración Frontend–Backend
+# 1. Introducción
 
-## 1. Introducción
+Las pruebas de integración tuvieron como propósito verificar la correcta comunicación entre la aplicación frontend y el backend del proyecto **RehaACV**, asegurando que el intercambio de información mediante la API REST se realice de forma segura, consistente y conforme a los requisitos funcionales del sistema.
 
-Las pruebas de integración tuvieron como propósito verificar la correcta comunicación entre la aplicación frontend y el backend del proyecto **RehaACV**, garantizando que el intercambio de información mediante los servicios REST se realizara de forma segura, consistente y conforme a las especificaciones funcionales del sistema.
+El backend fue desarrollado utilizando **FastAPI**, exponiendo servicios REST versionados bajo el prefijo `/api/v1`, mientras que el frontend fue implementado en **React** utilizando una arquitectura centralizada basada en **Axios**, **Zustand** y **TypeScript** para el consumo de los servicios.
 
-La arquitectura implementada utiliza un backend desarrollado con **FastAPI**, encargado de exponer los servicios de negocio mediante una API REST versionada, mientras que el frontend desarrollado en **React** consume dichos servicios a través de un cliente HTTP centralizado basado en **Axios**. La integración incorpora mecanismos de autenticación mediante tokens JWT, validación automática de datos con modelos Pydantic, manejo centralizado de errores HTTP, control de estado mediante Zustand y documentación OpenAPI para asegurar la consistencia entre ambas aplicaciones.
-
-Las pruebas se enfocaron en validar los siguientes aspectos:
-
-- Comunicación entre frontend y backend mediante peticiones HTTP.
-- Correcta configuración de CORS para permitir el acceso desde el cliente.
-- Validación de contratos de datos definidos mediante esquemas Pydantic.
-- Funcionamiento de los mecanismos de autenticación y autorización.
-- Manejo uniforme de errores HTTP por parte del frontend.
-- Integración de los módulos principales del sistema.
-- Disponibilidad del servidor mediante el endpoint de *Health Check*.
-- Comunicación con el módulo de realidad virtual desarrollado en Unity.
-
-Los resultados obtenidos permitieron comprobar que la arquitectura de integración responde de manera consistente frente a escenarios normales y excepcionales, garantizando la estabilidad de la comunicación entre ambas capas del sistema.
+La estrategia de pruebas se centró en validar la integración de ambos componentes mediante el consumo de los diferentes endpoints de la API, verificando aspectos relacionados con autenticación, autorización, validación de datos, comunicación HTTP, manejo de errores, acceso a módulos funcionales y disponibilidad del servidor.
 
 ---
 
-# 2. Estrategia de Integración y Capa de Comunicaciones
+# 2. Objetivos
 
-La integración entre el frontend y el backend del sistema se implementa mediante una arquitectura de comunicaciones centralizada, cuyo objetivo es garantizar la consistencia, seguridad y mantenibilidad de todas las solicitudes HTTP intercambiadas entre ambas aplicaciones.
+## Objetivo General
 
-El frontend utiliza una instancia única de Axios (`axiosInstance.ts`) como cliente HTTP principal. Esta instancia configura automáticamente la URL base de la API mediante variables de entorno, permitiendo modificar el entorno de ejecución (desarrollo, pruebas o producción) sin alterar el código fuente. Asimismo, todas las solicitudes utilizan el formato **JSON** como estándar para el intercambio de información.
+Verificar la correcta integración entre el frontend y el backend del sistema mediante el consumo de los servicios REST, asegurando que la comunicación entre ambas aplicaciones sea consistente, segura y funcional.
 
-Para fortalecer la seguridad de la comunicación, el sistema implementa **interceptores de petición** encargados de obtener automáticamente el token JWT almacenado en el estado global administrado mediante **Zustand**. Cuando el usuario se encuentra autenticado, el interceptor agrega la cabecera `Authorization` con el esquema `Bearer Token` a cada solicitud dirigida a los endpoints protegidos, evitando que los desarrolladores deban gestionar manualmente las credenciales en cada servicio.
+## Objetivos Específicos
 
-De manera complementaria, los **interceptores de respuesta** permiten centralizar el tratamiento de errores devueltos por el backend. En caso de recibir una respuesta HTTP **401 (Unauthorized)**, el sistema ejecuta automáticamente el cierre de sesión del usuario, elimina las credenciales almacenadas y redirige la aplicación hacia la pantalla de autenticación. Para otros códigos de error como **403**, **404**, **422** y **500**, el frontend presenta mensajes informativos mediante notificaciones visuales, ofreciendo una respuesta uniforme y mejorando la experiencia del usuario.
-
-La organización de la comunicación se complementa mediante una **capa de servicios especializada**, donde cada módulo funcional (usuarios, pacientes, sesiones clínicas, dashboards, autenticación, entre otros) encapsula los endpoints correspondientes. Esta separación favorece la reutilización del código, simplifica el mantenimiento y facilita la ejecución de pruebas de integración.
-
-Adicionalmente, tanto las solicitudes como las respuestas están fuertemente tipadas utilizando **TypeScript** en el frontend y modelos **Pydantic** en el backend. Esta estrategia permite detectar inconsistencias estructurales antes de la ejecución y asegura que los datos intercambiados respeten los contratos definidos por la API.
-
-Finalmente, la incorporación de un **entorno Mock** configurable mediante la variable `USE_MOCK` permite desacoplar temporalmente el frontend del backend durante el desarrollo, facilitando la construcción paralela de funcionalidades y la ejecución de pruebas cuando alguno de los componentes no se encuentra disponible.
-
----
-
-# 3. Casos de Prueba de Integración
-
-## Caso de Prueba 1. Validación de CORS
-
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Verificar que el backend acepte solicitudes provenientes del frontend. |
-| **Endpoint** | Cualquier endpoint de la API (por ejemplo `/api/v1/patients`). |
-| **Precondición** | Frontend ejecutándose en un origen diferente al backend. |
-| **Procedimiento** | Realizar una petición GET desde el navegador utilizando Axios. |
-| **Resultado esperado** | El navegador no bloquea la solicitud por políticas CORS y el backend responde correctamente. |
-| **Resultado obtenido** | La comunicación se realizó exitosamente gracias a la configuración del middleware `CORSMiddleware`. |
-| **Estado** | ✅ Aprobado |
+- Validar la correcta comunicación HTTP entre frontend y backend.
+- Verificar el funcionamiento de la autenticación basada en JWT.
+- Comprobar la correcta configuración de CORS.
+- Validar el manejo centralizado de errores HTTP.
+- Verificar el cumplimiento de los contratos de datos definidos mediante modelos Pydantic.
+- Confirmar el funcionamiento de los principales módulos consumidos por el frontend.
+- Comprobar la disponibilidad del backend mediante el endpoint Health Check.
 
 ---
 
-## Caso de Prueba 2. Validación de Contratos de Datos (HTTP 422)
+# 3. Alcance
 
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Verificar que el backend valide correctamente los datos enviados por el frontend. |
-| **Endpoint** | `POST /api/v1/patients` |
-| **Entrada** | Enviar un campo obligatorio vacío o con un tipo de dato incorrecto. |
-| **Resultado esperado** | El backend devuelve el código HTTP **422 (Unprocessable Entity)** indicando los campos inválidos. |
-| **Resultado obtenido** | El frontend muestra el mensaje de validación correspondiente utilizando el interceptor de respuestas. |
-| **Estado** | ✅ Aprobado |
+Las pruebas de integración consideran exclusivamente la comunicación entre el frontend y el backend mediante los endpoints de la API REST.
 
----
+Se incluyen los siguientes módulos:
 
-## Caso de Prueba 3. Autenticación
-
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Verificar el proceso de autenticación mediante JWT. |
-| **Endpoint** | `POST /api/v1/auth/login` |
-| **Procedimiento** | Iniciar sesión con credenciales válidas. |
-| **Resultado esperado** | Recepción del token JWT, almacenamiento en Zustand y autorización automática mediante el interceptor. |
-| **Estado** | ✅ Aprobado |
+- Autenticación
+- Usuarios y perfiles
+- Dashboard
+- Pacientes
+- Documentos
+- Plantillas de sesión
+- Sesiones clínicas
+- Validación de contratos de datos
+- Manejo de errores HTTP
+- Configuración CORS
+- Health Check
 
 ---
 
-## Caso de Prueba 4. Token Expirado
+# 4. Arquitectura de Integración
 
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Verificar el comportamiento cuando el token deja de ser válido. |
-| **Resultado esperado** | El backend responde con HTTP **401 (Unauthorized)**. El frontend ejecuta automáticamente el cierre de sesión y redirecciona al login. |
-| **Estado** | ✅ Aprobado |
+La comunicación entre el frontend y el backend está basada en una arquitectura cliente-servidor mediante servicios REST.
 
----
+## Backend
 
-## Caso de Prueba 5. Gestión de Sesiones Clínicas
+El backend fue desarrollado utilizando **FastAPI**, exponiendo los servicios bajo el prefijo:
 
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Verificar el registro y consulta de sesiones clínicas. |
-| **Endpoint** | `/api/v1/sessions` |
-| **Operaciones** | `GET`, `POST`, `PATCH` y `DELETE`. |
-| **Resultado esperado** | Las operaciones CRUD se ejecutan correctamente y la interfaz refleja inmediatamente los cambios realizados. |
-| **Estado** | ✅ Aprobado |
+```
+/api/v1
+```
 
----
+Los principales módulos disponibles son:
 
-## Caso de Prueba 6. Dashboards
+- Auth
+- Users
+- Patients
+- Sessions
+- Session Templates
+- Dashboards
+- Documents
 
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Verificar la obtención de indicadores estadísticos. |
-| **Endpoint** | `/api/v1/dashboards` |
-| **Resultado esperado** | Los gráficos reciben la información correctamente y muestran los indicadores sin inconsistencias. |
-| **Estado** | ✅ Aprobado |
+FastAPI implementa:
+
+- Validación automática mediante Pydantic.
+- Documentación OpenAPI (Swagger).
+- Middleware CORS.
+- Respuestas JSON tipadas.
 
 ---
 
-## Caso de Prueba 7. Integración con Unity
+## Frontend
 
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Validar la comunicación entre el backend y el motor Unity. |
-| **Endpoint** | `/api/v1/unity_runtime` |
-| **Resultado esperado** | El backend recibe y procesa correctamente los eventos enviados por Unity, almacenando la información correspondiente para su posterior consulta desde el frontend. |
-| **Estado** | ✅ Aprobado |
+El frontend consume la API mediante una instancia centralizada de Axios.
 
----
+Las características principales son:
 
-## Caso de Prueba 8. Health Check
-
-| Elemento | Descripción |
-|----------|-------------|
-| **Objetivo** | Verificar la disponibilidad del servidor antes de realizar operaciones. |
-| **Endpoint** | `GET /health` |
-| **Resultado esperado** | El backend responde con `{ "status": "ok" }` cuando los servicios están disponibles. En caso contrario, el frontend informa al usuario sobre la indisponibilidad del servidor y evita ejecutar operaciones adicionales. |
-| **Estado** | ✅ Aprobado |
+- Base URL configurable mediante variables de entorno.
+- Interceptores de peticiones.
+- Interceptores de respuestas.
+- Gestión del JWT mediante Zustand.
+- Tipado estricto con TypeScript.
+- Servicios desacoplados por módulo.
 
 ---
 
-# 4. Conclusiones
+# 5. Estrategia de Integración y Capa de Comunicaciones
 
-Las pruebas de integración evidenciaron que la arquitectura implementada proporciona una comunicación robusta entre el frontend y el backend. La utilización de **FastAPI** junto con **React** y **Axios** permitió establecer un intercambio de información eficiente mediante servicios REST, mientras que el uso de interceptores, autenticación basada en JWT, validaciones con **Pydantic** y tipado estricto contribuyó a reducir errores de comunicación y garantizar la consistencia de los datos.
+La integración entre el frontend y el backend se implementa mediante una arquitectura centralizada de comunicaciones basada en Axios.
 
-Asimismo, la validación del endpoint de disponibilidad (*Health Check*), el manejo centralizado de errores HTTP y la integración con el módulo Unity demostraron que el sistema responde adecuadamente tanto en condiciones normales como ante situaciones excepcionales, proporcionando una experiencia de usuario estable y facilitando el mantenimiento de la aplicación.
+Cada solicitud realizada por la aplicación utiliza una única instancia HTTP configurada con la URL base del backend, garantizando uniformidad en todas las peticiones.
+
+Los interceptores de petición obtienen automáticamente el token JWT almacenado en Zustand e incorporan la cabecera:
+
+```
+Authorization: Bearer <token>
+```
+
+cuando el usuario se encuentra autenticado.
+
+Por otra parte, los interceptores de respuesta centralizan el tratamiento de errores HTTP, permitiendo que toda la aplicación responda de manera uniforme ante situaciones excepcionales.
+
+Los códigos manejados son:
+
+| Código | Acción del Frontend |
+|---------|---------------------|
+| 401 | Cierre automático de sesión y redirección al Login |
+| 403 | Notificación de permisos insuficientes |
+| 404 | Notificación de recurso inexistente |
+| 422 | Visualización de errores de validación |
+| 500 | Notificación de error interno del servidor |
+
+Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, los contratos de datos se mantienen consistentes durante toda la comunicación.
+
+---
+
+# 6. Plan de Pruebas de Integración
+
+## 6.1 Comunicación Frontend – Backend
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-INT-01 | Validación de CORS | Verificar que el navegador permita la comunicación entre frontend y backend. |
+| PI-INT-02 | Health Check | Verificar la disponibilidad del servidor mediante `/health`. |
+| PI-INT-03 | Contratos de datos inválidos | Validar respuestas HTTP 422 cuando el frontend envía datos incorrectos. |
+| PI-INT-04 | Configuración de Base URL | Verificar que todas las peticiones utilicen correctamente la URL configurada. |
+| PI-INT-05 | Inyección automática del JWT | Verificar que Axios agregue automáticamente el token en las solicitudes protegidas. |
+
+---
+
+## 6.2 Integración de Autenticación
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-AUTH-01 | Inicio de sesión | Obtener correctamente un JWT. |
+| PI-AUTH-02 | Consulta de perfil | Consumir correctamente el endpoint protegido utilizando el JWT. |
+| PI-AUTH-03 | Cambio de contraseña | Verificar la actualización de credenciales mediante la API. |
+| PI-AUTH-04 | Recuperación de contraseña | Verificar el flujo completo de recuperación. |
+| PI-AUTH-05 | Cierre de sesión | Finalizar correctamente la sesión del usuario. |
+| PI-AUTH-06 | Token expirado | Validar el manejo automático del error HTTP 401. |
+| PI-AUTH-07 | Acceso sin autenticación | Verificar que los endpoints protegidos rechacen usuarios sin token. |
+
+---
+
+## 6.3 Integración Dashboard
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-DASH-01 | Dashboard de administrador | Consultar estadísticas generales. |
+| PI-DASH-02 | Dashboard de especialista | Consultar estadísticas del especialista. |
+| PI-DASH-03 | Restricción por permisos | Verificar respuesta HTTP 403 para usuarios sin autorización. |
+
+---
+
+## 6.4 Integración de Pacientes
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-PAT-01 | Registrar paciente | Crear correctamente un paciente desde el frontend. |
+| PI-PAT-02 | Consultar paciente | Obtener información detallada del paciente. |
+| PI-PAT-03 | Actualizar paciente | Modificar datos existentes. |
+| PI-PAT-04 | Archivar paciente | Cambiar correctamente el estado del paciente. |
+| PI-PAT-05 | Buscar pacientes | Validar filtros y búsquedas. |
+| PI-PAT-06 | Paciente inexistente | Validar respuesta HTTP 404. |
+
+---
+
+## 6.5 Integración de Documentos
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-DOC-01 | Generación de consentimiento | Descargar correctamente el PDF generado por el backend. |
+
+---
+
+## 6.6 Integración de Plantillas
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-TEMP-01 | Crear plantilla | Registrar una plantilla de sesión. |
+| PI-TEMP-02 | Consultar plantilla | Obtener la información de una plantilla. |
+| PI-TEMP-03 | Actualizar plantilla | Modificar una plantilla existente. |
+
+---
+
+## 6.7 Integración de Sesiones Clínicas
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-SES-01 | Crear sesión | Registrar una sesión clínica. |
+| PI-SES-02 | Consultar sesiones | Obtener el listado de sesiones. |
+| PI-SES-03 | Actualizar sesión | Modificar datos de una sesión. |
+| PI-SES-04 | Iniciar sesión clínica | Cambiar el estado de la sesión. |
+| PI-SES-05 | Finalizar sesión | Completar correctamente una sesión. |
+| PI-SES-06 | Cancelar sesión | Cancelar una sesión activa. |
+| PI-SES-07 | Gestión de notas clínicas | Registrar y consultar notas clínicas. |
+| PI-SES-08 | Validaciones de creación | Verificar restricciones de creación mediante respuestas HTTP 422 y 403. |
+
+---
+
+## 6.8 Manejo de Errores HTTP
+
+| Código | Caso de prueba | Objetivo |
+|---------|----------------|----------|
+| PI-ERR-01 | Error HTTP 401 | Verificar cierre automático de sesión. |
+| PI-ERR-02 | Error HTTP 403 | Mostrar mensaje de permisos insuficientes. |
+| PI-ERR-03 | Error HTTP 404 | Mostrar mensaje de recurso inexistente. |
+| PI-ERR-04 | Error HTTP 422 | Mostrar errores de validación provenientes de Pydantic. |
+| PI-ERR-05 | Error HTTP 500 | Mostrar mensaje de error interno del servidor. |
+
+---
+
+# 7. Resultados Esperados
+
+Las pruebas de integración serán consideradas satisfactorias cuando:
+
+- El frontend consuma correctamente todos los endpoints de la API.
+- Las respuestas HTTP sean interpretadas correctamente.
+- Los tokens JWT sean administrados automáticamente.
+- Los errores HTTP sean manejados por los interceptores de Axios.
+- Los contratos de datos definidos mediante Pydantic sean respetados.
+- El Health Check reporte correctamente el estado del servidor.
+- Los módulos funcionales respondan conforme a los requisitos establecidos.
+
+---
+
+# 8. Conclusiones
+
+Las pruebas de integración permiten validar que la comunicación entre el frontend y el backend del sistema RehaACV funciona de manera correcta mediante el consumo de los servicios REST desarrollados con FastAPI.
+
+La utilización de Axios como cliente HTTP centralizado, el uso de interceptores para la administración automática del token JWT, la gestión del estado mediante Zustand y la validación de datos con Pydantic proporcionan una arquitectura robusta que reduce errores de comunicación y garantiza la consistencia de la información intercambiada.
+
+Asimismo, la validación de aspectos como CORS, Health Check, autenticación, manejo de errores HTTP y consumo de los módulos principales demuestra que el sistema presenta una integración estable entre ambas capas de software, cumpliendo los requisitos funcionales definidos para la aplicación.
