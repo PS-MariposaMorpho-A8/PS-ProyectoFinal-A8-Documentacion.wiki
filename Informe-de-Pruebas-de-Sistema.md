@@ -101,13 +101,13 @@
 | **Pasos** | 1. Con la sesión en curso, presionar el botón "Finalizar". 2. Verificar que aparece un modal de confirmación. 3. Confirmar la finalización. 4. Observar la redirección. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El sistema muestra modal de confirmación antes de finalizar. Tras confirmar, la sesión pasa a `completed` y redirige automáticamente a la vista de resultados. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El sistema muestra modal de confirmación antes de finalizar. Tras confirmar, la sesión pasa a `completed` y redirige automáticamente a la vista de resultados.  |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d0bebcdd-feea-4600-a4cc-e01049c59fd6" />
 
-<img width="1184" height="798" alt="image" src="https://github.com/user-attachments/assets/031202c9-4a50-4b42-92c1-7484950fd5e5" />
+<img width="1920" height="899" alt="image" src="https://github.com/user-attachments/assets/e683ec8f-0373-4f6f-a79b-100eac392586" />
 
 ---
 
@@ -235,11 +235,13 @@
 | **Pasos** | 1. Navegar a los resultados de la sesión completada. 2. Verificar la sección de resumen. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Se muestran: nombre del paciente, especialista, fecha, duración real y parámetros usados (velocidad, rocas, monedas, duración configurada). |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se muestran: nombre del paciente, especialista, fecha, duración real y parámetros usados (velocidad, rocas, monedas, duración configurada). |
+| **Estado** | PASS |
 
 **Evidencia:**
+<img width="1920" height="899" alt="image" src="https://github.com/user-attachments/assets/e683ec8f-0373-4f6f-a79b-100eac392586" />
 <img width="1136" height="803" alt="image" src="https://github.com/user-attachments/assets/e083a0e4-cc60-4b83-b94c-d2b5d28a28cd" />
+
 
 ---
 
@@ -344,7 +346,7 @@
 | **Datos de entrada** | Nota: `Paciente mostró mejora en equilibrio lateral. Se recomienda aumentar dificultad en próxima sesión.` |
 | **Resultado esperado** | La nota queda guardada y visible en el campo. |
 | **Resultado real** | Se observa que Se queda guardada la nota de observación que se hizo al inicio. |
-| **Estado** | |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="646" height="427" alt="image" src="https://github.com/user-attachments/assets/35c7f5fe-743d-4c99-b92e-cbba478852e2" />
