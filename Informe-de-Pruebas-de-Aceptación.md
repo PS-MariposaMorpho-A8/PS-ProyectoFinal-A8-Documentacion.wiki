@@ -29,7 +29,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Abrir la pantalla de login. 2. Ingresar un correo válido. 3. Ingresar la contraseña correcta. 4. Presionar **Iniciar sesión**. |
 | **Datos de entrada** | Email y contraseña válidos de un usuario con rol **Superadmin** o **Especialista**. |
 | **Resultado esperado** | El sistema autentica al usuario, crea la sesión, registra el inicio de sesión en la trazabilidad y redirige al dashboard correspondiente al rol del usuario. No permite acceder a rutas de otro rol. |
-| **Resultado real** |  |
+| **Resultado real** |  Se accedió como Superadmin con éxito. |
 | **Estado** | PASS |
 
 **Evidencia:**
@@ -47,7 +47,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Ingresar un correo y/o contraseña incorrectos. 2. Presionar **Iniciar sesión**. |
 | **Datos de entrada** | Correo o contraseña inválidos. |
 | **Resultado esperado** | El sistema muestra el mensaje **"Credenciales inválidas"**, no crea la sesión, no revela si el correo existe y registra el intento fallido en el log de trazabilidad. |
-| **Resultado real** | Se |
+| **Resultado real** | Se muestra un mensaje cuando el correo o contraseña son incorrectos. |
 | **Estado** | PASS |
 
 **Evidencia:**
@@ -66,7 +66,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Abrir la pantalla de login. 2. Ingresar el correo de la cuenta inactiva. 3. Ingresar la contraseña correcta. 4. Presionar **Iniciar sesión**. |
 | **Datos de entrada** | Correo y contraseña válidos de una cuenta inactiva. |
 | **Resultado esperado** | El sistema muestra el mensaje **"Cuenta inactiva. Contacte al administrador"**, no crea la sesión y registra el intento en el log de trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | No se accede con esta cuenta y se muestra que es una cuenta inactiva. |
 | **Estado** | PASS |
 
 **Evidencia:**
@@ -140,10 +140,13 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al formulario de creación. 2. Completar nombre, correo, contraseña temporal y rol. 3. Presionar **Guardar**. |
 | **Datos de entrada** | Nombre válido, correo con formato válido, contraseña temporal y rol Especialista. |
 | **Resultado esperado** | El sistema crea el usuario en estado activo, valida los campos obligatorios y el formato del correo, impide correos duplicados, muestra un mensaje de confirmación, agrega el usuario al listado y registra la acción en el log de trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | Permite la creación de nuevos usuarios con datos personales. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="602" height="603" alt="image" src="https://github.com/user-attachments/assets/e9e7b988-7c8d-408c-ac9f-80f5b042b16a" />
+<img width="602" height="610" alt="image" src="https://github.com/user-attachments/assets/91b4bc7b-5536-4849-90e5-677d491a6655" />
+<img width="1558" height="381" alt="image" src="https://github.com/user-attachments/assets/df62c3f8-47ff-44f3-8bd2-3065226e5ebf" />
 
 ---
 
@@ -157,10 +160,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Seleccionar un usuario del listado. 2. Abrir la opción **Editar**. 3. Modificar los datos necesarios. 4. Guardar los cambios. |
 | **Datos de entrada** | Nuevos datos personales y/o rol del usuario. |
 | **Resultado esperado** | El formulario carga la información actual, valida los campos obligatorios, actualiza los datos correctamente, muestra un mensaje de éxito y registra en la trazabilidad los campos modificados. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No guarda los cambios del perfil. |
+| **Estado** | FAIL |
 
 **Evidencia:**
+<img width="520" height="384" alt="image" src="https://github.com/user-attachments/assets/64d5251c-82d5-4f63-bf41-ae3b4eb0ea9d" />
 
 ---
 
@@ -174,10 +178,15 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al listado de usuarios. 2. Seleccionar un usuario. 3. Cambiar su estado entre activo e inactivo. |
 | **Datos de entrada** | Usuario existente. |
 | **Resultado esperado** | El estado del usuario cambia correctamente, un usuario desactivado no puede continuar realizando acciones o iniciar sesión, un usuario inactivo puede reactivarse y la acción queda registrada en el log de trazabilidad. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | El modal de confirmación aparece y el usuario pasa a "Inactivo". Sin embargo, al confirmar también se abre el panel de edición del especialista. El usuario pasa a "Activo", pero al ejecutar la acción también se abre el panel de edición. |
+| **Estado** | FAIL |
 
 **Evidencia:**
+<img width="397" height="219" alt="image" src="https://github.com/user-attachments/assets/a5aa5a9d-5aed-47fa-90e1-d1ea3c29d912" />
+<img width="496" height="366" alt="image" src="https://github.com/user-attachments/assets/dd7a5b42-da09-4782-9fc3-d6cad8df02ab" />
+<img width="1639" height="119" alt="image" src="https://github.com/user-attachments/assets/629a2be2-4702-42d1-ad34-161b3bea9cc7" />
+<img width="398" height="218" alt="image" src="https://github.com/user-attachments/assets/14a74036-033e-4dc6-a4f8-057b69975c6a" />
+<img width="1630" height="89" alt="image" src="https://github.com/user-attachments/assets/5e0101bb-f930-4a1a-b96a-68a29634e07d" />
 
 ---
 
@@ -191,10 +200,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al listado de usuarios. 2. Seleccionar un usuario. 3. Abrir la opción **Ver trazabilidad**. |
 | **Datos de entrada** | Usuario existente. |
 | **Resultado esperado** | El sistema muestra únicamente los eventos del usuario seleccionado, incluyendo acción, entidad afectada, fecha y hora, ordenados cronológicamente del más reciente al más antiguo. |
-| **Resultado real** |  |
+| **Resultado real** | La tabla muestra todas las columnas esperadas con registros paginados. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1898" height="888" alt="image" src="https://github.com/user-attachments/assets/92614169-c8fa-429d-997c-cd1f023a037b" />
 
 
 ## 3. Dashboard de Administración (ADM) — Superadmin
