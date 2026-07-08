@@ -134,6 +134,75 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-INT-04 | Configuración de Base URL | Verificar que todas las peticiones utilicen correctamente la URL configurada. |
 | PI-INT-05 | Inyección automática del JWT | Verificar que Axios agregue automáticamente el token en las solicitudes protegidas. |
 
+### PI-INT-01 — Validación de CORS
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-INT-01 |
+| **Descripción** | Verificar que el navegador permita la comunicación entre el frontend y el backend mediante la configuración CORS del servidor. |
+| **Precondiciones** | Backend y frontend en ejecución. El middleware `CORSMiddleware` está habilitado. |
+| **Pasos** | 1. Iniciar el backend.<br>2. Iniciar el frontend.<br>3. Abrir la aplicación en el navegador.<br>4. Abrir las herramientas del desarrollador (F12).<br>5. Ir a la pestaña **Network**.<br>6. Ejecutar una acción que consuma la API. |
+| **Datos de entrada** | URL Frontend: `http://localhost:5173`<br>Backend: `http://localhost:8000/api/v1` |
+| **Resultado esperado** | La petición HTTP es aceptada por el navegador sin errores relacionados con CORS y el backend responde correctamente. |
+| **Resultado real** | La solicitud fue procesada correctamente sin bloqueos por políticas CORS y se obtuvo una respuesta HTTP satisfactoria. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 134613" src="https://github.com/user-attachments/assets/74801ec9-9494-42c3-ab6d-06c507827cbe" />
+
+### PI-INT-02 — Verificación del Health Check
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-INT-02 |
+| **Descripción** | Verificar que el endpoint `/health` informe correctamente la disponibilidad del servidor. |
+| **Precondiciones** | Backend en ejecución. |
+| **Pasos** | 1. Abrir Postman.<br>2. Seleccionar el Environment **RehaACV - Local**.<br>3. Crear una petición GET hacia `{{baseUrl}}/health`.<br>4. Enviar la solicitud. |
+| **Datos de entrada** | Método: GET<br>URL: `{{baseUrl}}/health` |
+| **Resultado esperado** | El servidor responde HTTP **200 OK** con el cuerpo `{ "status": "ok" }`. |
+| **Resultado real** | El servidor respondió HTTP 200 indicando que el servicio se encuentra disponible. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 135620" src="https://github.com/user-attachments/assets/e9aab8c7-35fd-4a13-9fda-d7a834250dc4" />
+
+### PI-INT-03 — Validación de contratos de datos
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-INT-03 |
+| **Descripción** | Verificar que el backend rechace datos inválidos devolviendo HTTP 422 conforme a los modelos Pydantic. |
+| **Precondiciones** | Usuario autenticado con un token JWT válido. |
+| **Pasos** | 1. Abrir Postman.<br>2. Enviar una petición POST a un endpoint que requiera datos obligatorios.<br>3. Omitir un campo obligatorio.<br>4. Enviar la solicitud. |
+| **Datos de entrada** | JSON incompleto o con tipos de datos incorrectos. |
+| **Resultado esperado** | El backend responde HTTP **422 Unprocessable Entity** indicando el campo inválido. |
+| **Resultado real** | El backend devolvió HTTP 422 indicando el error de validación correspondiente. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 140409" src="https://github.com/user-attachments/assets/c9aff44f-3c9d-44c5-9b77-b12ebbc4859f" />
+
+
+
+### PI-INT-04 — Configuración de Base URL
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-INT-04 |
+| **Descripción** | Verificar que todas las solicitudes del frontend utilicen correctamente la URL base configurada. |
+| **Precondiciones** | Frontend configurado con la variable `API_URL`. |
+| **Pasos** | 1. Abrir la aplicación.<br>2. Abrir las herramientas del desarrollador.<br>3. Acceder a la pestaña **Network**.<br>4. Ejecutar una operación que consuma la API.<br>5. Verificar la URL utilizada. |
+| **Datos de entrada** | Ninguno. |
+| **Resultado esperado** | Todas las solicitudes utilizan la URL base configurada (`API_URL`). |
+| **Resultado real** | Todas las peticiones utilizaron correctamente la URL configurada en el cliente HTTP. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+
 ---
 
 ## 6.2 Integración de Autenticación
