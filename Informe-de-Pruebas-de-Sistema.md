@@ -10,8 +10,8 @@
 | **Pasos** | 1. Navegar a `/specialist/sessions/config`. 2. Seleccionar un paciente activo. 3. Configurar los parámetros con los sliders. 4. Ingresar fecha y hora en el campo `scheduled_at`. 5. Presionar el botón de guardar/crear sesión. 6. Navegar a la lista de sesiones. |
 | **Datos de entrada** | Paciente: paciente activo registrado · Velocidad: `1.5` · Rocas: `15` · Monedas: `30` · Duración: `180s` · Sensibilidad: `5` · Kinect: activado · Fecha programada: fecha futura válida |
 | **Resultado esperado** | La sesión aparece en la lista con estado `scheduled`. Los botones disponibles son "Editar", "Lanzar sesión" y "Cancelar". |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se creó Correctamente la sesión. La sesión aparece en la lista con estado scheduled. Los botones disponibles son "Editar", "Lanzar sesión" y "Cancelar". |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1670" height="131" alt="image" src="https://github.com/user-attachments/assets/251d3e9c-acf2-4a09-8bee-bdd5cc2e302e" />
@@ -28,8 +28,8 @@
 | **Pasos** | 1. En la lista de sesiones, presionar "Lanzar sesión" sobre una sesión programada. 2. Observar la pantalla que aparece. |
 | **Datos de entrada** | Sesión en estado `scheduled`. |
 | **Resultado esperado** | Se muestra la fase `pre` con el resumen del paciente, los parámetros configurados, el estado de conexión del Kinect y un checklist de seguridad antes de iniciar. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se muestra el chequeo de seguridad de manera correcta antes de iniciar con la sesión. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1680" height="858" alt="image" src="https://github.com/user-attachments/assets/a2c6d8a4-febb-4e17-95a7-2b0e98a9c634" />
@@ -46,8 +46,8 @@
 | **Pasos** | 1. Completar el checklist de seguridad. 2. Presionar el botón "Lanzar sesión". 3. Observar si Unity se abre automáticamente. 4. Verificar que el temporizador inicia. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El ejecutable Unity se lanza automáticamente. El sistema entra en fase `run` mostrando el temporizador en tiempo real. La sesión queda en estado `in_progress`. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El ejecutable Unity se lanza automáticamente. El sistema entra en fase run mostrando el temporizador en tiempo real. La sesión queda en estado in_progress. El resultado de la prueba fue exitoso. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1693" height="879" alt="image" src="https://github.com/user-attachments/assets/daf12125-b12b-4f1b-994e-1e557d39f8a9" />
@@ -65,8 +65,8 @@
 | **Pasos** | 1. Con la sesión activa en fase `run`, presionar el botón "Pausar". 2. Observar el temporizador. 3. Verificar el estado de los controles. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El temporizador se detiene. El estado interno pasa a `in_progress` con `is_run: false`. Aparece el botón "Reanudar". |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El temporizador se detiene y se muestran botones de Regresar, Reintentar y Reanudar. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8f34431f-00b9-4bd1-a418-bb5d25cd1335" />
@@ -84,7 +84,7 @@
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El temporizador retoma el conteo desde donde se pausó. El estado vuelve a `in_progress` activo. |
 | **Resultado real** |SOLO FUNCIONA CON EL ESC EL BOTON PLAY |
-| **Estado** | |
+| **Estado** | FAIL |
 
 **Evidencia:**
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2bdb4af3-c042-4226-9787-e3f6d3831988" />
@@ -121,8 +121,8 @@
 | **Pasos** | 1. En la lista de sesiones, presionar "Cancelar" sobre una sesión programada. 2. Verificar que aparece el diálogo de confirmación con el nombre del paciente. 3. Confirmar. |
 | **Datos de entrada** | Sesión en estado `scheduled`. |
 | **Resultado esperado** | El diálogo muestra el nombre del paciente. Tras confirmar, la sesión pasa a estado `cancelled` y desaparecen los botones de acción. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se cancela la sesión con éxito, mostrando el estado de la sesión como "cancelled". |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1667" height="110" alt="image" src="https://github.com/user-attachments/assets/cbd963da-d354-4f62-8b03-dd643595ab95" />
@@ -141,8 +141,8 @@
 | **Pasos** | 1. Navegar a la lista de sesiones. 2. Observar los botones disponibles para cada sesión según su estado. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | `scheduled` → "Editar", "Lanzar sesión", "Cancelar", "Cancelar". `completed` → "Ver resultados". `cancelled` → sin acciones. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se visualizan botones de acciones según el estado de la sesión. Las sesiones con el estado de "Programado" muestran las acciones Editar, Lanzar sesión, Cancelar. Las sesiones con el estado de "Terminada" muestran la acción Ver resultados. Las sesiones con el estado de "Cancelada" no muestran ninguna acción.|
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1647" height="564" alt="image" src="https://github.com/user-attachments/assets/118615b6-12f5-44d4-b1c7-97c98198847c" />
@@ -159,8 +159,8 @@
 | **Pasos** | 1. Con la sesión en curso, esperar a que el juego Unity termine por tiempo. 2. Observar si el sistema detecta el cierre automático. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El sistema detecta `auto_completed: true` mediante polling, pasa a la fase `done` automáticamente y muestra el botón "Ver resultados" sin necesidad de que el especialista presione "Finalizar". |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El sistema detecta cierre automático, muestra el botón "Ver resultados" sin necesidad de que el especialista presione "Finalizar". |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1920" height="899" alt="image" src="https://github.com/user-attachments/assets/064f6570-be74-4d6f-945f-839068881c0c" />
@@ -177,8 +177,8 @@
 | **Pasos** | 1. En la lista de sesiones, presionar "Cancelar" sobre la sesión en curso. 2. Verificar el diálogo de confirmación. 3. Confirmar. |
 | **Datos de entrada** | Sesión en estado `in_progress`. |
 | **Resultado esperado** | El diálogo de confirmación se muestra. Tras confirmar, la sesión pasa a `cancelled`. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | La sesión se cancela con éxito, aparece un cuadro de diálogo anunciando la cancelación de la sesión y no se registran datos de la sesión. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/aa8aa3e2-2ede-42ea-95f5-9c3770175b22" />
@@ -196,8 +196,8 @@
 | **Pasos** | 1. Desconectar el Kinect. 2. Intentar lanzar la sesión desde la lista. 3. Observar la pantalla de pre-sesión. |
 | **Datos de entrada** | Kinect desconectado. |
 | **Resultado esperado** | La pantalla de pre-sesión muestra una advertencia visual sobre el Kinect desconectado. El botón de inicio sigue disponible para que el especialista decida continuar bajo su responsabilidad. |
-| **Resultado real** |SE LANZA EL JUEGO CON NORMALIDAD NO SE PUEDE REALIZAR ACCIONES |
-| **Estado** | |
+| **Resultado real** |Se lanza el juego con normalidad, no se pueden realizar acciones |
+| **Estado** | FAIL |
 
 **Evidencia:**
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f9b85e2d-fd36-4fe7-b446-8e2c769747ce" />
@@ -214,8 +214,8 @@
 | **Pasos** | 1. Con la sesión en curso, observar el temporizador durante al menos 10 segundos. 2. Verificar que el conteo avanza segundo a segundo. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El temporizador avanza de forma continua y en tiempo real mientras la sesión está activa. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El temporizador avanza sin detenerse mientras que la sesión esté activa. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/99ccac1a-240b-43d1-afce-49f8c76fee3f" />
@@ -253,8 +253,8 @@
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Localizar la sección "Trayectoria del Centro de Masa". 3. Observar la gráfica. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Se muestra un scatter chart con CoM X vs CoM Z. Si algún valor supera `|x| > 0.04m` o `|y| > 0.04m`, se muestra una alerta visual. El eje Z no se visualiza. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se muestra la trayectoria del centro de masa resultante de la sesión en 2 dimensiones. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="678" height="478" alt="image" src="https://github.com/user-attachments/assets/45a29f02-d464-4be8-bf04-8893fcee8099" />
@@ -270,9 +270,9 @@
 | **Precondiciones** | Sesión `completed` con datos Kinect registrados. |
 | **Pasos** | 1. En la vista de resultados, localizar las secciones de Plano Frontal y Plano Transversal. 2. Observar ambas gráficas. |
 | **Datos de entrada** | N/A |
-| **Resultado esperado** | Plano Frontal muestra CoM X y Tilt en el tiempo (alerta si `|tilt| > 16°`). Plano Transversal muestra CoM Z y Pitch (alerta si `|pitch| > 8°`). |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado esperado** | Plano Frontal muestra CoM X y Tilt en el tiempo (alerta si `tilt > 16°`). Plano Transversal muestra CoM Z y Pitch (alerta si `pitch > 8°`). |
+| **Resultado real** | Las gráficas de los planos se muestran correctamente. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="652" height="787" alt="image" src="https://github.com/user-attachments/assets/7baa5d8f-da86-4114-9f93-cf0e1d04b0b8" />
@@ -290,8 +290,8 @@
 | **Pasos** | 1. En la vista de resultados, localizar la sección de parámetros de movimiento. 2. Verificar las métricas presentes. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | La tabla muestra: puntaje, monedas, rocas, tiempo, desplazamiento, área elíptica, índice de estabilidad y desplazamiento angular. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se muestran los parámetros exitosamente así como el valor de estos obtenidos durante la sesión. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="728" height="525" alt="image" src="https://github.com/user-attachments/assets/262c8072-b945-4d65-a5b6-56a235ed2974" />
@@ -307,8 +307,8 @@
 | **Pasos** | 1. Acceder a los resultados de la sesión más reciente. 2. Localizar la sección de comparativa. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Se muestra la tabla delta con duración y puntaje comparados, además de los valores de referencia: área elíptica (ref: 12.50 cm²), índice de estabilidad (ref: 3.10 cm) y desplazamiento angular (ref: 15.40°). |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se logra comparar 2 sesión, además de ver diferencias en el valor de las métricas de ambas. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="653" height="409" alt="image" src="https://github.com/user-attachments/assets/9909db47-11da-4672-9678-f391423039a6" />
