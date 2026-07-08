@@ -270,10 +270,13 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Iniciar sesión. 2. Cerrar sesión. 3. Consultar el log de trazabilidad. |
 | **Datos de entrada** | Usuario válido. |
 | **Resultado esperado** | El sistema registra automáticamente los eventos de login y logout con usuario, rol, IP y timestamp. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | El log muestra el registro con tipo login, nombre del superadmin y timestamp. No se registran los eventos logout. |
+| **Estado** | FAIL |
 
 **Evidencia:**
+<img width="1658" height="165" alt="image" src="https://github.com/user-attachments/assets/a5cdc54e-415a-46c2-bf90-51dbb32152ac" />
+<img width="1497" height="202" alt="image" src="https://github.com/user-attachments/assets/83182047-5e97-43d1-800e-2cbc531e1bf7" />
+
 ---
 
 ## PA-LOG-002 — Registro automático de creación/edición/archivado de paciente
@@ -286,10 +289,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Crear, editar o archivar un paciente. 2. Consultar el log. |
 | **Datos de entrada** | Datos válidos de un paciente. |
 | **Resultado esperado** | El sistema registra la acción indicando usuario responsable, paciente afectado, campos modificados (si corresponde) y timestamp. El archivado se registra como una acción diferenciada. |
-| **Resultado real** |  |
+| **Resultado real** | El log muestra el registro con tipo create_user, nombre del usuario y timestamp. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1522" height="51" alt="image" src="https://github.com/user-attachments/assets/2fb977ac-2073-4458-9887-55f60e564371" />
+
 ---
 
 ## PA-LOG-003 — Registro automático de inicio de sesión de juego
@@ -350,10 +355,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al log global. 2. Aplicar filtros por usuario, acción y rango de fechas. 3. Navegar entre páginas si existen múltiples registros. |
 | **Datos de entrada** | Usuario, tipo de acción y rango de fechas válidos. |
 | **Resultado esperado** | La tabla muestra usuario, rol, acción, entidad afectada y fecha/hora. Los filtros funcionan correctamente, pueden combinarse y la tabla soporta paginación. |
-| **Resultado real** |  |
+| **Resultado real** | El log se logra visualizar con todos los datos: usuario, rol, acción, entidad afectada y fecha/hora |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1597" height="856" alt="image" src="https://github.com/user-attachments/assets/b8b4cb72-36d0-4f3e-839d-65363ebe2912" />
+
 ---
 
 ## PA-LOG-007 — Exportar log de trazabilidad
@@ -366,10 +373,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Aplicar filtros (opcional). 2. Seleccionar exportación en CSV o PDF. |
 | **Datos de entrada** | Formato CSV o PDF. |
 | **Resultado esperado** | El sistema genera un archivo descargable respetando los filtros activos, conserva la estructura esperada y registra la acción de exportación en la trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | 	Se descarga el reporte de sesión con éxito con los parámetros de la sesión. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1227" height="930" alt="image" src="https://github.com/user-attachments/assets/86cb4657-32e7-4dd1-882c-6c30fd9011aa" />
+
 ---
 
 ## PA-LOG-008 — Visualización de log de trazabilidad propio
