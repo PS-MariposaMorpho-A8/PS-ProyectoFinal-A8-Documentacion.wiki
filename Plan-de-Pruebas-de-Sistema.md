@@ -1,1 +1,1 @@
-*Taylor y Ronald
+*Taylor 
