@@ -33,6 +33,8 @@ Esto según los distintos módulos.
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1919" height="1031" alt="image" src="https://github.com/user-attachments/assets/b614aa57-cf16-4745-b640-907fd13ee001" />
+
 ---
 
 ### PA-AUTH-02 — Manejo de error: credenciales inválidas
@@ -87,6 +89,7 @@ Esto según los distintos módulos.
 | **Estado** | PASS |
 
 **Evidencia:**
+
 ---
 
 ## PA-AUTH-005 — Cambiar contraseña desde enlace de recuperación
@@ -103,6 +106,9 @@ Esto según los distintos módulos.
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1369" height="455" alt="image" src="https://github.com/user-attachments/assets/bd8b1f44-d3e9-48e6-8d5d-f44c8c8b7875" />
+
+
 ---
 
 
