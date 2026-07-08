@@ -223,7 +223,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
-
+**Evidencia:**
 ---
 
 ## PA-ADM-003 — Actividad reciente del sistema
@@ -239,6 +239,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## 4. Log de Trazabilidad (LOG)
@@ -256,6 +257,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-LOG-002 — Registro automático de creación/edición/archivado de paciente
@@ -271,6 +273,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-LOG-003 — Registro automático de inicio de sesión de juego
@@ -286,6 +289,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-LOG-004 — Registro automático de fin de sesión de juego
@@ -301,6 +305,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-LOG-005 — Registro automático de generación/descarga de reporte PDF
@@ -316,6 +321,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-LOG-006 — Visualización de log de trazabilidad global
@@ -331,6 +337,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-LOG-007 — Exportar log de trazabilidad
@@ -346,6 +353,7 @@ Esto según los distintos módulos.
 | **Resultado real** |  |
 | **Estado** | PASS |
 
+**Evidencia:**
 ---
 
 ## PA-LOG-008 — Visualización de log de trazabilidad propio
@@ -360,6 +368,8 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El sistema muestra únicamente las acciones del Especialista autenticado, impide el acceso a registros de otros usuarios y presenta las columnas de acción, entidad afectada, fecha y hora. |
 | **Resultado real** |  |
 | **Estado** | PASS |
+
+**Evidencia:**
 ---
 
 ## 5. Dashboard del Especialista (ESP)
