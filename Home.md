@@ -2,7 +2,7 @@
 
 # Índice
 
-1. [[General]]
+1. [[Sistema de Rehabilitación ACV]]
 
    * Descripción del Proyecto
    * Objetivo General
