@@ -2,7 +2,7 @@
 
 ## General
 - [[Home]]
-- [[Borrador Requerimientos Funcionales]]
+- [[Borrador | Requerimientos Funcionales]]
 
 ---
 
