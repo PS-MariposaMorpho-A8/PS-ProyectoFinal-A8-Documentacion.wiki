@@ -325,8 +325,8 @@
 | **Pasos** | 1. Acceder a los resultados de la única sesión del paciente. 2. Localizar la sección de comparativa. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Se muestra el mensaje "Sin sesión anterior para comparar." No se muestra tabla delta. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | No se puede comparar con una sesión anterior ya que es la primera sesión del paciente y se muestra esta aclaración en la pantalla.  |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="658" height="314" alt="image" src="https://github.com/user-attachments/assets/ee8d3ba9-eae0-4ecc-9de0-1d50ca608392" />
@@ -343,7 +343,7 @@
 | **Pasos** | 1. En la vista de resultados, localizar el campo de notas clínicas. 2. Escribir una nota. 3. Presionar guardar. |
 | **Datos de entrada** | Nota: `Paciente mostró mejora en equilibrio lateral. Se recomienda aumentar dificultad en próxima sesión.` |
 | **Resultado esperado** | La nota queda guardada y visible en el campo. |
-| **Resultado real** | |
+| **Resultado real** | Se observa que Se queda guardada la nota de observación que se hizo al inicio. |
 | **Estado** | |
 
 **Evidencia:**
@@ -361,8 +361,8 @@
 | **Pasos** | 1. Localizar el campo de notas clínicas con la nota existente. 2. Modificar el texto. 3. Guardar los cambios. |
 | **Datos de entrada** | Nota editada: `Paciente mostró mejora en equilibrio lateral y lateral derecho. Aumentar dificultad en próxima sesión.` |
 | **Resultado esperado** | La nota se actualiza con el nuevo texto. |
-| **Resultado real** | NO SE ACTUAALZA LA MODIFICAION DE LA NOTA CLINICA|
-| **Estado** | |
+| **Resultado real** | No se actualiza la modificación de la nota clínica independientemente del largo del texto. |
+| **Estado** | FAIL |
 
 **Evidencia:**
 <img width="699" height="415" alt="image" src="https://github.com/user-attachments/assets/eaee1a47-07e4-47ca-a9fc-0cf520cf25b4" />
@@ -380,8 +380,8 @@
 | **Pasos** | 1. En la vista de resultados, presionar "Descargar PDF". 2. Verificar que se descarga el archivo. 3. Abrir el PDF y revisar su contenido. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Se descarga el archivo `reporte_iba_{nombre_paciente}_{id}.pdf`. El PDF incluye: cabecera con datos del paciente y especialista, tabla de configuración, parámetros de movimiento, las tres gráficas capturadas y comparativa si existe. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se descarga el reporte de sesión con éxito con los parámetros de la sesión. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1227" height="930" alt="image" src="https://github.com/user-attachments/assets/99cccde1-af0e-4ee5-851b-b2aa6a3bc865" />
@@ -398,8 +398,8 @@
 | **Pasos** | 1. Tras descargar el PDF, navegar al log de trazabilidad como superadmin. 2. Buscar el registro más reciente. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | El log muestra un registro con tipo `generate_pdf_local` o `generate_report`, referenciando la sesión correspondiente y con el timestamp de la descarga. |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | El log muestra un registro con tipo `generate_pdf_local` o `generate_report`, referenciando la sesión correspondiente y con el timestamp de la descarga con éxito. |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1597" height="856" alt="image" src="https://github.com/user-attachments/assets/fce746a1-70cf-49a7-a615-026ffff6992b" />
@@ -416,8 +416,8 @@
 | **Pasos** | 1. Navegar a la lista de sesiones. 2. Localizar una sesión cancelada. 3. Verificar los botones disponibles. |
 | **Datos de entrada** | Sesión en estado `cancelled`. |
 | **Resultado esperado** | La sesión cancelada no muestra ningún botón de acción, incluyendo "Ver resultados". |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | La sesión cancelada no muestra ningún botón de acción, incluyendo "Ver resultados". |
+| **Estado** | PASS |
 
 **Evidencia:**
 <img width="1666" height="97" alt="image" src="https://github.com/user-attachments/assets/2d975e99-a05c-45e8-ad6c-4176543b0444" />
@@ -434,8 +434,8 @@
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Ir a la pestaña "Historial de Sesiones". 3. Verificar los datos de cada sesión listada. |
 | **Datos de entrada** | N/A |
 | **Resultado esperado** | Las sesiones completadas aparecen con: estado, fecha de inicio (`started_at`), fecha de fin (`ended_at`) y duración real (`real_duration_sec`). |
-| **Resultado real** | |
-| **Estado** | |
+| **Resultado real** | Se puede observar el historial de las sesiones de un paciente, datos como: Fecha, Duración, Estado , Dispositivos. |
+| **Estado** | PASS|
 
 **Evidencia:**
 <img width="1123" height="827" alt="image" src="https://github.com/user-attachments/assets/55263bda-0b8d-4e9b-ab88-9abcc8268af0" />
