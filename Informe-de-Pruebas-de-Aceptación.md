@@ -85,10 +85,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Seleccionar **¿Olvidó su contraseña?**. 2. Ingresar un correo electrónico. 3. Presionar **Enviar**. |
 | **Datos de entrada** | Correo registrado en el sistema. |
 | **Resultado esperado** | El sistema envía un enlace único de recuperación con tiempo de vigencia limitado, registra la solicitud en la trazabilidad y, si el correo no existe, muestra un mensaje neutro sin revelar información. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | Si bien solicita el correo electrónico, no llega a hacer el envío. |
+| **Estado** | FAIL |
 
 **Evidencia:**
+<img width="721" height="695" alt="image" src="https://github.com/user-attachments/assets/2dd1b502-f026-4ccb-b641-f0add68de9e1" />
 
 ---
 
@@ -808,7 +809,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Escribir una nota clínica. 3. Guardar. 4. Editar la nota. |
 | **Datos de entrada** | Texto libre. |
 | **Resultado esperado** | Las notas se almacenan correctamente, permanecen editables en consultas posteriores y no modifican los resultados registrados de la sesión. |
-| **Resultado real** |  |
+| **Resultado real** | Se lograron almacenar de manera correcta las notas |
 | **Estado** | PASS |
 
 ---
@@ -823,7 +824,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Seleccionar **Generar reporte**. |
 | **Datos de entrada** | Sesión con resultados. |
 | **Resultado esperado** | El sistema redirige a la vista de previsualización del reporte con los datos de la sesión precargados. |
-| **Resultado real** |  |
+| **Resultado real** | Existe la opción de generar y descargar un PDF con el reporte de la sesión. |
 | **Estado** | PASS |
 
 ---
@@ -840,7 +841,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al historial del paciente. |
 | **Datos de entrada** | Paciente con sesiones registradas. |
 | **Resultado esperado** | El historial muestra las sesiones desde la más reciente hasta la más antigua, indicando al menos la fecha y duración de cada una. |
-| **Resultado real** |  |
+| **Resultado real** | Se puede cer el historial de sesiones por cada paciente. |
 | **Estado** | PASS |
 
 ---
@@ -854,8 +855,8 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Seleccionar una fecha de inicio. 2. Seleccionar una fecha de fin. 3. Aplicar el filtro. |
 | **Datos de entrada** | Fecha inicial y fecha final válidas. |
 | **Resultado esperado** | Se muestran únicamente las sesiones comprendidas dentro del rango seleccionado. Si no existen resultados se informa explícitamente y el sistema valida que la fecha inicial no sea posterior a la final. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se logró hacer el filtro por fechas. |
+| **Estado** | FAIL |
 
 ---
 
@@ -869,7 +870,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al historial del paciente. 2. Seleccionar una sesión. |
 | **Datos de entrada** | Sesión registrada. |
 | **Resultado esperado** | El sistema redirige a la vista de resultados correspondiente exactamente a la sesión seleccionada. |
-| **Resultado real** |  |
+| **Resultado real** | Se visualiza los resultados de la sección seleccionada con éxito. |
 | **Estado** | PASS |
 ---
 
@@ -885,8 +886,8 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la opción **Generar reporte** desde los resultados de una sesión. 2. Revisar la previsualización. |
 | **Datos de entrada** | Sesión con resultados disponibles. |
 | **Resultado esperado** | La previsualización muestra los datos del paciente, especialista, parámetros de la sesión, gráfica de centro de masa, comparativa con la sesión anterior (si existe) y notas clínicas. El contenido coincide con el que se exportará en el PDF. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No hay una previsualización en sí, son los datos de la sesión, pero cambian los colores de fondo. |
+| **Estado** | FAIL |
 
 ---
 
@@ -900,7 +901,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Confirmar la generación del reporte. 2. Descargar el archivo PDF. |
 | **Datos de entrada** | Reporte listo para exportación. |
 | **Resultado esperado** | El sistema genera y descarga un archivo PDF idéntico a la previsualización, con un nombre que identifica al paciente y la fecha de la sesión. Cada descarga genera un nuevo registro de trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | Se descarga del PDF con éxito. |
 | **Estado** | PASS |
 
 ---
@@ -915,7 +916,7 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Generar o descargar un reporte. 2. Consultar el log de trazabilidad. |
 | **Datos de entrada** | Reporte PDF generado. |
 | **Resultado esperado** | El sistema registra el especialista, paciente, sesión asociada y timestamp. El registro es visible tanto en el log global como en el log propio del usuario. |
-| **Resultado real** |  |
+| **Resultado real** | Se generó el log con éxito. |
 | **Estado** | PASS |
 
 
@@ -933,8 +934,8 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a **Mi cuenta**. 2. Modificar los datos permitidos. 3. Guardar los cambios. |
 | **Datos de entrada** | Datos personales válidos. |
 | **Resultado esperado** | El sistema actualiza el perfil, valida los campos obligatorios, impide modificar el rol del usuario y registra la acción en la trazabilidad. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se logro actualizar los datos del perfil. |
+| **Estado** | FAIL |
 
 ---
 
