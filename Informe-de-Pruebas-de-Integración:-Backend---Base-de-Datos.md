@@ -1,167 +1,144 @@
 # Plan de Pruebas de Integración (Backend)
 
-Resumen de las pruebas de integración implementadas.
+## Descripción
 
-## test_database.py
+Este documento resume la implementación y ejecución de las pruebas de integración del backend desarrollado con FastAPI. Las pruebas utilizan una base de datos SQLite real para validar el funcionamiento conjunto de los endpoints, la lógica de negocio, la seguridad por roles, las restricciones de base de datos, la integración con Unity y la generación de documentos.
 
-**PI-BACK-01**
-Verifica la actualización automática del campo `updated_at` mediante los triggers de SQLite tras modificar registros. Se valida que la marca de tiempo cambie correctamente.
+---
 
-**PI-BACK-02**
-Comprueba las vistas `v_sessions_summary` y `v_patients_last_session` consultando información consolidada. Se valida la consistencia de los datos retornados.
+## Estructura de las pruebas
 
-**PI-BACK-03**
-Verifica la carga inicial de la base de datos y la creación de roles y usuarios por defecto. Se valida la existencia de administrador y especialista.
+Las pruebas se encuentran en `tests/integration/` y utilizan:
 
-**PI-BACK-04**
-Comprueba las restricciones de claves foráneas al registrar referencias inexistentes. Se valida que SQLite genere un error de integridad.
+- Base de datos `test_integration.db`.
+- Fixtures (`db`, `client`, `admin_headers`, `specialist_headers`).
+- `TestClient` de FastAPI.
+- `monkeypatch` para simular SMTP y configuraciones.
 
-**PI-BACK-05**
-Verifica la restricción que impide más de una sesión activa simultáneamente. Se valida el rechazo mediante `IntegrityError`.
+---
 
-## test_auth.py
+## Resumen de archivos de prueba
 
-**PI-BACK-06**
-Verifica que un usuario con credenciales válidas pueda autenticarse mediante `POST /api/v1/auth/login`, obteniendo un token JWT y la información del usuario. Se valida el código 200, el token y el rol asignado.
+### test_database.py
+Valida triggers, vistas SQL, restricciones de integridad y semillas iniciales.
 
-**PI-BACK-07**
-Comprueba que credenciales inválidas sean rechazadas por `POST /api/v1/auth/login`. Se valida la respuesta 401 y el mensaje de error.
+  - **PI-BACK-01:** Verifica actualización automática de `updated_at`.
+  - **PI-BACK-02:** Comprueba las vistas `v_sessions_summary` y `v_patients_last_session`.
+  - **PI-BACK-03:** Valida la creación de roles y usuarios iniciales.
+  - **PI-BACK-04:** Comprueba restricciones de claves foráneas.
+  - **PI-BACK-05:** Verifica la restricción de una única sesión activa.
 
-**PI-BACK-08**
-Verifica el cambio de contraseña mediante `PATCH /api/v1/users/{user_id}` y un nuevo inicio de sesión. Se valida que la contraseña anterior deje de funcionar.
+### test_auth.py
+Comprueba autenticación y seguridad.
 
-**PI-BACK-09**
-Comprueba la solicitud de recuperación de contraseña mediante `POST /api/v1/auth/password-recovery`. Se valida la generación del token.
+  - **PI-BACK-06:** Login exitoso.
+  - **PI-BACK-07:** Login con credenciales inválidas.
+  - **PI-BACK-08:** Cambio de contraseña.
+  - **PI-BACK-09:** Solicitud de recuperación.
+  - **PI-BACK-10:** Confirmación de recuperación.
+  - **PI-BACK-11:** Rechazo de token inválido.
+  - **PI-BACK-12:** Logout e invalidación del token.
 
-**PI-BACK-10**
-Verifica la confirmación de recuperación mediante `POST /api/v1/auth/confirm-password-recovery`. Se valida la actualización de la contraseña.
+### test_users.py
+Gestiona usuarios y auditorías.
 
-**PI-BACK-11**
-Comprueba que un token inválido sea rechazado al acceder a recursos protegidos. Se valida HTTP 401.
+  - **PI-BACK-13:** Crear usuario.
+  - **PI-BACK-14:** Restricción para especialistas.
+  - **PI-BACK-15:** Email duplicado.
+  - **PI-BACK-16:** Actualizar perfil.
+  - **PI-BACK-17:** Desactivar cuenta.
+  - **PI-BACK-18:** Exportar auditoría.
 
-**PI-BACK-12**
-Verifica el cierre de sesión mediante `POST /api/v1/auth/logout`. Se comprueba que el token quede invalidado.
+### test_patients.py
 
-## test_users.py
+  - **PI-BACK-19:** Crear paciente.
+  - **PI-BACK-20:** Validación de datos.
+  - **PI-BACK-21:** Listado por permisos.
+  - **PI-BACK-22:** Actualización y normalización.
+  - **PI-BACK-23:** Archivado lógico.
+  - **PI-BACK-24:** Restricción de acceso cruzado.
 
-**PI-BACK-13**
-Verifica la creación de usuarios por un administrador. Se valida HTTP 201 y el rol asignado.
+### test_session_templates.py
 
-**PI-BACK-14**
-Comprueba que un especialista no pueda crear usuarios. Se valida HTTP 403.
+  - **PI-BACK-25:** Crear plantilla.
+  - **PI-BACK-26:** Validar parámetros.
+  - **PI-BACK-27:** Listar plantillas.
+  - **PI-BACK-28:** Actualizar plantilla.
 
-**PI-BACK-15**
-Verifica que no se permitan correos duplicados. Se valida HTTP 409.
+### test_sessions.py
 
-**PI-BACK-16**
-Comprueba la actualización del perfil de usuario. Se valida la persistencia de los cambios.
+  - **PI-BACK-29:** Agendar sesión.
+  - **PI-BACK-30:** Iniciar sesión.
+  - **PI-BACK-31:** Registrar resultados Kinect.
+  - **PI-BACK-32:** Registrar trayectorias.
+  - **PI-BACK-33:** Completar sesión.
+  - **PI-BACK-34:** Cancelar sesión.
 
-**PI-BACK-17**
-Verifica la desactivación de una cuenta y el bloqueo del acceso posterior.
+### test_unity.py
 
-**PI-BACK-18**
-Comprueba la exportación de auditoría y los permisos según el rol.
+  - **PI-BACK-35:** Lanzamiento de Unity.
+  - **PI-BACK-36:** Monitoreo y autocompletado.
+  - **PI-BACK-40:** Endpoints públicos de prueba.
 
-## test_patients.py
+### test_documents.py
 
-**PI-BACK-19**
-Verifica el registro correcto de un paciente mediante el endpoint correspondiente.
+  - **PI-BACK-37:** Generación de PDF.
 
-**PI-BACK-20**
-Comprueba las validaciones para datos inválidos de pacientes. Se valida HTTP 422.
+### test_dashboards.py
 
-**PI-BACK-21**
-Verifica que el listado de pacientes respete los permisos de cada rol.
+  - **PI-BACK-38:** Dashboard del administrador.
+  - **PI-BACK-39:** Dashboard del especialista.
 
-**PI-BACK-22**
-Comprueba la actualización y normalización de datos del paciente.
+---
 
-**PI-BACK-23**
-Verifica el archivado lógico del paciente sin eliminar el registro.
+## Relación entre archivos y casos del plan
 
-**PI-BACK-24**
-Comprueba que un especialista no pueda acceder a pacientes ajenos.
+| Archivo de Prueba | Casos de Prueba del Plan (PI-BACK) |
+| :--- | :--- |
+| test_database.py | **PI-BACK-01** al **PI-BACK-05** |
+| test_auth.py | **PI-BACK-06** al **PI-BACK-12** |
+| test_users.py | **PI-BACK-13** al **PI-BACK-18** |
+| test_patients.py | **PI-BACK-19** al **PI-BACK-24** |
+| test_session_templates.py | **PI-BACK-25** al **PI-BACK-28** |
+| test_sessions.py | **PI-BACK-29** al **PI-BACK-34** |
+| test_unity.py | **PI-BACK-35**, **PI-BACK-36**, **PI-BACK-40** |
+| test_documents.py | **PI-BACK-37** |
+| test_dashboards.py | **PI-BACK-38**, **PI-BACK-39** |
 
-## test_session_templates.py
+---
 
-**PI-BACK-25**
-Verifica la creación de una plantilla de sesión válida.
+## Decisiones técnicas
 
-**PI-BACK-26**
-Comprueba la validación de parámetros inválidos en plantillas.
+- Uso de SQLite física para mantener persistencia entre conexiones.
+- Aislamiento de pruebas mediante limpieza y reseeding.
+- Mock del lanzador de Unity.
+- Mock de SMTP para recuperación de contraseña.
 
-**PI-BACK-27**
-Verifica el listado de plantillas activas.
+---
 
-**PI-BACK-28**
-Comprueba la actualización de una plantilla existente.
+## Correcciones realizadas
 
-## test_sessions.py
+- Formato correcto de fechas SQLite.
+- Uso de `db.expire_all()` para refrescar entidades.
+- Ajuste de `author_id` a `specialist_id`.
+- Corrección del acceso al rol en respuestas JSON.
+- Adecuación de permisos reales para auditoría.
+- Uso de `tmp_path` para simular el ejecutable de Unity.
 
-**PI-BACK-29**
-Verifica el agendamiento de una sesión de terapia.
+---
 
-**PI-BACK-30**
-Comprueba el inicio de una sesión y el cambio de estado.
+## Resultado de ejecución
 
-**PI-BACK-31**
-Verifica el registro de resultados enviados por Kinect.
+Todas las pruebas fueron ejecutadas correctamente.
 
-**PI-BACK-32**
-Comprueba el almacenamiento de trayectorias de movimiento de Kinect.
+- **39 pruebas ejecutadas**
+- **39 pruebas aprobadas**
+- **0 fallos**
 
-**PI-BACK-33**
-Verifica la finalización correcta de una sesión y el registro de notas.
+Cobertura global obtenida: **76%**.
 
-**PI-BACK-34**
-Comprueba la cancelación de una sesión y la actualización de su estado.
-
-## test_unity.py
-
-**PI-BACK-35**
-Verifica el lanzamiento del cliente Unity y el registro del proceso.
-
-**PI-BACK-36**
-Comprueba el monitoreo del proceso Unity y el autocompletado de la sesión.
-
-## test_documents.py
-
-**PI-BACK-37**
-Verifica la generación correcta de documentos PDF de consentimiento.
-
-## test_dashboards.py
-
-**PI-BACK-38**
-Comprueba el cálculo de estadísticas del dashboard del administrador.
-
-**PI-BACK-39**
-Verifica las estadísticas filtradas del dashboard del especialista.
-
-## test_unity.py
-
-**PI-BACK-40**
-Comprueba los endpoints públicos de prueba de Unity y el registro de datos sin autenticación.
-
-## Relación entre archivos y casos
-
-| Archivo | Casos |
-|---|---|
-| test_database.py | PI-BACK-01 al PI-BACK-05 |
-| test_auth.py | PI-BACK-06 al PI-BACK-12 |
-| test_users.py | PI-BACK-13 al PI-BACK-18 |
-| test_patients.py | PI-BACK-19 al PI-BACK-24 |
-| test_session_templates.py | PI-BACK-25 al PI-BACK-28 |
-| test_sessions.py | PI-BACK-29 al PI-BACK-34 |
-| test_unity.py | PI-BACK-35, PI-BACK-36 y PI-BACK-40 |
-| test_documents.py | PI-BACK-37 |
-| test_dashboards.py | PI-BACK-38 y PI-BACK-39 |
-
-## Resultado
-
-- 39 pruebas ejecutadas.
-- 39 pruebas aprobadas.
-- Cobertura global: **76%**.
+---
 
 ## Conclusión
 
-La suite valida correctamente la integración entre la API, la base de datos, la autenticación, la gestión de pacientes, las sesiones, Unity, los dashboards y la generación de documentos, siendo adecuada para procesos de integración continua.
+La suite valida correctamente la integración entre FastAPI, SQLite, autenticación, pacientes, sesiones, Unity, dashboards y documentos PDF. Además, permite detectar regresiones de forma automática y puede incorporarse fácilmente a procesos de integración continua (CI/CD).
