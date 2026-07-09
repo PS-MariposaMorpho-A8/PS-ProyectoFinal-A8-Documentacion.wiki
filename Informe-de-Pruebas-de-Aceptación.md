@@ -609,8 +609,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Seleccionar **Subir consentimiento**. 3. Cargar un archivo válido. 4. Completar nombre del tutor y fecha de firma. 5. Guardar. |
 | **Datos de entrada** | Archivo PDF/JPG/PNG válido, nombre del tutor y fecha de firma. |
 | **Resultado esperado** | El sistema valida el formato y tamaño del archivo, almacena el documento, cambia el estado del consentimiento a **Registrado** y registra la acción en la trazabilidad. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No permite subir un documento PDF con el consentimiento del paciente |
+| **Estado** | FAIL |
+
+**Evidencia**
+<img width="608" height="468" alt="image" src="https://github.com/user-attachments/assets/66cc8c42-6c95-49c0-8aed-0de04da58f63" />
 
 ---
 
@@ -624,8 +627,8 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Subir un consentimiento. 2. Consultar la información del documento. |
 | **Datos de entrada** | Documento de consentimiento válido. |
 | **Resultado esperado** | Se almacena y muestra el nombre del tutor, usuario que realizó la carga, fecha de firma y fecha de carga generada automáticamente por el sistema. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se logró la subida del documento.  |
+| **Estado** | FAIL |
 
 ---
 
@@ -639,8 +642,10 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Abrir el consentimiento. 3. Descargar el archivo. |
 | **Datos de entrada** | Paciente con consentimiento vigente. |
 | **Resultado esperado** | El sistema muestra el documento junto con su metadata y permite descargar el archivo original sin modificaciones. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | La opción de generación de consentimiento no hizo la descarga de este. |
+| **Estado** | FAIL |
+ **Evidencia**
+<img width="1245" height="158" alt="image" src="https://github.com/user-attachments/assets/e9db684a-b0e7-400b-97f9-2278b7afe54a" />
 
 ---
 
@@ -654,8 +659,8 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Intentar iniciar una nueva sesión de rehabilitación para el paciente. |
 | **Datos de entrada** | Paciente sin consentimiento registrado. |
 | **Resultado esperado** | El botón **Iniciar sesión** permanece deshabilitado o el sistema rechaza la acción mostrando un mensaje que solicita registrar el consentimiento antes de continuar. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | Se puede usar la sesión aún sin el consentimiento firmado. |
+| **Estado** | FAIL |
 
 ---
 
@@ -669,8 +674,8 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al consentimiento del paciente. 2. Cargar una nueva versión. 3. Consultar el historial. |
 | **Datos de entrada** | Nuevo documento de consentimiento válido. |
 | **Resultado esperado** | La nueva versión queda como vigente, las versiones anteriores permanecen disponibles en el historial y la acción se registra en la trazabilidad. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se ha logrado la subida del consentimiento |
+| **Estado** | FAIL |
 
 ---
 
@@ -686,12 +691,15 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a **Nueva sesión**. 2. Seleccionar un paciente. |
 | **Datos de entrada** | Paciente activo. |
 | **Resultado esperado** | Solo se muestran pacientes activos y, al seleccionar uno, el sistema avanza a la configuración de parámetros. |
-| **Resultado real** |  |
+| **Resultado real** | Se crea la nueva sesión para el paciente, primero pasando por la configuración de esta. |
 | **Estado** | PASS |
-
+**Evidencia:**
+<img width="1370" height="207" alt="image" src="https://github.com/user-attachments/assets/b7a4abb6-0fdc-4cb5-9995-22723c1e6dbe" />
+<img width="1511" height="879" alt="image" src="https://github.com/user-attachments/assets/421a3a41-807c-4a63-9275-7b915509a462" />
 ---
 
 ## PA-SES-002 — Configurar parámetros de sesión
+
 
 | Campo | Detalle |
 |---|---|
@@ -701,8 +709,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Ingresar duración. 2. Seleccionar dificultad. 3. Configurar umbrales. 4. Guardar la configuración. |
 | **Datos de entrada** | Duración válida, dificultad predefinida y umbrales dentro del rango permitido. |
 | **Resultado esperado** | El sistema valida todos los parámetros y guarda la configuración para la sesión. |
-| **Resultado real** |  |
+| **Resultado real** | La configuración de la sesión aparecen con valores estándar, pero puede ser ajustado. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="1511" height="879" alt="image" src="https://github.com/user-attachments/assets/421a3a41-807c-4a63-9275-7b915509a462" />
+<img width="616" height="745" alt="image" src="https://github.com/user-attachments/assets/0731f7aa-01e8-41e8-883a-d0974add5062" />
 
 ---
 
