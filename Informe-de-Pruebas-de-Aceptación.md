@@ -1,6 +1,4 @@
-*Ronald
-En esta página generaremos un plan de pruebas de aceptación en base a los requisitos funcionales previamente establecidos.
-Esto según los distintos módulos.
+En esta página se pusieron a prueba los casos de prueba de aceptación del plan de pruebas de aceptación con capturas como evidencias.
 
 ## Índice de Módulos
 
