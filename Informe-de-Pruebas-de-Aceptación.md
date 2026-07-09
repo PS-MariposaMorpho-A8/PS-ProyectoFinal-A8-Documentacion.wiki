@@ -103,11 +103,10 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Abrir el enlace recibido por correo. 2. Ingresar una nueva contraseña. 3. Confirmar la contraseña. 4. Presionar **Guardar**. |
 | **Datos de entrada** | Nueva contraseña válida y confirmación idéntica. |
 | **Resultado esperado** | El sistema actualiza la contraseña, invalida el enlace de recuperación, registra el cambio en la trazabilidad, muestra un mensaje de éxito y redirige al usuario a la pantalla de inicio de sesión. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se envió el mensaje |
+| **Estado** | FAIL |
 
 **Evidencia:**
-<img width="1369" height="455" alt="image" src="https://github.com/user-attachments/assets/bd8b1f44-d3e9-48e6-8d5d-f44c8c8b7875" />
 
 
 ---
@@ -125,10 +124,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al módulo de usuarios. 2. Visualizar el listado. 3. Aplicar filtros por rol, estado y búsqueda por nombre. 4. Combinar los filtros entre sí. |
 | **Datos de entrada** | Rol: Especialista. Estado: Activo. Nombre: coincidencia parcial (ej. "Juan"). |
 | **Resultado esperado** | La tabla muestra nombre, correo, rol y estado. Los filtros restringen correctamente los resultados, la búsqueda admite coincidencias parciales y los filtros pueden utilizarse de forma combinada. |
-| **Resultado real** |  |
+| **Resultado real** | Se logra hacer el filtrado de los pacientes con éxito |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1920" height="708" alt="image" src="https://github.com/user-attachments/assets/7f81f8d9-1c5c-44b3-a221-ca60a2f0e71e" />
+
 ---
 
 ## PA-USR-002 — Crear usuario
@@ -220,10 +221,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al dashboard. 2. Visualizar los contadores. 3. Recargar la página. |
 | **Datos de entrada** | Especialistas y pacientes activos registrados en el sistema. |
 | **Resultado esperado** | El dashboard muestra el número correcto de especialistas activos y pacientes no archivados. Los conteos se actualizan al recargar el dashboard. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se hace un conteo, sino un listado |
+| **Estado** | FAIL |
 
 **Evidencia:**
+<img width="1614" height="429" alt="image" src="https://github.com/user-attachments/assets/df54eeaa-cd56-4f52-9c40-29ca868bde04" />
 
 ---
 
@@ -256,10 +258,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al dashboard. 2. Revisar la sección de actividad reciente. 3. Seleccionar la sección. |
 | **Datos de entrada** | Registros existentes en el log. |
 | **Resultado esperado** | Se muestran las acciones más recientes ordenadas de la más reciente a la más antigua, incluyendo usuario, acción y fecha/hora. Al seleccionar la sección se redirige al log global. |
-| **Resultado real** |  |
+| **Resultado real** | El dashboard muestra la actividad reciente con éxito. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="771" height="555" alt="image" src="https://github.com/user-attachments/assets/8322781c-f6f8-4eed-8514-ca89a976375c" />
+
 ---
 
 ## 4. Log de Trazabilidad (LOG)
@@ -293,11 +297,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Crear, editar o archivar un paciente. 2. Consultar el log. |
 | **Datos de entrada** | Datos válidos de un paciente. |
 | **Resultado esperado** | El sistema registra la acción indicando usuario responsable, paciente afectado, campos modificados (si corresponde) y timestamp. El archivado se registra como una acción diferenciada. |
-| **Resultado real** | El log muestra el registro con tipo create_user, nombre del usuario y timestamp. |
+| **Resultado real** | Se logra ver que se puede crear, archivar y editar un usuario. |
 | **Estado** | PASS |
 
 **Evidencia:**
-<img width="1522" height="51" alt="image" src="https://github.com/user-attachments/assets/2fb977ac-2073-4458-9887-55f60e564371" />
+<img width="1524" height="195" alt="image" src="https://github.com/user-attachments/assets/06a5754d-e0b1-49ae-ad32-87513a362de2" />
 
 ---
 
@@ -311,10 +315,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Iniciar la sesión de rehabilitación. 2. Consultar el log. |
 | **Datos de entrada** | Sesión válida. |
 | **Resultado esperado** | El sistema registra el especialista, paciente, parámetros configurados y timestamp de inicio de la sesión. |
-| **Resultado real** |  |
+| **Resultado real** | El sistema registra el especialista, paciente, parámetros configurados y timestamp de inicio de la sesión. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1670" height="131" alt="image" src="https://github.com/user-attachments/assets/8685f748-d046-4204-be3a-6232c6aaa584" />
+
 ---
 
 ## PA-LOG-004 — Registro automático de fin de sesión de juego
@@ -327,10 +333,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Finalizar la sesión. 2. Consultar el log. |
 | **Datos de entrada** | Sesión activa. |
 | **Resultado esperado** | El sistema registra el especialista, paciente, duración efectiva de la sesión y timestamp de finalización. |
-| **Resultado real** |  |
+| **Resultado real** | Se quedan guardadas las sesiones ya terminadas con su estado de Terminado en ellas |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1647" height="564" alt="image" src="https://github.com/user-attachments/assets/d9365de7-f1ce-460c-add5-958946c48f90" />
+
 ---
 
 ## PA-LOG-005 — Registro automático de generación/descarga de reporte PDF
@@ -343,10 +351,9 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Generar o descargar un reporte PDF. 2. Consultar el log. |
 | **Datos de entrada** | Reporte válido. |
 | **Resultado esperado** | El sistema registra el especialista, paciente, sesión relacionada y timestamp de la operación. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | El sistema sí registra los datos de sesión, pero no se descarga automáticamente el ODF de esta sesión |
+| **Estado** | FAIL |
 
-**Evidencia:**
 ---
 
 ## PA-LOG-006 — Visualización de log de trazabilidad global
@@ -395,10 +402,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al log personal. 2. Intentar acceder al log de otro usuario mediante modificación de la URL o ID. |
 | **Datos de entrada** | Usuario Especialista autenticado. |
 | **Resultado esperado** | El sistema muestra únicamente las acciones del Especialista autenticado, impide el acceso a registros de otros usuarios y presenta las columnas de acción, entidad afectada, fecha y hora. |
-| **Resultado real** |  |
+| **Resultado real** | Se puede ver las acciones del Especialista en el módulo Mi Perfil. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="783" height="250" alt="image" src="https://github.com/user-attachments/assets/9ff2bb04-ea23-43b8-89d2-eca5b844d97e" />
+
 ---
 
 ## 5. Dashboard del Especialista (ESP)
@@ -413,8 +422,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al dashboard. 2. Revisar la lista de pacientes. 3. Seleccionar un paciente. |
 | **Datos de entrada** | Pacientes asignados al Especialista. |
 | **Resultado esperado** | Se muestran únicamente los pacientes asignados al Especialista autenticado, ordenados por última actividad. Al seleccionar un paciente se accede a su ficha individual. |
-| **Resultado real** |  |
+| **Resultado real** | Se ven la lista de pacientes desde el más reciente al menos reciente.  |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="785" height="460" alt="image" src="https://github.com/user-attachments/assets/c684014f-8170-4cac-a008-45f94866e80d" />
 
 ---
 
@@ -428,8 +440,9 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al dashboard. 2. Revisar la información de la última sesión de cada paciente. |
 | **Datos de entrada** | Pacientes con y sin sesiones registradas. |
 | **Resultado esperado** | Para pacientes con sesiones se muestra la fecha y duración de la última sesión. Para pacientes sin sesiones se muestra el mensaje **"Sin sesiones registradas"**. |
-| **Resultado real** |  |
+| **Resultado real** | Se logran ver las sesiones en el apartado de sesiones. |
 | **Estado** | PASS |
+<img width="1614" height="257" alt="image" src="https://github.com/user-attachments/assets/e117e6bd-eb89-4498-8a45-bc7e057d8fbd" />
 
 ---
 
@@ -443,8 +456,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al dashboard. 2. Seleccionar **Nuevo paciente**. 3. Regresar al dashboard. 4. Seleccionar **Nueva sesión**. |
 | **Datos de entrada** | Ninguno. |
 | **Resultado esperado** | El acceso **Nuevo paciente** abre el formulario de creación de paciente y **Nueva sesión** redirige a la selección de paciente para configurar una sesión. |
-| **Resultado real** |  |
+| **Resultado real** | Ambos botones llevan de manera inmediata a su apartado correspondiente. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="1543" height="894" alt="image" src="https://github.com/user-attachments/assets/c0ec7f44-a8d2-4029-b5ef-23bbf16e976b" />
+<img width="1450" height="876" alt="image" src="https://github.com/user-attachments/assets/1578d136-d412-4663-b2b8-4212323400b8" />
 
 ---
 
@@ -460,8 +477,10 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al módulo de pacientes. 2. Buscar un paciente por nombre. 3. Aplicar el filtro por estado. |
 | **Datos de entrada** | Nombre parcial del paciente y estado (Activo/Archivado). |
 | **Resultado esperado** | Solo se muestran pacientes asignados al Especialista. La búsqueda admite coincidencias parciales y el filtro restringe correctamente los resultados. |
-| **Resultado real** |  |
+| **Resultado real** | Se ve el listado con pacientes archivados y activos. |
 | **Estado** | PASS |
+ **Evidencia:**
+<img width="1614" height="337" alt="image" src="https://github.com/user-attachments/assets/4b9fb8a6-8dda-481d-b0eb-395f1e046094" />
 
 ---
 
@@ -475,8 +494,13 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al formulario de creación. 2. Completar los datos obligatorios. 3. Guardar el registro. |
 | **Datos de entrada** | Nombre, fecha de nacimiento (4–17 años), diagnóstico y datos de contacto. |
 | **Resultado esperado** | El sistema valida los campos obligatorios, verifica la edad pediátrica, crea el paciente en estado activo, lo asocia al Especialista y registra la acción en la trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | Se crea un paciente con éxito |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="747" height="844" alt="image" src="https://github.com/user-attachments/assets/0feb310f-bf43-44fe-b4f7-a0fbb24ee237" />
+<img width="773" height="833" alt="image" src="https://github.com/user-attachments/assets/078ae863-8173-4bd8-937e-dd972fad5717" />
+<img width="1588" height="264" alt="image" src="https://github.com/user-attachments/assets/ed5b91cd-f65c-47a1-9e95-c73169b09c17" />
 
 ---
 
@@ -490,8 +514,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Abrir la ficha del paciente. 2. Seleccionar **Editar**. 3. Modificar los datos. 4. Guardar los cambios. |
 | **Datos de entrada** | Nuevos datos válidos del paciente. |
 | **Resultado esperado** | El formulario carga los datos actuales, aplica las validaciones correspondientes, actualiza la información y registra la modificación en la trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | Se logró modificar el dato de edad. |
 | **Estado** | PASS |
+
+**Evidencia**
+<img width="1588" height="264" alt="image" src="https://github.com/user-attachments/assets/ed5b91cd-f65c-47a1-9e95-c73169b09c17" />
+<img width="1602" height="319" alt="image" src="https://github.com/user-attachments/assets/5dd79dc1-40fa-4d8e-8d48-84fe8e8249a9" />
 
 ---
 
@@ -505,8 +533,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Abrir la ficha del paciente. 2. Seleccionar **Archivar**. 3. Confirmar la acción. |
 | **Datos de entrada** | Paciente activo. |
 | **Resultado esperado** | El sistema solicita confirmación, cambia el estado a archivado, conserva el historial del paciente, registra la acción y evita que el paciente aparezca en el listado activo o que se programen nuevas sesiones. |
-| **Resultado real** |  |
+| **Resultado real** | Se archivó con éxito a una paciente. |
 | **Estado** | PASS |
+
+**Evidencia**
+<img width="1555" height="73" alt="image" src="https://github.com/user-attachments/assets/6982965b-34ae-494d-9c5c-f43848c7a245" />
 
 ---
 
@@ -520,8 +551,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al listado de pacientes. 2. Seleccionar un paciente. |
 | **Datos de entrada** | Paciente existente. |
 | **Resultado esperado** | La ficha muestra los datos personales, clínicos, el estado del consentimiento informado y ofrece las opciones de editar o archivar al paciente. |
-| **Resultado real** |  |
+| **Resultado real** | Se logra visualizar la ficha del paciente con éxito. |
 | **Estado** | PASS |
+
+**Evidencia**
+<img width="1516" height="856" alt="image" src="https://github.com/user-attachments/assets/ffa7dd8b-ebd2-4088-a006-538c61e32d3d" />
 
 ---
 
@@ -535,8 +569,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Revisar el historial de sesiones. |
 | **Datos de entrada** | Paciente con sesiones registradas. |
 | **Resultado esperado** | Las sesiones se muestran desde la más reciente a la más antigua, indicando al menos fecha y duración, con acceso a la vista de resultados. |
-| **Resultado real** |  |
+| **Resultado real** | Se logra visualizar el historial de sesiones del paciente. |
 | **Estado** | PASS |
+
+**Evidencia**
+<img width="1438" height="521" alt="image" src="https://github.com/user-attachments/assets/2afdff60-3a7d-4a14-87c1-f08d0e193653" />
 
 ---
 
@@ -550,8 +587,14 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Revisar la gráfica de evolución. |
 | **Datos de entrada** | Paciente con dos o más sesiones registradas. |
 | **Resultado esperado** | La gráfica utiliza la fecha de cada sesión como eje horizontal y representa los datos correspondientes. Si existen menos de dos sesiones, el sistema muestra un mensaje indicando que aún no hay suficientes datos para visualizar la evolución. |
-| **Resultado real** |  |
+| **Resultado real** | Se pueden comparar solo si hay 2 sesiones, en caso de no haber 1 anterior no se puede hacer la comparación. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="653" height="409" alt="image" src="https://github.com/user-attachments/assets/eabf1d00-2c2a-45a3-b59a-170ed44133c9" />
+<img width="658" height="314" alt="image" src="https://github.com/user-attachments/assets/6ce2e62d-8235-4826-833f-6b0b323b56f5" />
+
+
 ---
 
 ## 7. Consentimiento Informado (CONS)
