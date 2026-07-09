@@ -227,7 +227,7 @@ La ejecución de la suite de pruebas produjo el siguiente resultado:
 
 ```text
 =================================================
-9 passed, 9 warnings in 2.63s
+9 passed, 9 warnings in 2.81s
 =================================================
 ```
 
