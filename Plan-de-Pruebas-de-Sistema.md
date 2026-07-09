@@ -1,4 +1,3 @@
-*Taylor 
 ## 11. Lanzamiento de Sesión
 
 ### TC-LS-FUNC-01 — Crear una sesión programada (scheduled)
