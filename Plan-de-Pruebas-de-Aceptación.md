@@ -1,4 +1,3 @@
-*Ronald
 En esta página generaremos un plan de pruebas de aceptación en base a los requisitos funcionales previamente establecidos.
 Esto según los distintos módulos.
 
@@ -23,7 +22,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-AUTH-01 |
+| **ID** | PA-AUTH-01 |
 | **Descripción** | Verificar que un Superadmin o Especialista puede iniciar sesión con credenciales válidas y es redirigido al dashboard correspondiente según su rol. |
 | **Precondiciones** | Existe una cuenta activa registrada en el sistema. El usuario se encuentra en la pantalla de inicio de sesión. |
 | **Pasos** | 1. Abrir la pantalla de login. 2. Ingresar un correo válido. 3. Ingresar la contraseña correcta. 4. Presionar **Iniciar sesión**. |
@@ -36,7 +35,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-AUTH-02 |
+| **ID** | PA-AUTH-02 |
 | **Descripción** | Verificar que el sistema rechaza credenciales incorrectas mostrando un mensaje genérico. |
 | **Precondiciones** | El usuario se encuentra en la pantalla de inicio de sesión. |
 | **Pasos** | 1. Ingresar un correo y/o contraseña incorrectos. 2. Presionar **Iniciar sesión**. |
@@ -49,7 +48,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-AUTH-03 |
+| **ID** | PA-AUTH-03 |
 | **Descripción** | Verificar que una cuenta inactiva no puede iniciar sesión aunque las credenciales sean correctas. |
 | **Precondiciones** | Existe una cuenta registrada marcada como inactiva. |
 | **Pasos** | 1. Abrir la pantalla de login. 2. Ingresar el correo de la cuenta inactiva. 3. Ingresar la contraseña correcta. 4. Presionar **Iniciar sesión**. |
@@ -62,7 +61,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-AUTH-04 |
+| **ID** | PA-AUTH-04 |
 | **Descripción** | Verificar que el sistema procesa correctamente la solicitud de recuperación de contraseña. |
 | **Precondiciones** | El usuario posee una cuenta registrada en el sistema. |
 | **Pasos** | 1. Seleccionar **¿Olvidó su contraseña?**. 2. Ingresar un correo electrónico. 3. Presionar **Enviar**. |
@@ -75,7 +74,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-AUTH-05 |
+| **ID** | PA-AUTH-05 |
 | **Descripción** | Verificar que el usuario puede cambiar su contraseña mediante un enlace de recuperación válido. |
 | **Precondiciones** | El usuario dispone de un enlace de recuperación válido y no expirado. |
 | **Pasos** | 1. Abrir el enlace recibido por correo. 2. Ingresar una nueva contraseña. 3. Confirmar la contraseña. 4. Presionar **Guardar**. |
@@ -90,7 +89,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-USR-01 |
+| **ID** | PA-USR-01 |
 | **Descripción** | Verificar que el Superadmin puede visualizar el listado de usuarios y aplicar filtros por rol, estado y búsqueda por nombre. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y existen usuarios registrados en el sistema. |
 | **Pasos** | 1. Acceder al módulo de usuarios. 2. Visualizar el listado. 3. Aplicar filtros por rol, estado y búsqueda por nombre. 4. Combinar los filtros entre sí. |
@@ -103,7 +102,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-USR-02 |
+| **ID** | PA-USR-02 |
 | **Descripción** | Verificar que el Superadmin puede registrar un nuevo usuario con datos válidos. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y el correo no se encuentra registrado. |
 | **Pasos** | 1. Acceder al formulario de creación. 2. Completar nombre, correo, contraseña temporal y rol. 3. Presionar **Guardar**. |
@@ -116,7 +115,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-USR-03 |
+| **ID** | PA-USR-03 |
 | **Descripción** | Verificar que el Superadmin puede modificar la información de un usuario existente. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y el usuario existe en el sistema. |
 | **Pasos** | 1. Seleccionar un usuario del listado. 2. Abrir la opción **Editar**. 3. Modificar los datos necesarios. 4. Guardar los cambios. |
@@ -129,7 +128,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-USR-04 |
+| **ID** | PA-USR-04 |
 | **Descripción** | Verificar que el Superadmin puede activar o desactivar una cuenta de usuario. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y el usuario existe en el sistema. |
 | **Pasos** | 1. Acceder al listado de usuarios. 2. Seleccionar un usuario. 3. Cambiar su estado entre activo e inactivo. |
@@ -142,7 +141,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-USR-05 |
+| **ID** | PA-USR-05 |
 | **Descripción** | Verificar que el Superadmin puede consultar el historial de acciones de un usuario específico. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y el usuario existe en el sistema. |
 | **Pasos** | 1. Acceder al listado de usuarios. 2. Seleccionar un usuario. 3. Abrir la opción **Ver trazabilidad**. |
@@ -155,7 +154,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-ADM-01 |
+| **ID** | PA-ADM-01 |
 | **Descripción** | Verificar que el dashboard muestra correctamente el número de especialistas y pacientes activos. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y existen usuarios y pacientes registrados. |
 | **Pasos** | 1. Acceder al dashboard. 2. Visualizar los contadores. 3. Recargar la página. |
@@ -168,7 +167,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-ADM-02 |
+| **ID** | PA-ADM-02 |
 | **Descripción** | Verificar que los accesos rápidos del dashboard redirigen a las vistas correspondientes. |
 | **Precondiciones** | El Superadmin ha iniciado sesión. |
 | **Pasos** | 1. Acceder al dashboard. 2. Seleccionar **Crear usuario**. 3. Regresar al dashboard. 4. Seleccionar **Ver logs**. |
@@ -181,7 +180,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-ADM-03 |
+| **ID** | PA-ADM-03 |
 | **Descripción** | Verificar que el dashboard muestra las acciones recientes del sistema. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y existen registros en la trazabilidad. |
 | **Pasos** | 1. Acceder al dashboard. 2. Revisar la sección de actividad reciente. 3. Seleccionar la sección. |
@@ -196,7 +195,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-01 |
+| **ID** | PA-LOG-01 |
 | **Descripción** | Verificar que el sistema registra automáticamente los eventos de inicio y cierre de sesión. |
 | **Precondiciones** | Existe un usuario registrado. |
 | **Pasos** | 1. Iniciar sesión. 2. Cerrar sesión. 3. Consultar el log de trazabilidad. |
@@ -209,7 +208,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-02 |
+| **ID** | PA-LOG-02 |
 | **Descripción** | Verificar que las acciones sobre pacientes generan registros automáticos de trazabilidad. |
 | **Precondiciones** | El Especialista ha iniciado sesión y existe un paciente. |
 | **Pasos** | 1. Crear, editar o archivar un paciente. 2. Consultar el log. |
@@ -222,7 +221,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-03 |
+| **ID** | PA-LOG-03 |
 | **Descripción** | Verificar que el inicio de una sesión de rehabilitación queda registrado automáticamente. |
 | **Precondiciones** | Existe una sesión programada lista para ejecutarse. |
 | **Pasos** | 1. Iniciar la sesión de rehabilitación. 2. Consultar el log. |
@@ -235,7 +234,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-04 |
+| **ID** | PA-LOG-04 |
 | **Descripción** | Verificar que el fin de una sesión de rehabilitación queda registrado automáticamente. |
 | **Precondiciones** | Existe una sesión de rehabilitación en ejecución. |
 | **Pasos** | 1. Finalizar la sesión. 2. Consultar el log. |
@@ -248,7 +247,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-05 |
+| **ID** | PA-LOG-05 |
 | **Descripción** | Verificar que la generación o descarga de un reporte PDF queda registrada automáticamente. |
 | **Precondiciones** | Existe un reporte disponible para generar o descargar. |
 | **Pasos** | 1. Generar o descargar un reporte PDF. 2. Consultar el log. |
@@ -261,7 +260,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-06 |
+| **ID** | PA-LOG-06 |
 | **Descripción** | Verificar que el Superadmin puede consultar y filtrar el log global de trazabilidad. |
 | **Precondiciones** | El Superadmin ha iniciado sesión y existen registros de trazabilidad. |
 | **Pasos** | 1. Acceder al log global. 2. Aplicar filtros por usuario, acción y rango de fechas. 3. Navegar entre páginas si existen múltiples registros. |
@@ -274,7 +273,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-07 |
+| **ID** | PA-LOG-07 |
 | **Descripción** | Verificar que el Superadmin puede exportar el log en formato CSV o PDF. |
 | **Precondiciones** | El Superadmin se encuentra en la vista del log global. |
 | **Pasos** | 1. Aplicar filtros (opcional). 2. Seleccionar exportación en CSV o PDF. |
@@ -287,7 +286,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LOG-08 |
+| **ID** | PA-LOG-08 |
 | **Descripción** | Verificar que el Especialista solo puede consultar su propio historial de acciones. |
 | **Precondiciones** | El Especialista ha iniciado sesión y existen registros asociados a su usuario. |
 | **Pasos** | 1. Acceder al log personal. 2. Intentar acceder al log de otro usuario mediante modificación de la URL o ID. |
@@ -301,7 +300,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-ESP-01 |
+| **ID** | PA-ESP-01 |
 | **Descripción** | Verificar que el dashboard muestra únicamente los pacientes asignados al Especialista, ordenados por su actividad más reciente. |
 | **Precondiciones** | El Especialista ha iniciado sesión y tiene pacientes asignados. |
 | **Pasos** | 1. Acceder al dashboard. 2. Revisar la lista de pacientes. 3. Seleccionar un paciente. |
@@ -314,7 +313,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-ESP-02 |
+| **ID** | PA-ESP-02 |
 | **Descripción** | Verificar que el dashboard muestra el resumen de la última sesión de cada paciente. |
 | **Precondiciones** | El Especialista ha iniciado sesión y existen pacientes con y sin sesiones registradas. |
 | **Pasos** | 1. Acceder al dashboard. 2. Revisar la información de la última sesión de cada paciente. |
@@ -327,7 +326,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-ESP-03 |
+| **ID** | PA-ESP-03 |
 | **Descripción** | Verificar que los accesos rápidos redirigen a las pantallas correspondientes. |
 | **Precondiciones** | El Especialista ha iniciado sesión. |
 | **Pasos** | 1. Acceder al dashboard. 2. Seleccionar **Nuevo paciente**. 3. Regresar al dashboard. 4. Seleccionar **Nueva sesión**. |
@@ -342,7 +341,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-PAC-01 |
+| **ID** | PA-PAC-01 |
 | **Descripción** | Verificar que el Especialista puede consultar el listado de sus pacientes utilizando búsqueda y filtros. |
 | **Precondiciones** | El Especialista ha iniciado sesión y tiene pacientes asignados. |
 | **Pasos** | 1. Acceder al módulo de pacientes. 2. Buscar un paciente por nombre. 3. Aplicar el filtro por estado. |
@@ -355,7 +354,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-PAC-02 |
+| **ID** | PA-PAC-02 |
 | **Descripción** | Verificar que el Especialista puede registrar un nuevo paciente con datos válidos. |
 | **Precondiciones** | El Especialista ha iniciado sesión. |
 | **Pasos** | 1. Acceder al formulario de creación. 2. Completar los datos obligatorios. 3. Guardar el registro. |
@@ -368,7 +367,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-PAC-03 |
+| **ID** | PA-PAC-03 |
 | **Descripción** | Verificar que el Especialista puede modificar la información de un paciente asignado. |
 | **Precondiciones** | El paciente existe y está asignado al Especialista. |
 | **Pasos** | 1. Abrir la ficha del paciente. 2. Seleccionar **Editar**. 3. Modificar los datos. 4. Guardar los cambios. |
@@ -381,7 +380,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-PAC-04 |
+| **ID** | PA-PAC-04 |
 | **Descripción** | Verificar que el Especialista puede archivar un paciente sin eliminar su historial. |
 | **Precondiciones** | El paciente existe y se encuentra activo. |
 | **Pasos** | 1. Abrir la ficha del paciente. 2. Seleccionar **Archivar**. 3. Confirmar la acción. |
@@ -394,7 +393,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-PAC-05 |
+| **ID** | PA-PAC-05 |
 | **Descripción** | Verificar que el Especialista puede visualizar la ficha completa de un paciente. |
 | **Precondiciones** | El paciente existe y está asignado al Especialista. |
 | **Pasos** | 1. Acceder al listado de pacientes. 2. Seleccionar un paciente. |
@@ -407,7 +406,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-PAC-06 |
+| **ID** | PA-PAC-06 |
 | **Descripción** | Verificar que la ficha del paciente muestra el historial de sesiones en orden cronológico. |
 | **Precondiciones** | El paciente posee sesiones registradas. |
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Revisar el historial de sesiones. |
@@ -420,7 +419,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-PAC-07 |
+| **ID** | PA-PAC-07 |
 | **Descripción** | Verificar que la ficha del paciente muestra la gráfica de evolución cuando existen datos suficientes. |
 | **Precondiciones** | El paciente cuenta con al menos dos sesiones válidas registradas. |
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Revisar la gráfica de evolución. |
@@ -434,7 +433,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CONS-01 |
+| **ID** | PA-CONS-01 |
 | **Descripción** | Verificar que el Especialista puede cargar un consentimiento informado válido para un paciente. |
 | **Precondiciones** | El paciente existe en el sistema. |
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Seleccionar **Subir consentimiento**. 3. Cargar un archivo válido. 4. Completar nombre del tutor y fecha de firma. 5. Guardar. |
@@ -447,7 +446,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CONS-02 |
+| **ID** | PA-CONS-02 |
 | **Descripción** | Verificar que el sistema almacena automáticamente la metadata asociada al consentimiento. |
 | **Precondiciones** | Se realiza la carga de un consentimiento informado. |
 | **Pasos** | 1. Subir un consentimiento. 2. Consultar la información del documento. |
@@ -460,7 +459,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CONS-03 |
+| **ID** | PA-CONS-03 |
 | **Descripción** | Verificar que el Especialista puede visualizar y descargar el consentimiento vigente. |
 | **Precondiciones** | El paciente posee un consentimiento registrado. |
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Abrir el consentimiento. 3. Descargar el archivo. |
@@ -473,7 +472,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CONS-04 |
+| **ID** | PA-CONS-04 |
 | **Descripción** | Verificar que no es posible iniciar una sesión de rehabilitación sin un consentimiento registrado. |
 | **Precondiciones** | El paciente no posee consentimiento informado vigente. |
 | **Pasos** | 1. Intentar iniciar una nueva sesión de rehabilitación para el paciente. |
@@ -486,7 +485,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CONS-05 |
+| **ID** | PA-CONS-05 |
 | **Descripción** | Verificar que el Especialista puede reemplazar un consentimiento conservando el historial de versiones. |
 | **Precondiciones** | El paciente ya posee un consentimiento registrado. |
 | **Pasos** | 1. Acceder al consentimiento del paciente. 2. Cargar una nueva versión. 3. Consultar el historial. |
@@ -501,7 +500,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-01 |
+| **ID** | PA-SES-01 |
 | **Descripción** | Verificar que el Especialista puede seleccionar un paciente activo para configurar una sesión. |
 | **Precondiciones** | El Especialista posee al menos un paciente activo asignado. |
 | **Pasos** | 1. Acceder a **Nueva sesión**. 2. Seleccionar un paciente. |
@@ -514,7 +513,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-02 |
+| **ID** | PA-SES-02 |
 | **Descripción** | Verificar que el Especialista puede configurar parámetros válidos para una sesión. |
 | **Precondiciones** | Se ha seleccionado un paciente. |
 | **Pasos** | 1. Ingresar duración. 2. Seleccionar dificultad. 3. Configurar umbrales. 4. Guardar la configuración. |
@@ -527,7 +526,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-03 |
+| **ID** | PA-SES-03 |
 | **Descripción** | Verificar que el Especialista puede guardar una configuración como plantilla reutilizable. |
 | **Precondiciones** | Existen parámetros válidos configurados. |
 | **Pasos** | 1. Seleccionar **Guardar como plantilla**. 2. Ingresar un nombre. 3. Guardar. |
@@ -540,7 +539,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-04 |
+| **ID** | PA-SES-04 |
 | **Descripción** | Verificar que el Especialista puede utilizar una plantilla previamente guardada. |
 | **Precondiciones** | Existe al menos una plantilla registrada. |
 | **Pasos** | 1. Seleccionar una plantilla. 2. Revisar los parámetros cargados. 3. Modificar un valor. |
@@ -553,7 +552,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-05 |
+| **ID** | PA-SES-05 |
 | **Descripción** | Verificar que la pantalla de pre-sesión muestra la información antes de iniciar la rehabilitación. |
 | **Precondiciones** | La configuración de la sesión ha finalizado. |
 | **Pasos** | 1. Acceder a la pantalla de pre-sesión. 2. Revisar la información. |
@@ -566,7 +565,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-06 |
+| **ID** | PA-SES-06 |
 | **Descripción** | Verificar que el sistema inicia correctamente la sesión de rehabilitación en Unity. |
 | **Precondiciones** | La pre-sesión fue confirmada y el paciente posee consentimiento vigente. |
 | **Pasos** | 1. Presionar **Iniciar**. |
@@ -579,7 +578,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-07 |
+| **ID** | PA-SES-07 |
 | **Descripción** | Verificar el funcionamiento del temporizador, pausa y finalización de la sesión. |
 | **Precondiciones** | Existe una sesión de rehabilitación en ejecución. |
 | **Pasos** | 1. Observar el temporizador. 2. Pausar la sesión. 3. Reanudar. 4. Seleccionar **Terminar**. |
@@ -592,7 +591,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-SES-08 |
+| **ID** | PA-SES-08 |
 | **Descripción** | Verificar que el sistema solicita confirmación antes de finalizar una sesión. |
 | **Precondiciones** | Existe una sesión de rehabilitación en curso. |
 | **Pasos** | 1. Presionar **Terminar**. 2. Confirmar la acción. |
@@ -606,7 +605,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RES-01 |
+| **ID** | PA-RES-01 |
 | **Descripción** | Verificar que la vista de resultados muestra correctamente el resumen de una sesión finalizada. |
 | **Precondiciones** | Existe una sesión finalizada. |
 | **Pasos** | 1. Acceder a la vista de resultados de la sesión. |
@@ -619,7 +618,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RES-02 |
+| **ID** | PA-RES-02 |
 | **Descripción** | Verificar que el sistema presenta la gráfica de centro de masa utilizando los datos capturados por Kinect. |
 | **Precondiciones** | La sesión posee datos válidos registrados por Kinect. |
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Revisar la gráfica. |
@@ -632,7 +631,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RES-03 |
+| **ID** | PA-RES-03 |
 | **Descripción** | Verificar que el sistema permite comparar la sesión actual con la inmediatamente anterior del paciente. |
 | **Precondiciones** | El paciente posee al menos una sesión previa. |
 | **Pasos** | 1. Acceder a la vista de resultados de la sesión actual. |
@@ -645,7 +644,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RES-04 |
+| **ID** | PA-RES-04 |
 | **Descripción** | Verificar que el Especialista puede registrar y editar notas clínicas de una sesión. |
 | **Precondiciones** | La sesión se encuentra finalizada. |
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Escribir una nota clínica. 3. Guardar. 4. Editar la nota. |
@@ -658,7 +657,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RES-05 |
+| **ID** | PA-RES-05 |
 | **Descripción** | Verificar que el Especialista puede iniciar la generación del reporte PDF desde la vista de resultados. |
 | **Precondiciones** | La sesión ha finalizado y posee resultados disponibles. |
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Seleccionar **Generar reporte**. |
@@ -673,7 +672,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-HIST-01 |
+| **ID** | PA-HIST-01 |
 | **Descripción** | Verificar que el historial muestra todas las sesiones del paciente ordenadas cronológicamente. |
 | **Precondiciones** | El paciente posee al menos una sesión registrada. |
 | **Pasos** | 1. Acceder al historial del paciente. |
@@ -685,7 +684,7 @@ Esto según los distintos módulos.
 ## PA-HIST-002 — Filtrar historial por rango de fechas
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-HIST-02 |
+| **ID** | PA-HIST-02 |
 | **Descripción** | Verificar que el historial puede filtrarse por un rango de fechas. |
 | **Precondiciones** | El Especialista se encuentra en el historial de un paciente. |
 | **Pasos** | 1. Seleccionar una fecha de inicio. 2. Seleccionar una fecha de fin. 3. Aplicar el filtro. |
@@ -698,7 +697,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-HIST-03 |
+| **ID** | PA-HIST-03 |
 | **Descripción** | Verificar que el Especialista puede acceder a la vista de resultados desde el historial de sesiones. |
 | **Precondiciones** | Existe al menos una sesión registrada en el historial. |
 | **Pasos** | 1. Acceder al historial del paciente. 2. Seleccionar una sesión. |
@@ -712,7 +711,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-REP-01 |
+| **ID** | PA-REP-01 |
 | **Descripción** | Verificar que el sistema muestra una previsualización completa del reporte antes de su exportación. |
 | **Precondiciones** | Existe una sesión finalizada con resultados disponibles. |
 | **Pasos** | 1. Acceder a la opción **Generar reporte** desde los resultados de una sesión. 2. Revisar la previsualización. |
@@ -725,7 +724,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-REP-02 |
+| **ID** | PA-REP-02 |
 | **Descripción** | Verificar que el Especialista puede descargar correctamente el reporte en formato PDF. |
 | **Precondiciones** | Se visualiza la previsualización del reporte. |
 | **Pasos** | 1. Confirmar la generación del reporte. 2. Descargar el archivo PDF. |
@@ -738,7 +737,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-REP-03 |
+| **ID** | PA-REP-03 |
 | **Descripción** | Verificar que toda generación o descarga de un reporte queda registrada en la trazabilidad. |
 | **Precondiciones** | Se ha generado o descargado un reporte PDF. |
 | **Pasos** | 1. Generar o descargar un reporte. 2. Consultar el log de trazabilidad. |
@@ -754,7 +753,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CTA-01 |
+| **ID** | PA-CTA-01 |
 | **Descripción** | Verificar que un usuario autenticado puede consultar y actualizar únicamente su propio perfil. |
 | **Precondiciones** | El usuario ha iniciado sesión. |
 | **Pasos** | 1. Acceder a **Mi cuenta**. 2. Modificar los datos permitidos. 3. Guardar los cambios. |
@@ -767,7 +766,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CTA-02 |
+| **ID** | PA-CTA-02 |
 | **Descripción** | Verificar que un usuario autenticado puede cambiar su contraseña. |
 | **Precondiciones** | El usuario ha iniciado sesión. |
 | **Pasos** | 1. Acceder a **Cambiar contraseña**. 2. Ingresar la contraseña actual. 3. Ingresar y confirmar la nueva contraseña. 4. Guardar. |
@@ -780,7 +779,7 @@ Esto según los distintos módulos.
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-CTA-03 |
+| **ID** | PA-CTA-03 |
 | **Descripción** | Verificar que el usuario puede consultar únicamente su propio historial de acciones desde **Mi cuenta**. |
 | **Precondiciones** | El usuario ha iniciado sesión. |
 | **Pasos** | 1. Acceder a **Mi cuenta**. 2. Seleccionar **Ver historial**. |
