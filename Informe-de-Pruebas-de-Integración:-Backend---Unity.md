@@ -20,7 +20,7 @@ Cada prueba verifica la interacción entre los distintos niveles de la arquitect
 
 # Casos de prueba implementados
 
-Se implementó una batería de nueve pruebas de integración enfocadas exclusivamente en la comunicación entre Unity y el backend.
+Se implementó una lista de nueve pruebas de integración enfocadas exclusivamente en la comunicación entre Unity y el backend.
 
 | ID | Descripción | Precondiciones | Pasos | Datos de entrada | Resultado esperado | Resultado real | Estado |
 |----|-------------|----------------|--------|------------------|--------------------|----------------|--------|
