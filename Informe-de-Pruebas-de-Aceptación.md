@@ -945,8 +945,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a **Cambiar contraseña**. 2. Ingresar la contraseña actual. 3. Ingresar y confirmar la nueva contraseña. 4. Guardar. |
 | **Datos de entrada** | Contraseña actual válida y nueva contraseña que cumple la política de seguridad. |
 | **Resultado esperado** | El sistema valida la contraseña actual, verifica los requisitos de seguridad de la nueva contraseña, actualiza la contraseña, muestra un mensaje de confirmación y registra la acción en la trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | El sistema acepta el cambio, cierra el modal y redirige correctamente al dashboard. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="492" height="610" alt="image" src="https://github.com/user-attachments/assets/40171e01-a65c-4616-910b-59654c147ccd" />
 
 ---
 
@@ -962,4 +965,8 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El sistema muestra exclusivamente los registros donde el usuario autenticado es el actor y no permite visualizar acciones de otros usuarios. |
 | **Resultado real** |  |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="1123" height="827" alt="image" src="https://github.com/user-attachments/assets/52e8ce6c-8edf-42dd-827e-d7108c02f660" />
+
 ---
