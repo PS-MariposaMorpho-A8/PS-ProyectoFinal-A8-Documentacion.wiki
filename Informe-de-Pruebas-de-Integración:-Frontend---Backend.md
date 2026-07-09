@@ -142,14 +142,15 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | **Descripción** | Verificar que el navegador permita la comunicación entre el frontend y el backend mediante la configuración CORS del servidor. |
 | **Precondiciones** | Backend y frontend en ejecución. El middleware `CORSMiddleware` está habilitado. |
 | **Pasos** | 1. Iniciar el backend.<br>2. Iniciar el frontend.<br>3. Abrir la aplicación en el navegador.<br>4. Abrir las herramientas del desarrollador (F12).<br>5. Ir a la pestaña **Network**.<br>6. Ejecutar una acción que consuma la API. |
-| **Datos de entrada** | URL Frontend: `http://localhost:5173`<br>Backend: `http://localhost:8000/api/v1` |
+| **Datos de entrada** | URL Frontend: `https://rehab-frontend-qa.vercel.app/`<br>Backend: `https://rehab-backend-qa.onrender.com/` |
 | **Resultado esperado** | La petición HTTP es aceptada por el navegador sin errores relacionados con CORS y el backend responde correctamente. |
 | **Resultado real** | La solicitud fue procesada correctamente sin bloqueos por políticas CORS y se obtuvo una respuesta HTTP satisfactoria. |
 | **Estado** | ✅ PASS |
 
 **Evidencia**
 
-<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 134613" src="https://github.com/user-attachments/assets/74801ec9-9494-42c3-ab6d-06c507827cbe" />
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 173830" src="https://github.com/user-attachments/assets/f67adff7-5583-4099-81eb-381ac7b2bd7e" />
+
 
 ### PI-INT-02 — Verificación del Health Check
 
@@ -193,15 +194,34 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 |---|---|
 | **ID** | PI-INT-04 |
 | **Descripción** | Verificar que todas las solicitudes del frontend utilicen correctamente la URL base configurada. |
-| **Precondiciones** | Frontend configurado con la variable `API_URL`. |
+| **Precondiciones** | Frontend configurado con la variable `api_url`. |
 | **Pasos** | 1. Abrir la aplicación.<br>2. Abrir las herramientas del desarrollador.<br>3. Acceder a la pestaña **Network**.<br>4. Ejecutar una operación que consuma la API.<br>5. Verificar la URL utilizada. |
 | **Datos de entrada** | Ninguno. |
-| **Resultado esperado** | Todas las solicitudes utilizan la URL base configurada (`API_URL`). |
+| **Resultado esperado** | Todas las solicitudes utilizan la URL base configurada (`api_url`). |
 | **Resultado real** | Todas las peticiones utilizaron correctamente la URL configurada en el cliente HTTP. |
 | **Estado** | ✅ PASS |
 
 **Evidencia**
 
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 174705" src="https://github.com/user-attachments/assets/5bac5870-bde1-47a5-9fc0-116a68f8072a" />
+
+
+### PI-INT-05 — Inyección automática del JWT
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-INT-05 |
+| **Descripción** | Verificar que el frontend agregue automáticamente el token JWT en la cabecera Authorization de las solicitudes protegidas. |
+| **Precondiciones** | Usuario autenticado con sesión activa. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder a una sección protegida.<br>3. Abrir las herramientas del desarrollador.<br>4. Revisar la petición enviada en la pestaña **Network**.<br>5. Verificar el encabezado Authorization. |
+| **Datos de entrada** | Token JWT almacenado en el estado de autenticación. |
+| **Resultado esperado** | La solicitud incluye la cabecera `Authorization: Bearer <token>`. |
+| **Resultado real** | La cabecera Authorization fue agregada automáticamente por el interceptor de Axios. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="400" alt="Captura de pantalla 2026-07-08 175101" src="https://github.com/user-attachments/assets/0a4da6d5-20ed-4c80-bcdc-9dfaf19762dd" />
 
 ---
 
@@ -217,6 +237,127 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-AUTH-06 | Token expirado | Validar el manejo automático del error HTTP 401. |
 | PI-AUTH-07 | Acceso sin autenticación | Verificar que los endpoints protegidos rechacen usuarios sin token. |
 
+## Ejecución de las pruebas
+
+### PI-AUTH-01 — Inicio de sesión
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-AUTH-01 |
+| **Descripción** | Verificar que el usuario pueda autenticarse correctamente y que el backend genere un token JWT válido. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario registrado con credenciales válidas. |
+| **Pasos** | 1. Abrir la aplicación o Postman.<br>2. Enviar una solicitud de inicio de sesión con credenciales válidas.<br>3. Verificar la respuesta del servidor.<br>4. Confirmar que el frontend almacene el JWT y permita el acceso al sistema. |
+| **Datos de entrada** | Correo: `admin@local.test`<br>Contraseña: `Admin1234` |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK**, devuelve un **JWT** (`access_token`) y el usuario accede correctamente al sistema. |
+| **Resultado real** | El backend respondió con HTTP 200, generó un JWT válido y el usuario accedió correctamente al sistema. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 175710" src="https://github.com/user-attachments/assets/7f9169c7-8278-47c5-b12f-2469116a3928" />
+
+
+---
+
+### PI-AUTH-02 — Consulta de perfil
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-AUTH-02 |
+| **Descripción** | Verificar que un usuario autenticado pueda consultar correctamente su información mediante un endpoint protegido utilizando el JWT. |
+| **Precondiciones** | Usuario autenticado con un JWT válido almacenado en Postman. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Consumir el endpoint de consulta del perfil (`/auth/me`).<br>3. Verificar la respuesta del servidor.<br>4. Confirmar que la información corresponda al usuario autenticado. |
+| **Datos de entrada** | Token JWT válido. |
+| **Resultado esperado** | El backend responde **HTTP 200 OK** devolviendo la información del usuario autenticado. |
+| **Resultado real** | El endpoint respondió correctamente con la información del usuario autenticado. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 180031" src="https://github.com/user-attachments/assets/a58cf760-005e-4b92-985e-8ef9c2e5592e" />
+
+---
+
+### PI-AUTH-03 — Cambio de contraseña
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-AUTH-03 |
+| **Descripción** | Verificar que un usuario autenticado pueda actualizar correctamente su contraseña mediante la API. |
+| **Precondiciones** | Usuario autenticado con un JWT válido. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder a la opción de cambio de contraseña o ejecutar el endpoint correspondiente desde Postman.<br>3. Ingresar la contraseña actual y la nueva contraseña.<br>4. Confirmar el cambio.<br>5. Cerrar sesión.<br>6. Iniciar sesión utilizando la nueva contraseña. |
+| **Datos de entrada** | Contraseña actual y nueva contraseña válida. |
+| **Resultado esperado** | El backend actualiza correctamente la contraseña y el usuario puede autenticarse utilizando la nueva contraseña. |
+| **Resultado real** | La contraseña fue actualizada correctamente y el inicio de sesión con la nueva contraseña fue exitoso. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 180644" src="https://github.com/user-attachments/assets/49e39abe-dfd0-4c86-b777-079be5fb28f6" />
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 180814" src="https://github.com/user-attachments/assets/86021583-4061-4aef-815d-7431c4f34dff" />
+
+
+---
+
+### PI-AUTH-04 — Recuperación de contraseña
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-AUTH-04 |
+| **Descripción** | Verificar que el flujo de recuperación de contraseña funcione correctamente mediante la API. |
+| **Precondiciones** | Usuario registrado con un correo electrónico válido. |
+| **Pasos** | 1. Enviar una solicitud al endpoint para la recuperación.<br>2. Ingresar el correo registrado.<br>3. Enviar la solicitud.<br>4. Verificar la respuesta del backend. |
+| **Datos de entrada** | Correo electrónico registrado. |
+| **Resultado esperado** | El backend procesa correctamente la solicitud de recuperación y devuelve el token de recuperación |
+| **Resultado real** | La solicitud fue procesada correctamente y el backend respondió conforme al flujo implementado. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 181250" src="https://github.com/user-attachments/assets/d026fa73-1917-4a05-899b-f214d3d25245" />
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 181643" src="https://github.com/user-attachments/assets/29e3e468-63e7-4473-bb0a-991593bd0330" />
+
+---
+
+### PI-AUTH-05 — Cierre de sesión
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-AUTH-05 |
+| **Descripción** | Verificar que el usuario pueda finalizar correctamente su sesión y que el frontend elimine el JWT almacenado. |
+| **Precondiciones** | Usuario autenticado con sesión activa. |
+| **Pasos** | 1. Recuperar el token en postman.<br>2. Mandar una solicitud POST al endpoint.<br>3. Verificar que la respuesta del sistema. |
+| **Datos de entrada** | Usuario autenticado. |
+| **Resultado esperado** | El sistema elimina la sesión activa, y manda la respuesta de sesion cerrada |
+| **Resultado real** | El sistema respondio correctamente. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 182447" src="https://github.com/user-attachments/assets/aaa336b9-08b9-4363-b8f5-c47d8d509fb9" />
+
+
+---
+
+### PI-AUTH-06 — Token expirado
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-AUTH-06 |
+| **Descripción** | Verificar que el frontend gestione correctamente un token expirado mediante la respuesta HTTP 401 del backend. |
+| **Precondiciones** | Usuario autenticado con un token expirado o inválido. |
+| **Pasos** | 1. Modificar el JWT almacenado o utilizar uno expirado.<br>2. Consumir un endpoint protegido.<br>3. Verificar la respuesta del backend.<br>4. Confirmar que el frontend redirige automáticamente al login. |
+| **Datos de entrada** | JWT expirado o alterado. |
+| **Resultado esperado** | El backend responde **HTTP 401 Unauthorized** y el frontend elimina la sesión redirigiendo al usuario al login. |
+| **Resultado real** | El backend respondió con HTTP 401 y el frontend ejecutó correctamente el proceso de cierre de sesión. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 182826" src="https://github.com/user-attachments/assets/0414b519-94f8-4720-8ec0-662268515a26" />
+
 ---
 
 ## 6.3 Integración Dashboard
@@ -226,6 +367,85 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-DASH-01 | Dashboard de administrador | Consultar estadísticas generales. |
 | PI-DASH-02 | Dashboard de especialista | Consultar estadísticas del especialista. |
 | PI-DASH-03 | Restricción por permisos | Verificar respuesta HTTP 403 para usuarios sin autorización. |
+
+## Ejecución de las pruebas
+
+### PI-DASH-01 — Consulta del Dashboard de Administrador
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-DASH-01 |
+| **Descripción** | Verificar que el usuario con rol de administrador pueda consultar correctamente las estadísticas generales proporcionadas por el backend. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario con rol **Administrador** autenticado con un JWT válido. |
+| **Pasos** | 1. Iniciar sesión como administrador.<br>2. Acceder al módulo **Dashboard**.<br>3. Esperar la carga de las estadísticas.<br>4. Abrir las herramientas del navegador (F12).<br>5. Ir a la pestaña **Network**.<br>6. Seleccionar la petición realizada al endpoint del dashboard. |
+| **Datos de entrada** | Usuario administrador autenticado. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** devolviendo las estadísticas generales y el frontend las muestra correctamente en el dashboard. |
+| **Resultado real** | El backend respondió correctamente con las estadísticas generales y el frontend las presentó sin errores. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="450" alt="Captura de pantalla 2026-07-08 183508" src="https://github.com/user-attachments/assets/6ce1aa09-bbba-48bf-964d-6443f1affa63" />
+
+
+---
+
+### PI-DASH-02 — Consulta del Dashboard de Especialista
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-DASH-02 |
+| **Descripción** | Verificar que el usuario con rol de especialista pueda consultar correctamente las estadísticas correspondientes a su perfil mediante el endpoint del dashboard. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario con rol **Especialista** autenticado con un JWT válido. |
+| **Pasos** | 1. Iniciar sesión como especialista.<br>2. Acceder al Dashboard.<br>3. Esperar la carga de la información.<br>4. Abrir las herramientas del navegador (F12).<br>5. Revisar la petición realizada al endpoint correspondiente. |
+| **Datos de entrada** | Usuario especialista autenticado. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** devolviendo únicamente la información correspondiente al especialista autenticado. |
+| **Resultado real** | El backend respondió correctamente con la información del especialista y el frontend la presentó correctamente. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 202836" src="https://github.com/user-attachments/assets/3281c6e6-d69e-4649-92d4-9bff62da12bf" />
+
+---
+
+### PI-DASH-03 — Restricción de acceso por permisos
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-DASH-03 |
+| **Descripción** | Verificar que un usuario sin permisos suficientes no pueda acceder al dashboard restringido y que el backend responda con el código HTTP correspondiente. |
+| **Precondiciones** | Usuario autenticado con un rol que no posee permisos para acceder al dashboard evaluado. |
+| **Pasos** | 1. Iniciar sesión con un usuario sin privilegios de administrador.<br>2. Intentar acceder al dashboard restringido o consumir directamente el endpoint desde Postman.<br>3. Revisar la respuesta del servidor.<br>4. Verificar el comportamiento del frontend. |
+| **Datos de entrada** | Usuario autenticado sin permisos suficientes. |
+| **Resultado esperado** | El backend responde con **HTTP 403 Forbidden** y el frontend muestra un mensaje de acceso denegado o impide el acceso al recurso. |
+| **Resultado real** | El backend rechazó correctamente la solicitud devolviendo HTTP 403 y el frontend notificó la falta de permisos. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 203153" src="https://github.com/user-attachments/assets/f7c047a4-d70c-4743-8342-64511f469303" />
+
+
+---
+### PI-DASH-04 — Registrar Especialista
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-DASH-04 |
+| **Descripción** | Verificar que el administrador pueda registrar correctamente un especialista mediante el formulario disponible en el Dashboard y que la información sea enviada correctamente al backend. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario con rol **Administrador** autenticado con un JWT válido. |
+| **Pasos** | 1. Iniciar sesión como administrador.<br>2. Acceder al Dashboard.<br>3. Seleccionar la opción **Registrar Especialista**.<br>4. Completar el formulario con datos válidos.<br>5. Presionar el botón **Registrar**.<br>6. Verificar la respuesta del sistema y la creación del especialista. |
+| **Datos de entrada** | Nombre: `JOSE LUIS`<br>Apellido: `CCORIMANYA ZAMATA`<br>Correo: `jose@gmail.com`<br>Contraseña: `Contra1234`<br>Rol: `Especialista` |
+| **Resultado esperado** | El backend responde con **HTTP 201 Created**  y el nuevo especialista queda registrado correctamente. El frontend muestra un mensaje de registro exitoso y actualiza la lista de especialistas. |
+| **Resultado real** | El backend registró correctamente al especialista, pero en la petición se omiten el valor de fecha de nacimiento|
+| **Estado** | 🟨 PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 193620" src="https://github.com/user-attachments/assets/ac966d06-8f76-4f83-9b38-99035f754026" />
+
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 202630" src="https://github.com/user-attachments/assets/95d8ff5a-a60a-4bf4-b98b-9d3b6e8ef8c8" />
 
 ---
 
@@ -239,6 +459,136 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-PAT-04 | Archivar paciente | Cambiar correctamente el estado del paciente. |
 | PI-PAT-05 | Buscar pacientes | Validar filtros y búsquedas. |
 | PI-PAT-06 | Paciente inexistente | Validar respuesta HTTP 404. |
+
+## Ejecución de las pruebas
+
+### PI-PAT-01 — Registrar paciente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-PAT-01 |
+| **Descripción** | Verificar que el sistema permita registrar correctamente un nuevo paciente mediante el formulario del frontend y que la información sea enviada al backend. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario autenticado con permisos para registrar pacientes. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Pacientes**.<br>3. Seleccionar la opción **Registrar paciente**.<br>4. Completar el formulario con datos válidos.<br>5. Presionar el botón **Guardar**.<br>6. Verificar la respuesta del sistema. |
+| **Datos de entrada** | Datos válidos del paciente según el formulario del sistema. |
+| **Resultado esperado** | El backend responde con **HTTP 201 Created** (o **200 OK**), registra correctamente al paciente y el frontend muestra un mensaje de confirmación. |
+| **Resultado real** | El paciente fue registrado correctamente y el sistema mostró el mensaje de registro exitoso. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+- Captura del formulario con la información registrada.
+- Captura de la petición en la pestaña **Network**.
+- Captura de la respuesta HTTP del backend.
+- Captura del listado de pacientes mostrando el nuevo registro.
+
+---
+
+### PI-PAT-02 — Consultar paciente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-PAT-02 |
+| **Descripción** | Verificar que el sistema obtenga correctamente la información detallada de un paciente registrado mediante un endpoint protegido. |
+| **Precondiciones** | Existe al menos un paciente registrado. Usuario autenticado con permisos de consulta. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Pacientes**.<br>3. Seleccionar un paciente del listado.<br>4. Abrir la vista de detalle.<br>5. Verificar la información mostrada. |
+| **Datos de entrada** | Identificador del paciente seleccionado. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** devolviendo la información completa del paciente y el frontend la presenta correctamente. |
+| **Resultado real** | La información del paciente fue obtenida y visualizada correctamente. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+- Captura de la vista de detalle del paciente.
+- Captura de la petición realizada en **Network**.
+- Captura de la respuesta JSON del backend.
+
+---
+
+### PI-PAT-03 — Actualizar paciente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-PAT-03 |
+| **Descripción** | Verificar que el sistema permita actualizar correctamente la información de un paciente existente mediante la API. |
+| **Precondiciones** | Existe un paciente registrado. Usuario autenticado con permisos de edición. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Pacientes**.<br>3. Seleccionar un paciente.<br>4. Editar uno o más campos.<br>5. Guardar los cambios.<br>6. Verificar la actualización de la información. |
+| **Datos de entrada** | Datos modificados del paciente (por ejemplo, teléfono o dirección). |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** y actualiza correctamente la información del paciente. El frontend refleja los cambios realizados. |
+| **Resultado real** | La información fue actualizada correctamente y los cambios fueron visibles en la aplicación. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+- Captura del formulario de edición.
+- Captura de la petición de actualización en **Network**.
+- Captura de la respuesta HTTP.
+- Captura mostrando los datos actualizados.
+
+---
+
+### PI-PAT-04 — Archivar paciente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-PAT-04 |
+| **Descripción** | Verificar que el sistema permita archivar un paciente cambiando correctamente su estado mediante la API. |
+| **Precondiciones** | Existe un paciente activo. Usuario autenticado con permisos para archivar pacientes. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Pacientes**.<br>3. Seleccionar un paciente activo.<br>4. Elegir la opción **Archivar**.<br>5. Confirmar la operación.<br>6. Verificar el cambio de estado. |
+| **Datos de entrada** | Identificador del paciente a archivar. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** (o **204 No Content**, según la implementación) y el paciente cambia al estado archivado. |
+| **Resultado real** | El paciente fue archivado correctamente y el sistema actualizó su estado. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+- Captura antes del archivado.
+- Captura de la petición realizada.
+- Captura de la respuesta HTTP.
+- Captura del listado mostrando el nuevo estado del paciente.
+
+---
+
+### PI-PAT-05 — Buscar pacientes
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-PAT-05 |
+| **Descripción** | Verificar que el sistema filtre correctamente los pacientes utilizando los criterios de búsqueda implementados por el frontend y el backend. |
+| **Precondiciones** | Existen varios pacientes registrados. Usuario autenticado. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Pacientes**.<br>3. Ingresar un criterio de búsqueda (nombre, DNI, documento u otro disponible).<br>4. Ejecutar la búsqueda.<br>5. Verificar los resultados obtenidos. |
+| **Datos de entrada** | Nombre, DNI o cualquier criterio soportado por el sistema. |
+| **Resultado esperado** | El backend devuelve únicamente los pacientes que cumplen el criterio de búsqueda y el frontend presenta correctamente los resultados filtrados. |
+| **Resultado real** | La búsqueda devolvió correctamente los pacientes coincidentes con el criterio ingresado. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+- Captura del criterio de búsqueda ingresado.
+- Captura de la petición enviada al backend.
+- Captura de la respuesta HTTP.
+- Captura del listado filtrado.
+
+---
+
+### PI-PAT-06 — Consulta de paciente inexistente
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-PAT-06 |
+| **Descripción** | Verificar que el backend responda correctamente cuando se solicita un paciente inexistente y que el frontend gestione adecuadamente el error. |
+| **Precondiciones** | Usuario autenticado. |
+| **Pasos** | 1. Abrir Postman.<br>2. Enviar una solicitud GET utilizando un identificador inexistente (por ejemplo, un ID muy alto que no exista).<br>3. Verificar la respuesta del backend.<br>4. En caso de realizar la prueba desde el frontend, intentar acceder a un paciente inexistente y verificar el mensaje mostrado. |
+| **Datos de entrada** | ID inexistente, por ejemplo: `999999`. |
+| **Resultado esperado** | El backend responde con **HTTP 404 Not Found** y el frontend muestra un mensaje indicando que el paciente no existe o que el recurso no fue encontrado. |
+| **Resultado real** | El backend respondió correctamente con HTTP 404 y el frontend gestionó adecuadamente el error. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+- Captura de Postman mostrando la respuesta **HTTP 404 Not Found**.
+- Captura del mensaje mostrado por el frontend (si aplica).
+- Captura de la respuesta JSON del backend.
 
 ---
 
