@@ -1,10 +1,10 @@
 ## 11. Lanzamiento de Sesión
 
-### TC-LS-FUNC-01 — Crear una sesión programada (scheduled)
+### PS-01 — Crear una sesión programada (scheduled)
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-01 |
+| **ID** | PS-01 |
 | **Descripción** | Verificar que el especialista puede crear una sesión programada con paciente y parámetros válidos, y que queda en estado `scheduled`. |
 | **Precondiciones** | Existe al menos un paciente activo. El formulario de configuración de sesión está accesible. |
 | **Pasos** | 1. Navegar a `/specialist/sessions/config`. 2. Seleccionar un paciente activo. 3. Configurar los parámetros con los sliders. 4. Ingresar fecha y hora en el campo `scheduled_at`. 5. Presionar el botón de guardar/crear sesión. 6. Navegar a la lista de sesiones. |
@@ -13,11 +13,11 @@
 
 ---
 
-### TC-LS-FUNC-02 — Lanzar sesión: pre-chequeo de seguridad
+### PS-02 — Lanzar sesión: pre-chequeo de seguridad
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-02 |
+| **ID** | PS-02 |
 | **Descripción** | Verificar que al iniciar el lanzamiento de una sesión el sistema muestra la pantalla de pre-sesión con el checklist de seguridad del paciente. |
 | **Precondiciones** | Existe una sesión en estado `scheduled`. El dispositivo Kinect está conectado. |
 | **Pasos** | 1. En la lista de sesiones, presionar "Lanzar sesión" sobre una sesión programada. 2. Observar la pantalla que aparece. |
@@ -26,11 +26,11 @@
 
 ---
 
-### TC-LS-FUNC-03 — Iniciar sesión con Kinect y lanzar Unity
+### PS-03 — Iniciar sesión con Kinect y lanzar Unity
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-03 |
+| **ID** | PS-03 |
 | **Descripción** | Verificar que al confirmar el inicio de sesión el sistema lanza Unity automáticamente y la sesión pasa a estado `in_progress`. |
 | **Precondiciones** | El especialista está en la pantalla de pre-sesión. El Kinect está conectado. |
 | **Pasos** | 1. Completar el checklist de seguridad. 2. Presionar el botón "Lanzar sesión". 3. Observar si Unity se abre automáticamente. 4. Verificar que el temporizador inicia. |
@@ -39,11 +39,11 @@
 
 ---
 
-### TC-LS-FUNC-04 — Pausar una sesión en curso
+### PS-04 — Pausar una sesión en curso
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-04 |
+| **ID** | PS-04 |
 | **Descripción** | Verificar que el especialista puede pausar una sesión activa y el temporizador se detiene. |
 | **Precondiciones** | Existe una sesión en estado `in_progress` con el temporizador corriendo. |
 | **Pasos** | 1. Con la sesión activa en fase `run`, presionar el botón "Pausar". 2. Observar el temporizador. 3. Verificar el estado de los controles. |
@@ -52,11 +52,11 @@
 
 ---
 
-### TC-LS-FUNC-05 — Reanudar una sesión pausada
+### PS-05 — Reanudar una sesión pausada
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-05 |
+| **ID** | PS-05 |
 | **Descripción** | Verificar que el especialista puede reanudar una sesión pausada y el temporizador continúa. |
 | **Precondiciones** | Existe una sesión pausada (`in_progress`, `is_run: false`). |
 | **Pasos** | 1. Con la sesión pausada, presionar el botón "Reanudar". 2. Observar el temporizador. |
@@ -65,11 +65,11 @@
 
 ---
 
-### TC-LS-FUNC-06 — Completar una sesión con confirmación
+### PS-06 — Completar una sesión con confirmación
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-06 |
+| **ID** | PS-06 |
 | **Descripción** | Verificar que al finalizar la sesión el sistema solicita confirmación y registra la duración real. |
 | **Precondiciones** | Existe una sesión en estado `in_progress`. |
 | **Pasos** | 1. Con la sesión en curso, presionar el botón "Finalizar". 2. Verificar que aparece un modal de confirmación. 3. Confirmar la finalización. 4. Observar la redirección. |
@@ -78,11 +78,11 @@
 
 ---
 
-### TC-LS-FUNC-07 — Cancelar una sesión programada
+### PS-07 — Cancelar una sesión programada
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-07 |
+| **ID** | PS-07 |
 | **Descripción** | Verificar que el especialista puede cancelar una sesión `scheduled` con diálogo de confirmación. |
 | **Precondiciones** | Existe una sesión en estado `scheduled`. |
 | **Pasos** | 1. En la lista de sesiones, presionar "Cancelar" sobre una sesión programada. 2. Verificar que aparece el diálogo de confirmación con el nombre del paciente. 3. Confirmar. |
@@ -91,11 +91,11 @@
 
 ---
 
-### TC-LS-FUNC-08 — Verificar botones contextuales según estado de sesión
+### PS-08 — Verificar botones contextuales según estado de sesión
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-08 |
+| **ID** | PS-08 |
 | **Descripción** | Verificar que la lista de sesiones muestra los botones de acción correctos según el estado de cada sesión. |
 | **Precondiciones** | Existen sesiones en distintos estados: `scheduled`, `in_progress`, `completed`, `cancelled`. |
 | **Pasos** | 1. Navegar a la lista de sesiones. 2. Observar los botones disponibles para cada sesión según su estado. |
@@ -104,11 +104,11 @@
 
 ---
 
-### TC-LS-FUNC-09 — Autocompletado de sesión por Unity
+### PS-09 — Autocompletado de sesión por Unity
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-FUNC-09 |
+| **ID** | PS-09 |
 | **Descripción** | Verificar que cuando Unity reporta `auto_completed` el sistema pasa automáticamente a la fase `done` sin intervención manual. |
 | **Precondiciones** | Existe una sesión en fase `run` con Unity activo. |
 | **Pasos** | 1. Con la sesión en curso, esperar a que el juego Unity termine por tiempo. 2. Observar si el sistema detecta el cierre automático. |
@@ -117,11 +117,11 @@
 
 ---
 
-### TC-LS-NEG-01 — Cancelar una sesión en curso
+### PS-10 — Cancelar una sesión en curso
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-NEG-01 |
+| **ID** | PS-10 |
 | **Descripción** | Verificar que una sesión `in_progress` puede cancelarse y el sistema solicita confirmación. |
 | **Precondiciones** | Existe una sesión en estado `in_progress`. |
 | **Pasos** | 1. En la lista de sesiones, presionar "Cancelar" sobre la sesión en curso. 2. Verificar el diálogo de confirmación. 3. Confirmar. |
@@ -130,11 +130,11 @@
 
 ---
 
-### TC-LS-NEG-02 — Intentar lanzar sesión sin Kinect conectado
+### PS-11 — Intentar lanzar sesión sin Kinect conectado
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-NEG-02 |
+| **ID** | PS-11 |
 | **Descripción** | Verificar que el sistema muestra advertencia visual cuando el Kinect no está conectado, pero permite iniciar bajo responsabilidad del especialista. |
 | **Precondiciones** | Existe una sesión `scheduled`. El Kinect está desconectado. |
 | **Pasos** | 1. Desconectar el Kinect. 2. Intentar lanzar la sesión desde la lista. 3. Observar la pantalla de pre-sesión. |
@@ -143,11 +143,11 @@
 
 ---
 
-### TC-LS-VAL-01 — Temporizador en tiempo real durante la sesión
+### PS-12 — Temporizador en tiempo real durante la sesión
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-LS-VAL-01 |
+| **ID** | PS-12 |
 | **Descripción** | Verificar que el temporizador avanza en tiempo real durante la fase `run` de la sesión. |
 | **Precondiciones** | Existe una sesión en fase `run` activa. |
 | **Pasos** | 1. Con la sesión en curso, observar el temporizador durante al menos 10 segundos. 2. Verificar que el conteo avanza segundo a segundo. |
@@ -156,13 +156,13 @@
 
 ---
 
-## 12. Resultados de Sesión
+## 2. Resultados de Sesión
 
-### TC-RS-FUNC-01 — Visualización del resumen de sesión completada
+### PS-13 — Visualización del resumen de sesión completada
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-01 |
+| **ID** | PS-13 |
 | **Descripción** | Verificar que la vista de resultados muestra correctamente el resumen de la sesión con todos sus datos. |
 | **Precondiciones** | Existe una sesión en estado `completed`. |
 | **Pasos** | 1. Navegar a los resultados de la sesión completada. 2. Verificar la sección de resumen. |
@@ -171,11 +171,11 @@
 
 ---
 
-### TC-RS-FUNC-02 — Visualización de gráfica de trayectoria del Centro de Masa (CoM)
+### PS-14 — Visualización de gráfica de trayectoria del Centro de Masa (CoM)
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-02 |
+| **ID** | PS-14 |
 | **Descripción** | Verificar que la gráfica de trayectoria CoM se renderiza con los ejes X e Y a partir de los datos Kinect. |
 | **Precondiciones** | Sesión `completed` con datos Kinect registrados. |
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Localizar la sección "Trayectoria del Centro de Masa". 3. Observar la gráfica. |
@@ -184,11 +184,11 @@
 
 ---
 
-### TC-RS-FUNC-03 — Visualización de gráficas de plano frontal y transversal
+### PS-15 — Visualización de gráficas de plano frontal y transversal
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-03 |
+| **ID** | PS-15 |
 | **Descripción** | Verificar que los charts del plano frontal (CoM X y Tilt) y plano transversal (CoM Z y Pitch) se muestran correctamente con sus alertas. |
 | **Precondiciones** | Sesión `completed` con datos Kinect registrados. |
 | **Pasos** | 1. En la vista de resultados, localizar las secciones de Plano Frontal y Plano Transversal. 2. Observar ambas gráficas. |
@@ -198,11 +198,11 @@
 
 ---
 
-### TC-RS-FUNC-04 — Visualización de tabla de parámetros de movimiento
+### PS-16 — Visualización de tabla de parámetros de movimiento
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-04 |
+| **ID** | PS-16 |
 | **Descripción** | Verificar que la tabla de parámetros de movimiento muestra todas las métricas esperadas. |
 | **Precondiciones** | Sesión `completed` con datos Kinect. |
 | **Pasos** | 1. En la vista de resultados, localizar la sección de parámetros de movimiento. 2. Verificar las métricas presentes. |
@@ -211,11 +211,11 @@
 
 ---
 
-### TC-RS-FUNC-05 — Comparativa con sesión anterior
+### PS-17 — Comparativa con sesión anterior
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-05 |
+| **ID** | PS-17 |
 | **Descripción** | Verificar que la vista muestra la comparativa con la sesión anterior cuando existe una sesión previa del mismo paciente. |
 | **Precondiciones** | El paciente tiene al menos dos sesiones `completed`. |
 | **Pasos** | 1. Acceder a los resultados de la sesión más reciente. 2. Localizar la sección de comparativa. |
@@ -224,11 +224,11 @@
 
 ---
 
-### TC-RS-FUNC-06 — Mensaje cuando no hay sesión anterior para comparar
+### PS-18 — Mensaje cuando no hay sesión anterior para comparar
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-06 |
+| **ID** | PS-18 |
 | **Descripción** | Verificar que el sistema muestra el mensaje correspondiente cuando es la primera sesión del paciente. |
 | **Precondiciones** | El paciente tiene exactamente una sesión `completed` (la primera). |
 | **Pasos** | 1. Acceder a los resultados de la única sesión del paciente. 2. Localizar la sección de comparativa. |
@@ -237,11 +237,11 @@
 
 ---
 
-### TC-RS-FUNC-07 — Crear nota clínica en la sesión
+### PS-19 — Crear nota clínica en la sesión
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-07 |
+| **ID** | PS-19 |
 | **Descripción** | Verificar que el especialista puede ingresar y guardar una nota clínica por primera vez en la sesión. |
 | **Precondiciones** | Sesión `completed` sin nota clínica previa. |
 | **Pasos** | 1. En la vista de resultados, localizar el campo de notas clínicas. 2. Escribir una nota. 3. Presionar guardar. |
@@ -250,11 +250,11 @@
 
 ---
 
-### TC-RS-FUNC-08 — Editar nota clínica existente
+### PS-20 — Editar nota clínica existente
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-08 |
+| **ID** | PS-20 |
 | **Descripción** | Verificar que el especialista puede modificar una nota clínica ya guardada. |
 | **Precondiciones** | Sesión `completed` con nota clínica ya registrada (TC-RS-FUNC-07). |
 | **Pasos** | 1. Localizar el campo de notas clínicas con la nota existente. 2. Modificar el texto. 3. Guardar los cambios. |
@@ -263,11 +263,11 @@
 
 ---
 
-### TC-RS-FUNC-09 — Descargar reporte PDF desde resultados
+### PS-21 — Descargar reporte PDF desde resultados
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-09 |
+| **ID** | PS-21 |
 | **Descripción** | Verificar que el botón "Descargar PDF" genera y descarga el reporte de la sesión localmente con el formato correcto. |
 | **Precondiciones** | Sesión `completed` con datos Kinect. |
 | **Pasos** | 1. En la vista de resultados, presionar "Descargar PDF". 2. Verificar que se descarga el archivo. 3. Abrir el PDF y revisar su contenido. |
@@ -276,11 +276,11 @@
 
 ---
 
-### TC-RS-FUNC-10 — Registro en trazabilidad al generar PDF
+### PS-22 — Registro en trazabilidad al generar PDF
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-FUNC-10 |
+| **ID** | PS-22 |
 | **Descripción** | Verificar que al generar el PDF se registra automáticamente el evento `generate_pdf_local` en el log de trazabilidad. |
 | **Precondiciones** | Se acaba de descargar el PDF (TC-RS-FUNC-09). El superadmin puede acceder al log. |
 | **Pasos** | 1. Tras descargar el PDF, navegar al log de trazabilidad como superadmin. 2. Buscar el registro más reciente. |
@@ -289,11 +289,11 @@
 
 ---
 
-### TC-RS-NEG-01 — Ver resultados de sesión cancelada
+### PS-23 — Ver resultados de sesión cancelada
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-NEG-01 |
+| **ID** | PS-23 |
 | **Descripción** | Verificar que una sesión en estado `cancelled` no ofrece la opción "Ver resultados" en la lista. |
 | **Precondiciones** | Existe una sesión en estado `cancelled`. |
 | **Pasos** | 1. Navegar a la lista de sesiones. 2. Localizar una sesión cancelada. 3. Verificar los botones disponibles. |
@@ -302,11 +302,11 @@
 
 ---
 
-### TC-RS-VAL-01 — Historial de sesiones visible desde la ficha del paciente
+### PS-24 — Historial de sesiones visible desde la ficha del paciente
 
 | Campo | Detalle |
 |---|---|
-| **ID** | TC-RS-VAL-01 |
+| **ID** | PS-24 |
 | **Descripción** | Verificar que las sesiones completadas del paciente aparecen en la pestaña de historial de su ficha individual. |
 | **Precondiciones** | El paciente tiene al menos una sesión `completed`. |
 | **Pasos** | 1. Acceder a la ficha del paciente. 2. Ir a la pestaña "Historial de Sesiones". 3. Verificar los datos de cada sesión listada. |
