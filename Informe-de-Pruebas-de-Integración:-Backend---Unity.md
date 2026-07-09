@@ -12,32 +12,7 @@ Estas pruebas permiten comprobar que las solicitudes realizadas desde Unity son 
 
 Durante las pruebas se validó el siguiente flujo de integración:
 
-
-```text
-Unity
-   │
-   │ HTTP (GET / POST)
-   ▼
-FastAPI (API REST)
-   │
-   ▼
-Endpoints (app/api/v1)
-   │
-   ▼
-SessionService
-   │
-   ▼
-SQLAlchemy ORM
-   │
-   ▼
-PostgreSQL / SQLite (Pruebas)
-   │
-   ▼
-Respuesta JSON
-   │
-   ▼
-Unity
-```
+![alt](https://github.com/PS-MariposaMorpho-A8/PS-ProyectoFinal-A8-Documentacion/blob/e00f92afc08f8e69cfa08062ba6174835d3c37ed/images/Arquitectura_Integraci%C3%B3n%20_Unity_Backend.png)
 
 Cada prueba verifica la interacción entre los distintos niveles de la arquitectura, garantizando que la información fluya correctamente desde el cliente Unity hasta la base de datos y viceversa.
 
