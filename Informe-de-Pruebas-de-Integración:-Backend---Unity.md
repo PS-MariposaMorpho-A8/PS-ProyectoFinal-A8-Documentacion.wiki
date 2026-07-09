@@ -22,17 +22,17 @@ Cada prueba verifica la interacción entre los distintos niveles de la arquitect
 
 Se implementó una batería de nueve pruebas de integración enfocadas exclusivamente en la comunicación entre Unity y el backend.
 
-| Código | Caso de prueba | Componentes involucrados | Estado |
-|---------|----------------|--------------------------|--------|
-| PI-BACK-35 | Lanzamiento del Runtime Unity | Unity Runtime – API – SessionService | ✅ Aprobado |
-| PI-BACK-36 | Consulta del estado del Runtime | Unity Runtime – API – Base de Datos | ✅ Aprobado |
-| PI-BACK-37 | Obtención de la sesión activa | Unity – API – SessionService – PostgreSQL | ✅ Aprobado |
-| PI-BACK-38 | Consulta de registros Kinect | Unity – API – KinectRecord – PostgreSQL | ✅ Aprobado |
-| PI-BACK-39 | Registro de notas clínicas | API – ClinicalNote – PostgreSQL | ✅ Aprobado |
-| PI-BACK-40 | Endpoints temporales para Unity | Unity Test – API – Base de Datos | ✅ Aprobado |
-| PI-BACK-41 | Obtención del resumen de sesión | SessionService – ClinicalNote – KinectRecord | ✅ Aprobado |
-| PI-BACK-42 | Finalización de sesión | API – SessionService – Auditoría – Base de Datos | ✅ Aprobado |
-| PI-BACK-43 | Cancelación de sesión | API – SessionService – Auditoría – Base de Datos | ✅ Aprobado |
+| ID | Descripción | Precondiciones | Pasos | Datos de entrada | Resultado esperado | Resultado real | Estado |
+|----|-------------|----------------|--------|------------------|--------------------|----------------|--------|
+| **PI-BACK-35** | Verificar el lanzamiento del Runtime de Unity desde el backend. | Existencia de un paciente, una plantilla terapéutica y una sesión en estado **in_progress**. | 1. Crear la sesión.<br>2. Configurar el Runtime en modo de prueba.<br>3. Consumir `/sessions/{id}/unity/launch`.<br>4. Verificar la respuesta del servicio. | ID de la sesión terapéutica. | El Runtime de Unity inicia correctamente y la sesión permanece en ejecución. | El Runtime fue iniciado correctamente y el backend devolvió el estado esperado de la sesión. | ✅ PASS |
+| **PI-BACK-36** | Verificar la detección del cierre del Runtime de Unity. | Existencia de una sesión en ejecución. | 1. Simular la finalización del Runtime.<br>2. Consumir `/sessions/{id}/unity/status`.<br>3. Verificar el estado retornado. | ID de la sesión. | La sesión cambia automáticamente al estado **completed**. | El Runtime fue detectado como finalizado y la sesión se completó correctamente. | ✅ PASS |
+| **PI-BACK-37** | Verificar la obtención de la sesión terapéutica activa. | Existencia de una sesión con estado **in_progress**. | 1. Crear una sesión activa.<br>2. Consumir `/sessions/running`.<br>3. Validar los datos recibidos. | Ninguno. | Unity recibe toda la configuración de la sesión activa. | El backend devolvió correctamente la configuración completa de la sesión terapéutica. | ✅ PASS |
+| **PI-BACK-38** | Verificar la consulta de registros Kinect asociados a una sesión. | Existencia de registros Kinect almacenados. | 1. Registrar datos Kinect.<br>2. Consumir `/sessions/{id}/kinect-records`.<br>3. Validar la respuesta. | ID de la sesión. | Los registros Kinect son recuperados correctamente desde la base de datos. | Los registros fueron recuperados correctamente y enviados al cliente. | ✅ PASS |
+| **PI-BACK-39** | Verificar el registro de una nota clínica. | Existencia de una sesión válida. | 1. Registrar una nota clínica.<br>2. Consumir `/sessions/{id}/clinical-notes`.<br>3. Verificar el almacenamiento. | Contenido de la nota clínica. | La nota clínica queda registrada y asociada a la sesión correspondiente. | La nota clínica fue almacenada correctamente y vinculada a la sesión. | ✅ PASS |
+| **PI-BACK-40** | Verificar los endpoints temporales utilizados durante la integración con Unity. | Backend en ejecución. | 1. Obtener un paciente temporal.<br>2. Enviar registros Kinect temporales.<br>3. Verificar la persistencia. | Datos simulados de Kinect. | Los registros temporales son almacenados correctamente. | Los datos temporales fueron insertados correctamente en la base de datos. | ✅ PASS |
+| **PI-BACK-41** | Verificar la generación del resumen clínico de una sesión. | Existencia de una sesión con registros y notas clínicas. | 1. Registrar información clínica.<br>2. Consumir `/sessions/{id}/summary`.<br>3. Validar la respuesta. | ID de la sesión. | El resumen contiene la información consolidada de la sesión. | El backend generó correctamente el resumen clínico con notas y registros Kinect. | ✅ PASS |
+| **PI-BACK-42** | Verificar la finalización de una sesión terapéutica. | Existencia de una sesión en estado **in_progress**. | 1. Consumir `/sessions/{id}/complete`.<br>2. Validar el cambio de estado.<br>3. Verificar la persistencia. | Fecha de finalización y duración real de la sesión. | La sesión cambia al estado **completed** y registra la duración real. | La sesión fue finalizada correctamente y los cambios quedaron almacenados en la base de datos. | ✅ PASS |
+| **PI-BACK-43** | Verificar la cancelación de una sesión terapéutica. | Existencia de una sesión en estado **in_progress**. | 1. Consumir `/sessions/{id}/cancel`.<br>2. Verificar el cambio de estado.<br>3. Validar la persistencia. | ID de la sesión. | La sesión cambia al estado **cancelled** y deja de estar en ejecución. | La sesión fue cancelada correctamente y el estado quedó registrado en la base de datos. | ✅ PASS |
 
 ---
 
