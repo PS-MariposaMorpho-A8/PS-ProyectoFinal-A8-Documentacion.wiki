@@ -236,10 +236,13 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al dashboard. 2. Seleccionar **Crear usuario**. 3. Regresar al dashboard. 4. Seleccionar **Ver logs**. |
 | **Datos de entrada** | Ninguno. |
 | **Resultado esperado** | El acceso **Crear usuario** redirige al formulario de creación de usuarios y **Ver logs** redirige al log global de trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | Ambos botones navegan a las URLs correctas. |
 | **Estado** | PASS |
 
 **Evidencia:**
+<img width="1919" height="534" alt="image" src="https://github.com/user-attachments/assets/ecc6d7d0-8d5b-496d-ac54-34ba57a69d36" />
+<img width="1919" height="784" alt="image" src="https://github.com/user-attachments/assets/98a97c6b-f729-4c02-a8fe-35d638814bdd" />
+
 ---
 
 ## PA-ADM-003 — Actividad reciente del sistema
