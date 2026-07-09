@@ -367,6 +367,7 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-DASH-01 | Dashboard de administrador | Consultar estadísticas generales. |
 | PI-DASH-02 | Dashboard de especialista | Consultar estadísticas del especialista. |
 | PI-DASH-03 | Restricción por permisos | Verificar respuesta HTTP 403 para usuarios sin autorización. |
+| PI-DASH-04 | Registrar Especialista | Verificar que el administrador pueda registrar correctamente un especialista. |
 
 ## Ejecución de las pruebas
 
@@ -477,10 +478,9 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 
 **Evidencia**
 
-- Captura del formulario con la información registrada.
-- Captura de la petición en la pestaña **Network**.
-- Captura de la respuesta HTTP del backend.
-- Captura del listado de pacientes mostrando el nuevo registro.
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 204159" src="https://github.com/user-attachments/assets/bee1ecd4-6d1f-40db-b6e3-a6f93798b953" />
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 204501" src="https://github.com/user-attachments/assets/6d4c233b-79d2-4e01-b797-b12371af4e41" />
 
 ---
 
@@ -499,9 +499,8 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 
 **Evidencia**
 
-- Captura de la vista de detalle del paciente.
-- Captura de la petición realizada en **Network**.
-- Captura de la respuesta JSON del backend.
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 205112" src="https://github.com/user-attachments/assets/4b14ac2d-00c6-4d7c-af46-391642b706f0" />
+
 
 ---
 
@@ -520,10 +519,8 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 
 **Evidencia**
 
-- Captura del formulario de edición.
-- Captura de la petición de actualización en **Network**.
-- Captura de la respuesta HTTP.
-- Captura mostrando los datos actualizados.
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 205402" src="https://github.com/user-attachments/assets/5bba56d2-085b-4a66-886b-a149d2976fc2" />
+
 
 ---
 
@@ -542,10 +539,8 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 
 **Evidencia**
 
-- Captura antes del archivado.
-- Captura de la petición realizada.
-- Captura de la respuesta HTTP.
-- Captura del listado mostrando el nuevo estado del paciente.
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 205554" src="https://github.com/user-attachments/assets/5a5b1495-d2b2-4c94-8832-032ed36a651f" />
+
 
 ---
 
@@ -559,15 +554,13 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Pacientes**.<br>3. Ingresar un criterio de búsqueda (nombre, DNI, documento u otro disponible).<br>4. Ejecutar la búsqueda.<br>5. Verificar los resultados obtenidos. |
 | **Datos de entrada** | Nombre, DNI o cualquier criterio soportado por el sistema. |
 | **Resultado esperado** | El backend devuelve únicamente los pacientes que cumplen el criterio de búsqueda y el frontend presenta correctamente los resultados filtrados. |
-| **Resultado real** | La búsqueda devolvió correctamente los pacientes coincidentes con el criterio ingresado. |
-| **Estado** | ✅ PASS |
+| **Resultado real** | La búsqueda devolvió un error, que puede deberse al entorno de pruebas y no necesariamente al codigo  |
+| **Estado** | ❌ ERROR |
 
 **Evidencia**
 
-- Captura del criterio de búsqueda ingresado.
-- Captura de la petición enviada al backend.
-- Captura de la respuesta HTTP.
-- Captura del listado filtrado.
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 210106" src="https://github.com/user-attachments/assets/034fe758-ca89-4dc6-891e-a7010d5c603e" />
+
 
 ---
 
@@ -578,17 +571,16 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | **ID** | PI-PAT-06 |
 | **Descripción** | Verificar que el backend responda correctamente cuando se solicita un paciente inexistente y que el frontend gestione adecuadamente el error. |
 | **Precondiciones** | Usuario autenticado. |
-| **Pasos** | 1. Abrir Postman.<br>2. Enviar una solicitud GET utilizando un identificador inexistente (por ejemplo, un ID muy alto que no exista).<br>3. Verificar la respuesta del backend.<br>4. En caso de realizar la prueba desde el frontend, intentar acceder a un paciente inexistente y verificar el mensaje mostrado. |
-| **Datos de entrada** | ID inexistente, por ejemplo: `999999`. |
+| **Pasos** | 1. Abrir Postman.<br>2. Enviar una solicitud GET utilizando un identificador inexistente.<br>3. Verificar la respuesta del backend.<br>4. En caso de realizar la prueba desde el frontend, intentar acceder a un paciente inexistente y verificar el mensaje mostrado. |
+| **Datos de entrada** | ID inexistente, por ejemplo: `99`. |
 | **Resultado esperado** | El backend responde con **HTTP 404 Not Found** y el frontend muestra un mensaje indicando que el paciente no existe o que el recurso no fue encontrado. |
 | **Resultado real** | El backend respondió correctamente con HTTP 404 y el frontend gestionó adecuadamente el error. |
 | **Estado** | ✅ PASS |
 
 **Evidencia**
 
-- Captura de Postman mostrando la respuesta **HTTP 404 Not Found**.
-- Captura del mensaje mostrado por el frontend (si aplica).
-- Captura de la respuesta JSON del backend.
+<img width="1000" height="700" alt="Captura de pantalla 2026-07-08 210528" src="https://github.com/user-attachments/assets/b5b6878c-056a-4749-b14d-b6a05de18869" />
+
 
 ---
 
@@ -597,6 +589,26 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | Código | Caso de prueba | Objetivo |
 |---------|----------------|----------|
 | PI-DOC-01 | Generación de consentimiento | Descargar correctamente el PDF generado por el backend. |
+
+## Ejecución de las pruebas
+
+### PI-DOC-01 — Generación de consentimiento informado
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-DOC-01 |
+| **Descripción** | Verificar que el frontend solicite correctamente la generación del consentimiento informado y que el backend genere y devuelva el archivo PDF para su descarga. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario autenticado con permisos para generar documentos. Debe existir un paciente registrado con la información requerida para generar el consentimiento. |
+| **Pasos** | 1. Iniciar sesión en el sistema.<br>2. Acceder al módulo **Pacientes**.<br>3. Seleccionar un paciente registrado.<br>4. Elegir la opción **Generar consentimiento informado**.<br>5. Esperar la respuesta del sistema.<br>6. Verificar que el navegador inicie la descarga del archivo PDF o lo abra en una nueva pestaña. |
+| **Datos de entrada** | Identificador del paciente seleccionado. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK**, devuelve un archivo en formato **application/pdf** y el frontend inicia correctamente la descarga o visualización del documento. |
+| **Resultado real** | Al parecer no esta implementado esta función |
+| **Estado** | ❌ ERROR |
+
+**Evidencia**
+
+<img width="1000" height="500" alt="Captura de pantalla 2026-07-08 210830" src="https://github.com/user-attachments/assets/b68bacd5-45da-4cca-b8ac-9d7ee406a8db" />
+
 
 ---
 
@@ -607,6 +619,66 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-TEMP-01 | Crear plantilla | Registrar una plantilla de sesión. |
 | PI-TEMP-02 | Consultar plantilla | Obtener la información de una plantilla. |
 | PI-TEMP-03 | Actualizar plantilla | Modificar una plantilla existente. |
+
+## Ejecución de las pruebas
+
+### PI-TEMP-01 — Crear plantilla de sesión
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-TEMP-01 |
+| **Descripción** | Verificar que el sistema permita registrar correctamente una nueva plantilla de sesión y que la información sea almacenada mediante el backend. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario autenticado con permisos para gestionar plantillas de sesión. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Plantillas de Sesión**.<br>3. Seleccionar la opción **Nueva Plantilla**.<br>4. Completar el formulario con información válida.<br>5. Presionar **Guardar**.<br>6. Verificar que la plantilla sea registrada correctamente. |
+| **Datos de entrada** | Nombre de la plantilla, descripción, duración, ejercicios y demás campos requeridos por el formulario. |
+| **Resultado esperado** | El backend responde con **HTTP 201 Created** , registra correctamente la plantilla y el frontend muestra un mensaje de confirmación. |
+| **Resultado real** | La plantilla fue registrada correctamente y el sistema mostró el mensaje de registro exitoso. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 212039" src="https://github.com/user-attachments/assets/b32c33ed-fd44-4ff0-b2b2-3bb6e1a8d183" />
+
+
+---
+
+### PI-TEMP-02 — Consultar plantilla de sesión
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-TEMP-02 |
+| **Descripción** | Verificar que el sistema obtenga correctamente la información de una plantilla de sesión registrada mediante la API. |
+| **Precondiciones** | Existe al menos una plantilla registrada. Usuario autenticado con permisos de consulta. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Plantillas de Sesión**.<br>3. Seleccionar una plantilla registrada.<br>4. Abrir su información detallada.<br>5. Verificar los datos mostrados. |
+| **Datos de entrada** | Identificador de una plantilla existente. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** devolviendo la información completa de la plantilla y el frontend la presenta correctamente. |
+| **Resultado real** | La información de la plantilla fue obtenida correctamente y mostrada en la interfaz. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 212243" src="https://github.com/user-attachments/assets/ba748acb-7104-40b6-b050-c848e02e40cb" />
+
+
+---
+
+### PI-TEMP-03 — Actualizar plantilla de sesión
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-TEMP-03 |
+| **Descripción** | Verificar que el sistema permita modificar correctamente la información de una plantilla de sesión existente mediante la API. |
+| **Precondiciones** | Existe una plantilla registrada. Usuario autenticado con permisos para editar plantillas. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Plantillas de Sesión**.<br>3. Seleccionar una plantilla existente.<br>4. Modificar uno o más campos del formulario.<br>5. Guardar los cambios.<br>6. Verificar que la información haya sido actualizada correctamente. |
+| **Datos de entrada** | Modificación de uno o más campos de la plantilla (por ejemplo, nombre, descripción o duración). |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** y actualiza correctamente la plantilla. El frontend refleja inmediatamente los cambios realizados. |
+| **Resultado real** | La plantilla fue actualizada correctamente y los cambios se visualizaron en el sistema. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 212403" src="https://github.com/user-attachments/assets/e7b220fc-7e6f-4276-89f7-526bb9f4ef1c" />
+
 
 ---
 
@@ -623,17 +695,123 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-SES-07 | Gestión de notas clínicas | Registrar y consultar notas clínicas. |
 | PI-SES-08 | Validaciones de creación | Verificar restricciones de creación mediante respuestas HTTP 422 y 403. |
 
+## Ejecución de las pruebas
+
+### PI-SES-01 — Crear sesión clínica
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-SES-01 |
+| **Descripción** | Verificar que el sistema permita registrar correctamente una nueva sesión clínica y que la información sea almacenada mediante el backend. |
+| **Precondiciones** | Backend y frontend en ejecución. Usuario autenticado con permisos para gestionar sesiones. Debe existir un paciente registrado. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Sesiones Clínicas**.<br>3. Seleccionar **Nueva Sesión**.<br>4. Completar el formulario con datos válidos.<br>5. Presionar **Guardar**.<br>6. Verificar que la sesión sea registrada correctamente. |
+| **Datos de entrada** | Paciente registrado, plantilla de sesión, fecha, hora y demás datos requeridos. |
+| **Resultado esperado** | El backend responde con **HTTP 201 Created** (o **200 OK**) y registra correctamente la sesión clínica. |
+| **Resultado real** | La sesión clínica fue registrada correctamente y el sistema confirmó la operación. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 213146" src="https://github.com/user-attachments/assets/1cd300d9-ae9d-424c-8015-674fac70e2d5" />
+
+
 ---
 
-## 6.8 Manejo de Errores HTTP
+### PI-SES-02 — Consultar sesiones clínicas
 
-| Código | Caso de prueba | Objetivo |
-|---------|----------------|----------|
-| PI-ERR-01 | Error HTTP 401 | Verificar cierre automático de sesión. |
-| PI-ERR-02 | Error HTTP 403 | Mostrar mensaje de permisos insuficientes. |
-| PI-ERR-03 | Error HTTP 404 | Mostrar mensaje de recurso inexistente. |
-| PI-ERR-04 | Error HTTP 422 | Mostrar errores de validación provenientes de Pydantic. |
-| PI-ERR-05 | Error HTTP 500 | Mostrar mensaje de error interno del servidor. |
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-SES-02 |
+| **Descripción** | Verificar que el sistema obtenga correctamente el listado de sesiones clínicas registradas. |
+| **Precondiciones** | Existen sesiones clínicas registradas. Usuario autenticado. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al módulo **Sesiones Clínicas**.<br>3. Esperar la carga del listado.<br>4. Verificar la información mostrada. |
+| **Datos de entrada** | Ninguno. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** devolviendo el listado de sesiones clínicas y el frontend las presenta correctamente. |
+| **Resultado real** | El listado fue obtenido correctamente y visualizado en la interfaz. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 213354" src="https://github.com/user-attachments/assets/835f499c-07a9-49f1-8cb6-af3789c4b758" />
+
+
+---
+
+### PI-SES-03 — Actualizar sesión clínica
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-SES-03 |
+| **Descripción** | Verificar que el sistema permita modificar correctamente la información de una sesión clínica existente. |
+| **Precondiciones** | Existe una sesión clínica registrada. Usuario autenticado con permisos de edición. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al listado de sesiones.<br>3. Seleccionar una sesión existente.<br>4. Modificar uno o más campos.<br>5. Guardar los cambios.<br>6. Verificar la actualización. |
+| **Datos de entrada** | Modificación de fecha, hora, plantilla o cualquier campo permitido. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** y actualiza correctamente la sesión clínica. |
+| **Resultado real** | La sesión fue actualizada correctamente y los cambios fueron visibles en el sistema. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 213519" src="https://github.com/user-attachments/assets/e4196a57-1033-45f8-9910-f7a82c3401f7" />
+
+---
+
+### PI-SES-04 — Iniciar sesión clínica
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-SES-04 |
+| **Descripción** | Verificar que el sistema permita cambiar correctamente el estado de una sesión clínica a **En progreso**. |
+| **Precondiciones** | Existe una sesión programada. Usuario autenticado con permisos. |
+| **Pasos** | 1. Iniciar sesión.<br>2. Acceder al listado de sesiones.<br>3. Seleccionar una sesión programada.<br>4. Presionar **Iniciar sesión**.<br>5. Verificar el cambio de estado. |
+| **Datos de entrada** | Identificador de una sesión programada. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** y cambia el estado de la sesión a **En progreso**. |
+| **Resultado real** | La sesión cambió correctamente al estado **En progreso**. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="700" alt="Captura de pantalla 2026-07-08 213818" src="https://github.com/user-attachments/assets/9ebab6b2-eb76-4fda-91a3-f3f64047c750" />
+
+---
+
+### PI-SES-05 — Finalizar sesión clínica
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-SES-05 |
+| **Descripción** | Verificar que el sistema permita finalizar correctamente una sesión clínica en ejecución. |
+| **Precondiciones** | Existe una sesión en estado **En progreso**. Usuario autenticado. |
+| **Pasos** | 1. Acceder a la sesión en ejecución.<br>2. Seleccionar **Finalizar sesión**.<br>3. Confirmar la operación.<br>4. Verificar el cambio de estado. |
+| **Datos de entrada** | Identificador de la sesión clínica. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** y cambia el estado de la sesión a **Finalizada**. |
+| **Resultado real** | La sesión fue finalizada correctamente. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="700" alt="Captura de pantalla 2026-07-08 214251" src="https://github.com/user-attachments/assets/f128087d-b5d0-4aae-bd97-8acaa0988011" />
+
+---
+
+### PI-SES-06 — Cancelar sesión clínica
+
+| Campo | Detalle |
+|---|---|
+| **ID** | PI-SES-06 |
+| **Descripción** | Verificar que el sistema permita cancelar correctamente una sesión clínica programada. |
+| **Precondiciones** | Existe una sesión programada. Usuario autenticado con permisos. |
+| **Pasos** | 1. Acceder al módulo de sesiones.<br>2. Seleccionar una sesión programada.<br>3. Presionar **Cancelar**.<br>4. Confirmar la operación.<br>5. Verificar el cambio de estado. |
+| **Datos de entrada** | Identificador de la sesión clínica. |
+| **Resultado esperado** | El backend responde con **HTTP 200 OK** y cambia el estado de la sesión a **Cancelada**. |
+| **Resultado real** | La sesión fue cancelada correctamente. |
+| **Estado** | ✅ PASS |
+
+**Evidencia**
+
+<img width="1000" height="600" alt="Captura de pantalla 2026-07-08 214532" src="https://github.com/user-attachments/assets/732fd1a2-b76a-4593-b068-f4b3e1bec7e2" />
+
 
 ---
 
