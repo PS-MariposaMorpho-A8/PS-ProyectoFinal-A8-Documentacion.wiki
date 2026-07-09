@@ -12,6 +12,7 @@ Estas pruebas permiten comprobar que las solicitudes realizadas desde Unity son 
 
 Durante las pruebas se validó el siguiente flujo de integración:
 
+
 ```text
 Unity
    │
@@ -246,6 +247,8 @@ Verificar la cancelación de una sesión en ejecución.
 # Resultados obtenidos
 
 La ejecución de la suite de pruebas produjo el siguiente resultado:
+
+![alt](https://github.com/PS-MariposaMorpho-A8/PS-ProyectoFinal-A8-Documentacion/blob/dba71922886cba4fe65a65cd2c48da19c0a785b8/images/Pruebas_Integracion_Unity_Backend.png)
 
 ```text
 =================================================
