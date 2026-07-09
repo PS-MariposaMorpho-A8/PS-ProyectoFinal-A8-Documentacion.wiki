@@ -728,8 +728,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Seleccionar **Guardar como plantilla**. 2. Ingresar un nombre. 3. Guardar. |
 | **Datos de entrada** | Nombre único de plantilla. |
 | **Resultado esperado** | La plantilla se almacena correctamente y queda disponible para futuras sesiones. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se puede guardar la plantilla. |
+| **Estado** | FAIL |
+
+**Evidencia:**
+
+<img width="635" height="355" alt="image" src="https://github.com/user-attachments/assets/22c292c2-0f44-4042-8dd4-729673184267" />
 
 ---
 
@@ -743,8 +747,10 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Seleccionar una plantilla. 2. Revisar los parámetros cargados. 3. Modificar un valor. |
 | **Datos de entrada** | Plantilla existente. |
 | **Resultado esperado** | Todos los parámetros se completan automáticamente y pueden modificarse sin alterar la plantilla original. |
-| **Resultado real** |  |
-| **Estado** | PASS |
+| **Resultado real** | No se puede cargar una plantilla, esto porque no se pueden guardar. |
+| **Estado** | FAIL |
+**Evidencia:**
+<img width="1311" height="205" alt="image" src="https://github.com/user-attachments/assets/0f10db6a-4f4c-4be3-86e3-c9a0e7253e87" />
 
 ---
 
@@ -758,8 +764,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la pantalla de pre-sesión. 2. Revisar la información. |
 | **Datos de entrada** | Paciente y parámetros configurados. |
 | **Resultado esperado** | Se muestran el paciente, duración, dificultad y umbrales configurados. El botón **Iniciar** solo está disponible si existe un consentimiento vigente. |
-| **Resultado real** |  |
+| **Resultado real** | Se muestra una pantalla de seguridad con la información de los parámetros antes de iniciar la sesión. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="1680" height="858" alt="image" src="https://github.com/user-attachments/assets/cd3e446f-6ea2-48f8-80e5-6f02f68db84b" />
 
 ---
 
@@ -773,8 +782,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Presionar **Iniciar**. |
 | **Datos de entrada** | Configuración válida de sesión. |
 | **Resultado esperado** | El sistema envía los parámetros a Unity, inicia la sesión, cambia a la pantalla de sesión en curso y registra el evento en la trazabilidad. |
-| **Resultado real** |  |
+| **Resultado real** | Se ejecuta Unity con los parámetros de la sesión. |
 | **Estado** | PASS |
+
+<img width="1693" height="879" alt="image" src="https://github.com/user-attachments/assets/63bde2c2-4a1b-4ff9-9fb2-2897f005448f" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2a7185e0-71da-4c63-a3fd-1c3e4ac4765a" />
 
 ---
 
@@ -788,8 +800,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Observar el temporizador. 2. Pausar la sesión. 3. Reanudar. 4. Seleccionar **Terminar**. |
 | **Datos de entrada** | Sesión activa. |
 | **Resultado esperado** | El temporizador avanza en tiempo real, la pausa detiene el conteo, el tiempo pausado no se contabiliza y la finalización solicita confirmación. |
-| **Resultado real** |  |
+| **Resultado real** | El temporizador corre adecuadamente, cuando se pausa el juego también se pausa el temporizador. |
 | **Estado** | PASS |
+**Evidencia:**
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/98b6ca07-46f2-43f2-b634-e20a6953ca11" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c1b344ac-db55-45bd-a662-dcc70e9a9390" />
 
 ---
 
@@ -803,8 +819,14 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Presionar **Terminar**. 2. Confirmar la acción. |
 | **Datos de entrada** | Confirmación de finalización. |
 | **Resultado esperado** | El sistema finaliza la sesión únicamente tras la confirmación del Especialista, registra el evento de fin de sesión y redirige automáticamente a la vista de resultados. |
-| **Resultado real** |  |
+| **Resultado real** | Se puede terminar una sesión, peor se necesita confirmar, una vez confirmada aparecerá un cuadrod e diálogo y los datos no se guardarán. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/44059daa-66c9-412d-ab3f-cf2058d6bd20" />
+<img width="1581" height="818" alt="image" src="https://github.com/user-attachments/assets/7287a2b4-63fe-43a3-94d2-f95f0102a61d" />
+
+
 ---
 
 ## 9. Resultados de Sesión — Kinect (RES)
@@ -819,8 +841,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la vista de resultados de la sesión. |
 | **Datos de entrada** | Sesión finalizada. |
 | **Resultado esperado** | Se muestran la fecha de ejecución y la duración efectiva de la sesión, excluyendo los tiempos de pausa. |
-| **Resultado real** |  |
+| **Resultado real** | Se muestran los resultados de la sesión que se hizo. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="1920" height="899" alt="image" src="https://github.com/user-attachments/assets/697befd4-ce9b-4135-bc62-5544d7d74f17" />
 
 ---
 
@@ -834,8 +859,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Revisar la gráfica. |
 | **Datos de entrada** | Datos Kinect de la sesión. |
 | **Resultado esperado** | La gráfica representa el tiempo en el eje horizontal y el centro de masa en el eje vertical. Si no existen datos, el sistema muestra un mensaje indicando la ausencia de información. |
-| **Resultado real** |  |
+| **Resultado real** | Al terminar la sesión se muestra el centro de masa mediante una gráfica, sabiendo así el movimiento que tuvo el cuerpo. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="678" height="478" alt="image" src="https://github.com/user-attachments/assets/183eb2ff-8243-4980-b9b1-47a81e97805b" />
 
 ---
 
@@ -849,8 +877,12 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la vista de resultados de la sesión actual. |
 | **Datos de entrada** | Paciente con sesiones previas. |
 | **Resultado esperado** | Se muestran en un mismo contexto visual la duración y los datos del centro de masa de ambas sesiones. Si no existe una sesión anterior, el sistema informa que no hay datos para comparar. |
-| **Resultado real** |  |
+| **Resultado real** | Se pueden comparar solo si hay 2 sesiones, en caso de no haber 1 anterior no se puede hacer la comparación. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="653" height="409" alt="image" src="https://github.com/user-attachments/assets/2e830569-7397-4a45-80e3-9dee5e2c01ae" />
+<img width="658" height="314" alt="image" src="https://github.com/user-attachments/assets/651229a0-c047-4ee3-b0a5-f50e2c0014e5" />
 
 ---
 
@@ -864,8 +896,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder a la vista de resultados. 2. Escribir una nota clínica. 3. Guardar. 4. Editar la nota. |
 | **Datos de entrada** | Texto libre. |
 | **Resultado esperado** | Las notas se almacenan correctamente, permanecen editables en consultas posteriores y no modifican los resultados registrados de la sesión. |
-| **Resultado real** | Se lograron almacenar de manera correcta las notas |
+| **Resultado real** | Se lograron almacenar de manera correcta las notas. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="668" height="436" alt="image" src="https://github.com/user-attachments/assets/0ed2cf30-4a8d-49a9-bfd1-cf8f1087c8b8" />
 
 ---
 
@@ -882,6 +917,9 @@ Esto según los distintos módulos.
 | **Resultado real** | Existe la opción de generar y descargar un PDF con el reporte de la sesión. |
 | **Estado** | PASS |
 
+**Evidencia:**
+<img width="1227" height="930" alt="image" src="https://github.com/user-attachments/assets/fa960c9d-96ca-476e-9363-2bfd7fbfda54" />
+
 ---
 
 ## 10. Historial de Sesiones (HIST)
@@ -896,8 +934,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al historial del paciente. |
 | **Datos de entrada** | Paciente con sesiones registradas. |
 | **Resultado esperado** | El historial muestra las sesiones desde la más reciente hasta la más antigua, indicando al menos la fecha y duración de cada una. |
-| **Resultado real** | Se puede cer el historial de sesiones por cada paciente. |
+| **Resultado real** | Se puede ver el historial de sesiones por cada paciente. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="1647" height="564" alt="image" src="https://github.com/user-attachments/assets/4ad5dd91-f376-4449-9064-b59f42b975dc" />
 
 ---
 
@@ -910,8 +951,11 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Seleccionar una fecha de inicio. 2. Seleccionar una fecha de fin. 3. Aplicar el filtro. |
 | **Datos de entrada** | Fecha inicial y fecha final válidas. |
 | **Resultado esperado** | Se muestran únicamente las sesiones comprendidas dentro del rango seleccionado. Si no existen resultados se informa explícitamente y el sistema valida que la fecha inicial no sea posterior a la final. |
-| **Resultado real** | No se logró hacer el filtro por fechas. |
-| **Estado** | FAIL |
+| **Resultado real** | Se logró hacer el filtro por fechas. |
+| **Estado** | PASS |
+
+**Evidencia:**
+<img width="1609" height="288" alt="image" src="https://github.com/user-attachments/assets/6a8a72a2-2f82-491d-8694-044f3e407953" />
 
 ---
 
@@ -925,8 +969,13 @@ Esto según los distintos módulos.
 | **Pasos** | 1. Acceder al historial del paciente. 2. Seleccionar una sesión. |
 | **Datos de entrada** | Sesión registrada. |
 | **Resultado esperado** | El sistema redirige a la vista de resultados correspondiente exactamente a la sesión seleccionada. |
-| **Resultado real** | Se visualiza los resultados de la sección seleccionada con éxito. |
+| **Resultado real** | Se visualiza la existencia de un botón para ver los resultados de la sesión. |
 | **Estado** | PASS |
+
+**Evidencia**
+
+<img width="1123" height="827" alt="image" src="https://github.com/user-attachments/assets/5a24bdf4-4871-40fd-9651-c550af677412" />
+
 ---
 
 ## 11. Generación de Reporte PDF (REP)
@@ -958,6 +1007,9 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El sistema genera y descarga un archivo PDF idéntico a la previsualización, con un nombre que identifica al paciente y la fecha de la sesión. Cada descarga genera un nuevo registro de trazabilidad. |
 | **Resultado real** | Se descarga del PDF con éxito. |
 | **Estado** | PASS |
+
+**Evidencia:**
+<img width="298" height="250" alt="image" src="https://github.com/user-attachments/assets/169eff9a-34f2-473e-8524-58c473e9017e" />
 
 ---
 
@@ -991,6 +1043,9 @@ Esto según los distintos módulos.
 | **Resultado esperado** | El sistema actualiza el perfil, valida los campos obligatorios, impide modificar el rol del usuario y registra la acción en la trazabilidad. |
 | **Resultado real** | No se logro actualizar los datos del perfil. |
 | **Estado** | FAIL |
+
+**Evidencia:**
+<img width="817" height="878" alt="image" src="https://github.com/user-attachments/assets/18cd73ea-a13a-4dd5-bec5-6fa5dbbe40d9" />
 
 ---
 
