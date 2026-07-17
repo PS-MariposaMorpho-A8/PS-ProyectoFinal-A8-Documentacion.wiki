@@ -1,4 +1,4 @@
-## 1. Lanzamiento de Sesión
+## 1. Pruebas de Funcionalidad
 
 ### PS-01 — Crear una sesión programada (scheduled)
 
@@ -166,7 +166,7 @@
 <img width="1920" height="899" alt="image" src="https://github.com/user-attachments/assets/064f6570-be74-4d6f-945f-839068881c0c" />
 
 ---
-
+## 2. Pruebas de Negación
 ### PS-10 — Cancelar una sesión en curso
 
 | Campo | Detalle |
@@ -203,7 +203,7 @@
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f9b85e2d-fd36-4fe7-b446-8e2c769747ce" />
 
 ---
-
+## 3. Pruebas de Validación
 ### PS-12 — Temporizador en tiempo real durante la sesión
 
 | Campo | Detalle |
@@ -223,7 +223,7 @@
 
 ---
 
-## 2. Resultados de Sesión
+## 4. Resultados de Pruebas de Funcionalidad
 
 ### PS-13 — Visualización del resumen de sesión completada
 
@@ -407,7 +407,7 @@
 <img width="1597" height="856" alt="image" src="https://github.com/user-attachments/assets/fce746a1-70cf-49a7-a615-026ffff6992b" />
 
 ---
-
+##Resultados de Pruebas de Negación
 ### PS-23 — Ver resultados de sesión cancelada
 
 | Campo | Detalle |
@@ -425,7 +425,7 @@
 <img width="1666" height="97" alt="image" src="https://github.com/user-attachments/assets/2d975e99-a05c-45e8-ad6c-4176543b0444" />
 
 ---
-
+## Resultados de Pruebas de Validación
 ### PS-24 — Historial de sesiones visible desde la ficha del paciente
 
 | Campo | Detalle |
