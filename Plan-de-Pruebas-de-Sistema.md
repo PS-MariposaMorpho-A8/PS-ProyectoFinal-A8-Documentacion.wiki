@@ -1,4 +1,4 @@
-## 11. Lanzamiento de Sesión
+## 1. Pruebas de Funcionalidad
 
 ### PS-01 — Crear una sesión programada (scheduled)
 
@@ -116,7 +116,7 @@
 | **Resultado esperado** | El sistema detecta `auto_completed: true` mediante polling, pasa a la fase `done` automáticamente y muestra el botón "Ver resultados" sin necesidad de que el especialista presione "Finalizar". |
 
 ---
-
+## 2. Pruebas de Negación
 ### PS-10 — Cancelar una sesión en curso
 
 | Campo | Detalle |
@@ -142,7 +142,7 @@
 | **Resultado esperado** | La pantalla de pre-sesión muestra una advertencia visual sobre el Kinect desconectado. El botón de inicio sigue disponible para que el especialista decida continuar bajo su responsabilidad. |
 
 ---
-
+## 3. Pruebas de Val
 ### PS-12 — Temporizador en tiempo real durante la sesión
 
 | Campo | Detalle |
@@ -156,7 +156,7 @@
 
 ---
 
-## 2. Resultados de Sesión
+## 2. Resultados de Pruebas de Funcionalidad
 
 ### PS-13 — Visualización del resumen de sesión completada
 
@@ -288,7 +288,7 @@
 | **Resultado esperado** | El log muestra un registro con tipo `generate_pdf_local` o `generate_report`, referenciando la sesión correspondiente y con el timestamp de la descarga. |
 
 ---
-
+## 5. Resultados de Pruebas de Negación
 ### PS-23 — Ver resultados de sesión cancelada
 
 | Campo | Detalle |
@@ -301,7 +301,7 @@
 | **Resultado esperado** | La sesión cancelada no muestra ningún botón de acción, incluyendo "Ver resultados". |
 
 ---
-
+## 6. Resultados de Pruebas de Validación
 ### PS-24 — Historial de sesiones visible desde la ficha del paciente
 
 | Campo | Detalle |
