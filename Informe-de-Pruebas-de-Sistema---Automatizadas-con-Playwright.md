@@ -146,7 +146,7 @@ export default defineConfig({
 | `patients.spec.ts` | PS-PAC-001 a 007 | ✅ 7/7 |
 | `security.spec.ts` | SEC-001 a 003 | ✅ 3/3 |
 
-<img width="1342" height="704" alt="Captura de pantalla 2026-07-19 155227" src="https://github.com/user-attachments/assets/e2adb853-7075-4b0f-9607-9d36aad17ad1" />
+<img width="1342" height="600" alt="Captura de pantalla 2026-07-19 155227" src="https://github.com/user-attachments/assets/e2adb853-7075-4b0f-9607-9d36aad17ad1" />
 
 **Ejecución automatizada en CI:** la suite corre además en cada push a `main` mediante GitHub Actions (job `system-tests`), con el mismo resultado (21 passed, 1 skipped). Corrida de referencia:
 
