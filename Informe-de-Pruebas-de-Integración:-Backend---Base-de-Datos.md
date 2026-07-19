@@ -574,30 +574,53 @@ documentos PDF y comunicación con Unity.
 
 ------------------------------------------------------------------------
 
+## Resumen de Cobertura
+
+  Módulo          Casos PI-BACK   Objetivo
+  --------------- --------------- ------------------------------------------
+  Base de datos   01--05          Validar triggers, vistas y restricciones
+  Autenticación   06--12          Login, JWT y recuperación
+  Usuarios        13--18          Administración y auditoría
+  Pacientes       19--24          Gestión y permisos
+  Plantillas      25--28          Configuración de sesiones
+  Sesiones        29--34          Flujo terapéutico
+  Unity           35--36, 40      Integración con Unity
+  Documentos      37              Generación de PDF
+  Dashboards      38--39          Estadísticas del sistema
+
 ## Relación entre archivos y casos del plan
 
-  ---------------------------------------------------------------------------------------------------------------
-  Archivo de Prueba                                                           Casos de Prueba del Plan (PI-BACK)
-  --------------------------------------------------------------------------- -----------------------------------
-  [test_database.py](/tests/integration/test_database.py)                     **PI-BACK-01** al **PI-BACK-05**
+  --------------------------------------------------------------------------------------------------
+  Archivo de Prueba                                                           Casos de Prueba del
+                                                                              Plan (PI-BACK)
+  --------------------------------------------------------------------------- ----------------------
+  [test_database.py](/tests/integration/test_database.py)                     **PI-BACK-01** al
+                                                                              **PI-BACK-05**
 
-  [test_auth.py](/tests/integration/test_auth.py)                             **PI-BACK-06** al **PI-BACK-12**
+  [test_auth.py](/tests/integration/test_auth.py)                             **PI-BACK-06** al
+                                                                              **PI-BACK-12**
 
-  [test_users.py](/tests/integration/test_users.py)                           **PI-BACK-13** al **PI-BACK-18**
+  [test_users.py](/tests/integration/test_users.py)                           **PI-BACK-13** al
+                                                                              **PI-BACK-18**
 
-  [test_patients.py](/tests/integration/test_patients.py)                     **PI-BACK-19** al **PI-BACK-24**
+  [test_patients.py](/tests/integration/test_patients.py)                     **PI-BACK-19** al
+                                                                              **PI-BACK-24**
 
-  [test_session_templates.py](/tests/integration/test_session_templates.py)   **PI-BACK-25** al **PI-BACK-28**
+  [test_session_templates.py](/tests/integration/test_session_templates.py)   **PI-BACK-25** al
+                                                                              **PI-BACK-28**
 
-  [test_sessions.py](/tests/integration/test_sessions.py)                     **PI-BACK-29** al **PI-BACK-34**
+  [test_sessions.py](/tests/integration/test_sessions.py)                     **PI-BACK-29** al
+                                                                              **PI-BACK-34**
 
-  [test_unity.py](/tests/integration/test_unity.py)                           **PI-BACK-35**, **PI-BACK-36**,
+  [test_unity.py](/tests/integration/test_unity.py)                           **PI-BACK-35**,
+                                                                              **PI-BACK-36**,
                                                                               **PI-BACK-40**
 
   [test_documents.py](/tests/integration/test_documents.py)                   **PI-BACK-37**
 
-  [test_dashboards.py](/tests/integration/test_dashboards.py)                 **PI-BACK-38**, **PI-BACK-39**
-  ---------------------------------------------------------------------------------------------------------------
+  [test_dashboards.py](/tests/integration/test_dashboards.py)                 **PI-BACK-38**,
+                                                                              **PI-BACK-39**
+  --------------------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
