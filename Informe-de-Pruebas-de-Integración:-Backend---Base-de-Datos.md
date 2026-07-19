@@ -466,20 +466,20 @@ app\api\v1\auth.py                            46      4    91%   63, 79, 87, 104
 app\api\v1\dashboards.py                      16      0   100%
 app\api\v1\documents.py                       17      0   100%
 app\api\v1\patients.py                        25      0   100%
-app\api\v1\session_templates.py               22      1    95%   51
-app\api\v1\sessions.py                        52      6    88%   47, 59, 74, 85, 160, 172
+app\api\v1\session_templates.py               22      0   100%
+app\api\v1\sessions.py                        52      0   100%
 app\api\v1\unity_runtime.py                   30      6    80%   33-42, 56-65
 app\api\v1\unity_test.py                      17      0   100%
-app\api\v1\users.py                           38      6    84%   49, 65, 70, 81, 102, 123
+app\api\v1\users.py                           38      0   100%
 app\core\__init__.py                           0      0   100%
 app\core\bootstrap.py                        108     65    40%   30-32, 35, 37, 42-43, 51-110, 124, 129-146, 157-191, 195-201, 205-217
 app\core\config.py                            47      6    87%   14-16, 52-54
 app\core\constants.py                         13      0   100%
 app\core\context.py                           12      0   100%
 app\core\database.py                          38      3    92%   13, 17, 34
-app\core\pdf.py                               51     38    25%   20-29, 34-36, 46-48, 52, 61-114
+app\core\pdf.py                               51      3    94%   29, 36, 78
 app\core\permissions.py                       18      2    89%   32-33
-app\core\security.py                          71     18    75%   21, 32, 52, 56-57, 60, 72-87, 139, 146
+app\core\security.py                          71      8    89%   21, 32, 52, 56-57, 60, 139, 146
 app\core\sqlite_ddl.py                        19      2    89%   136, 140
 app\core\startup.py                           40     20    50%   20-23, 43-56, 60-62
 app\core\time.py                              56     14    75%   22-23, 32, 34, 43-47, 50, 61, 73, 76, 84
@@ -496,7 +496,7 @@ app\models\patient.py                         32      0   100%
 app\models\role.py                            11      0   100%
 app\models\session.py                         28      0   100%
 app\models\session_template.py                19      0   100%
-app\models\user.py                            47     11    77%   85, 89-96, 100, 103
+app\models\user.py                            47     10    79%   85, 89-96, 103
 app\schemas\__init__.py                        0      0   100%
 app\schemas\audit.py                          17      0   100%
 app\schemas\auth.py                           26      0   100%
@@ -515,31 +515,31 @@ app\services\auth_service.py                  85      6    93%   75, 126, 157, 1
 app\services\dashboard_service.py             23      1    96%   57
 app\services\document_service.py              23      0   100%
 app\services\helpers.py                       32      2    94%   13, 15
-app\services\patient_service.py              172     46    73%   44-45, 47-55, 90, 101, 113, 117-124, 218-219, 225, 229, 231, 233, 235, 237, 239, 241, 243, 247, 252-259, 299, 338, 349-356, 377-389, 394, 400-410
-app\services\session_service.py              269     98    64%   67-91, 96, 101, 108, 111-112, 129, 132, 191-264, 275, 304, 333, 342, 374-382, 404-405, 451, 531-559, 562-563, 572, 577, 582, 595, 602, 607, 612, 620, 625, 630, 635, 640, 645, 684-686, 695, 712, 714
-app\services\session_template_service.py      79     12    85%   37-39, 58, 63, 70, 105, 111-121
+app\services\patient_service.py              172      6    97%   90, 113, 225, 338, 352, 401
+app\services\session_service.py              269     18    93%   129, 342, 404-405, 582, 595, 612, 625, 630, 635, 640, 645, 684-686, 695, 712, 714
+app\services\session_template_service.py      79      1    99%   112
 app\services\unity_runtime_service.py        144     53    63%   53-122, 125-127, 130-132, 135-148, 181-187, 222, 256-262, 274, 280, 282-287, 296-298, 300-305
 app\services\unity_test_service.py           120      4    97%   78, 110, 196, 223
-app\services\user_service.py                 147     55    63%   75, 82, 94-122, 134, 157-159, 167, 169, 171, 173, 175, 211-232, 235-237, 253, 279-280, 285, 291, 298-313, 328-329
+app\services\user_service.py                 147      4    97%   157-159, 291
 ------------------------------------------------------------------------
-TOTAL                                       2671    494    82%
-==================================== 39 passed, 4 warnings in 12.68s ====================================
+TOTAL                                       2671    253    91%
+===================================== 85 passed in 78.09s =====================================
 PS C:\Users\User\Downloads\Proyecto-Backend\PS-ProyectoFinal-A8-Backend> pytest tests/integration --cov=app --cov-report=html
 ================================================================== test session starts ===================================================================
 platform win32 -- Python 3.10.6, pytest-9.0.3, pluggy-1.6.0
 rootdir: C:\Users\User\Downloads\Proyecto-Backend\PS-ProyectoFinal-A8-Backend
 plugins: anyio-4.13.0, cov-7.1.0, django-4.12.0
-collected 39 items                                                                                                                                        
+collected 85 items
 
-tests\integration\test_auth.py .......                                                                                                              [ 17%]
-tests\integration\test_dashboards.py ..                                                                                                             [ 23%]
-tests\integration\test_database.py .....                                                                                                            [ 35%]
-tests\integration\test_documents.py .                                                                                                               [ 38%]
-tests\integration\test_patients.py ......                                                                                                           [ 53%]
-tests\integration\test_session_templates.py ....                                                                                                    [ 64%]
-tests\integration\test_sessions.py .....                                                                                                            [ 76%]
-tests\integration\test_unity.py ...                                                                                                                 [ 84%]
-tests\integration\test_users.py ......                                                                                                              [100%]
+tests\integration\test_auth.py .......                                                                                                              [  8%]
+tests\integration\test_dashboards.py ..                                                                                                             [ 10%]
+tests\integration\test_database.py .....                                                                                                            [ 16%]
+tests\integration\test_documents.py ...                                                                                                             [ 20%]
+tests\integration\test_patients.py .....................                                                                                             [ 44%]
+tests\integration\test_session_templates.py .......                                                                                                 [ 52%]
+tests\integration\test_sessions.py .....................                                                                                            [ 77%]
+tests\integration\test_unity.py ...                                                                                                                 [ 81%]
+tests\integration\test_users.py ................                                                                                                    [100%]
 
 ==================================================================== warnings summary ====================================================================
 ..\..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\testclient.py:1
@@ -563,18 +563,18 @@ tests/integration/test_session_templates.py::test_pi_back_28_update_session_temp
 ____________________________________________________ coverage: platform win32, python 3.10.6-final-0 _____________________________________________________
 
 Coverage HTML written to dir htmlcov
-============================================================ 39 passed, 4 warnings in 11.99s =============================================================
+============================================================ 85 passed in 78.09s =============================================================
 ```
 
 ---
 
 ## Cobertura de Código Obtenida
 
-El análisis de cobertura reporta un total de **82%** de líneas de código cubiertas de forma global a nivel de todo el proyecto, desglosado así:
-* **Enrutadores (`app/api/v1/`)**: Cobertura superior al **85%** en promedio, alcanzando el **100%** en varios routers clave (como dashboards, documents, patients y unity_test), garantizando que las llamadas HTTP prueban exitosamente la serialización y las respuestas.
+El análisis de cobertura reporta un total de **91%** de líneas de código cubiertas de forma global a nivel de todo el proyecto, desglosado así:
+* **Enrutadores (`app/api/v1/`)**: Cobertura superior al **90%** en promedio, alcanzando el **100%** en varios routers clave (como dashboards, documents, patients, session_templates, sessions, users y unity_test), garantizando que las llamadas HTTP prueban exitosamente la serialización y las respuestas.
 * **Modelos ORM (`app/models/`)**: Cobertura del **100%** en todas las clases mapeadas por SQLAlchemy.
-* **Servicios de Lógica (`app/services/`)**: Cobertura global robusta que valida las ramificaciones operacionales de pacientes, sesiones de juego, auditorías de logs y lanzador del motor de Unity.
-![Coverage-backend+db](https://github.com/PS-MariposaMorpho-A8/PS-ProyectoFinal-A8-Documentacion/blob/main/images/coversage-backend.png)
+* **Servicios de Lógica (`app/services/`)**: Cobertura global robusta que valida las ramificaciones operacionales de pacientes, sesiones de juego y auditorías de logs.
+
 ---
 
 ## Conclusión Técnica Final
@@ -584,3 +584,4 @@ La suite de pruebas de integración desarrollada para el backend FastAPI cumple 
 1. **Robustez y Veracidad**: Al no apoyarse en mocks falsos para bases de datos, las pruebas aseguran que las sentencias SQL generadas por SQLAlchemy son plenamente compatibles con el motor SQLite y que todas las restricciones de integridad y triggers se aplican en la vida real.
 2. **Seguridad y Aislamiento**: Las verificaciones cruzadas entre Administradores y Especialistas confirman la efectividad de las directivas de seguridad basadas en roles, asegurando la privacidad de los datos demográficos e históricos de los pacientes.
 3. **Mantenibilidad a Largo Plazo**: La parametrización de credenciales fijas y la configuración estructurada de base de datos temporal facilitan que estas pruebas puedan ejecutarse de forma automática en tuberías de CI/CD para evitar regresiones lógicas ante futuros cambios en el backend.
+
