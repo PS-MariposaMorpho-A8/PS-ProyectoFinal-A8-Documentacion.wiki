@@ -30,3 +30,4 @@
 - [[Informe de Pruebas de Sistema Automatizadas con Playwright]]
 - [[Plan de Pruebas de Aceptación]]
 - [[Informe de Pruebas de Aceptación]]
+- [[Informe de Integración de SonarCloud]]
