@@ -235,7 +235,6 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-AUTH-04 | Recuperación de contraseña | Verificar el flujo completo de recuperación. |
 | PI-AUTH-05 | Cierre de sesión | Finalizar correctamente la sesión del usuario. |
 | PI-AUTH-06 | Token expirado | Validar el manejo automático del error HTTP 401. |
-| PI-AUTH-07 | Acceso sin autenticación | Verificar que los endpoints protegidos rechacen usuarios sin token. |
 
 ## Ejecución de las pruebas
 
@@ -692,9 +691,6 @@ Gracias al uso de modelos Pydantic en el backend y TypeScript en el frontend, lo
 | PI-SES-04 | Iniciar sesión clínica | Cambiar el estado de la sesión. |
 | PI-SES-05 | Finalizar sesión | Completar correctamente una sesión. |
 | PI-SES-06 | Cancelar sesión | Cancelar una sesión activa. |
-| PI-SES-07 | Gestión de notas clínicas | Registrar y consultar notas clínicas. |
-| PI-SES-08 | Validaciones de creación | Verificar restricciones de creación mediante respuestas HTTP 422 y 403. |
-
 ## Ejecución de las pruebas
 
 ### PI-SES-01 — Crear sesión clínica
