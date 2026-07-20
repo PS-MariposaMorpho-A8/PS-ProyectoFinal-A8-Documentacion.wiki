@@ -13,17 +13,6 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 ---
 
-
-## Resumen de módulos
-
-| Módulo | Casos |
-|---|---:|
-| Base de datos | 5 |
-| Autenticación | 7 |
-| Usuarios | 6 |
-| Pacientes | 6 |
-| Sesiones | 6 |
-
 ## Documentación Detallada de Archivos de Prueba
 
 ### 1. test_database.py
@@ -37,39 +26,24 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 #### Casos de prueba implementados:
 * **PI-BACK-01 – SQLite Triggers (updated_at)**
-  * **Qué hace**: Modifica el nombre de un especialista, un paciente y el contenido de una nota clínica mediante la sesión de base de datos.
   * **Qué verifica**: Comprueba si los triggers nativos de SQLite actualizan automáticamente la columna `updated_at` tras ejecutar sentencias `UPDATE`.
   * **Endpoints que consume**: Ninguno (acceso directo ORM).
-  * **Datos utilizados**: Instancias de base de datos creadas durante la semilla y en la prueba.
-  * **Asserts principales**: `assert user.updated_at > original_updated_at`, `assert patient.updated_at > patient_original_updated_at`, `assert note.updated_at > note_original_updated`.
 
 * **PI-BACK-02 – SQLite Views (v_sessions_summary y v_patients_last_session)**
-  * **Qué hace**: Crea un paciente, una sesión con estado completado y una nota clínica asociada en la base de datos.
   * **Qué verifica**: Realiza consultas SQL directas contra las vistas `v_sessions_summary` y `v_patients_last_session`.
   * **Endpoints que consume**: Ninguno.
-  * **Datos utilizados**: Paciente, sesión finalizada (120 seg) y nota clínica específica.
-  * **Asserts principales**: `assert summary["patient_name"] == "Jane Smith"`, `assert summary["clinical_notes"] == "Excellent progress..."`, `assert last_session["last_session_id"] == session.id`.
 
 * **PI-BACK-03 – Database Seeding**
-  * **Qué hace**: Consulta los registros iniciales de la base de datos tras la inicialización del entorno de pruebas.
   * **Qué verifica**: Comprueba si la semilla de base de datos por defecto crea correctamente los roles obligatorios (`admin`, `specialist`) y los usuarios iniciales con sus contraseñas encriptadas.
   * **Endpoints que consume**: Ninguno.
-  * **Datos utilizados**: Consulta a las tablas `users` y `roles`.
-  * **Asserts principales**: `assert len(roles) >= 2`, `assert admin_user is not None`, `assert specialist_user is not None`.
 
 * **PI-BACK-04 – Foreign Key Constraints**
-  * **Qué hace**: Intenta registrar un paciente asociado a un identificador de especialista que no existe en el sistema (`specialist_id=9999`).
   * **Qué verifica**: Valida que las restricciones de clave foránea (`FOREIGN KEY`) estén activas y configuradas correctamente a nivel de motor de base de datos SQLite.
   * **Endpoints que consume**: Ninguno.
-  * **Datos utilizados**: Objeto `Patient` con especialista inexistente.
-  * **Asserts principales**: `pytest.raises(IntegrityError)`.
 
 * **PI-BACK-05 – Unique Constraints (uq_sessions_single_run)**
-  * **Qué hace**: Intenta insertar de forma concurrente dos sesiones activas en ejecución (`is_run=True`) dentro de la base de datos.
   * **Qué verifica**: Que la restricción de índice único condicional de SQLite (`uq_sessions_single_run`) impida que más de una sesión se ejecute de forma simultánea en todo el sistema.
   * **Endpoints que consume**: Ninguno.
-  * **Datos utilizados**: Dos instancias de `TherapySession` con `is_run=True`.
-  * **Asserts principales**: `pytest.raises(IntegrityError)`.
 
 ---
 
@@ -90,53 +64,32 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 #### Casos de prueba implementados:
 * **PI-BACK-06 – Login Exitoso**
-  * **Qué hace**: Envía una petición de autenticación con credenciales válidas creadas por semilla.
   * **Qué verifica**: Retorno correcto del token JWT tipo Bearer y detalles descriptivos del usuario (incluyendo email y rol).
   * **Endpoints que consume**: `POST /api/v1/auth/login`.
-  * **Datos utilizados**: `{"email": "admin@local.test", "password": "Admin1234"}`.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert "access_token" in data`, `assert data["user"]["role"]["name"] == "admin"`.
 
 * **PI-BACK-07 – Login Fallido**
-  * **Qué hace**: Intenta autenticarse con una contraseña incorrecta o un email que no existe en el sistema.
   * **Qué verifica**: La denegación de credenciales con código HTTP 401 y un mensaje claro de error.
   * **Endpoints que consume**: `POST /api/v1/auth/login`.
-  * **Datos utilizados**: Credenciales falsas y contraseñas modificadas.
-  * **Asserts principales**: `assert response.status_code == 401`, `assert response.json()["detail"] == "Credenciales invalidas"`.
 
 * **PI-BACK-08 – Cambio de Contraseña (Self-Service)**
-  * **Qué hace**: Un usuario autenticado solicita cambiar su propia contraseña, luego intenta loguearse con la antigua y finalmente con la nueva.
   * **Qué verifica**: Bloqueo inmediato del acceso con las credenciales viejas y paso exitoso con la nueva clave.
   * **Endpoints que consume**: `PATCH /api/v1/users/{user_id}`, `POST /api/v1/auth/login`.
-  * **Datos utilizados**: Token de especialista y payload `{"new_password": "NewSpecialist1234!"}`.
-  * **Asserts principales**: `assert patch_res.status_code == 200`, `assert login_old.status_code == 401`, `assert login_new.status_code == 200`.
 
 * **PI-BACK-09 – Password Recovery Request**
-  * **Qué hace**: Solicita un reinicio de contraseña para un correo electrónico registrado.
   * **Qué verifica**: Generación de un token de recuperación y simulación del envío de correo mediante mock.
   * **Endpoints que consume**: `POST /api/v1/auth/password-recovery`.
-  * **Datos utilizados**: `{"email": "specialist@local.test"}`.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert "token" in response.json()`.
 
 * **PI-BACK-10 – Confirmar Recuperación de Contraseña**
-  * **Qué hace**: Envía el token de recuperación generado anteriormente junto a la nueva contraseña y comprueba la bandera de cambio de clave.
   * **Qué verifica**: Actualización efectiva del hash de contraseña y desactivación de la bandera de cambio obligatorio.
   * **Endpoints que consume**: `POST /api/v1/auth/confirm-password-recovery`, `GET /api/v1/auth/first-login-status`.
-  * **Datos utilizados**: Token temporal y payload con la nueva contraseña.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert user.must_change_password is False`.
 
 * **PI-BACK-11 – Token Expiration / Invalid Token**
-  * **Qué hace**: Intenta realizar una solicitud a un endpoint administrativo protegido utilizando un token alterado o malformado.
   * **Qué verifica**: Que el middleware intercepte la llamada y retorne un error HTTP 401.
   * **Endpoints que consume**: `GET /api/v1/users/`.
-  * **Datos utilizados**: Encabezado `Authorization: Bearer TokenInvalido`.
-  * **Asserts principales**: `assert response.status_code == 401`.
 
 * **PI-BACK-12 – Logout Exitoso**
-  * **Qué hace**: Un especialista logueado envía una petición para destruir su sesión y luego intenta realizar una consulta protegida usando el mismo token.
   * **Qué verifica**: Que el token de autenticación sea invalidado activamente en la base de datos y bloqueado en peticiones posteriores.
   * **Endpoints que consume**: `POST /api/v1/auth/logout`, `GET /api/v1/users/`.
-  * **Datos utilizados**: Encabezados de autorización Bearer válidos iniciales.
-  * **Asserts principales**: `assert logout_res.status_code == 200`, `assert query_res.status_code == 401`.
 
 ---
 
@@ -157,46 +110,28 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 #### Casos de prueba implementados:
 * **PI-BACK-13 – Crear Usuario Exitoso (Admin)**
-  * **Qué hace**: Un Administrador autenticado crea una nueva cuenta de Especialista en el sistema.
   * **Qué verifica**: Creación del registro en base de datos con la asignación correcta del rol specialist.
   * **Endpoints que consume**: `POST /api/v1/users/`.
-  * **Datos utilizados**: Payload con datos del nuevo especialista.
-  * **Asserts principales**: `assert response.status_code == 201`, `assert data["role"]["name"] == "specialist"`.
 
 * **PI-BACK-14 – Crear Usuario Denegado (Especialista)**
-  * **Qué hace**: Un Especialista intenta crear otro usuario a través del endpoint de administración.
   * **Qué verifica**: Que la capa de permisos devuelva HTTP 403 Forbidden impidiendo la creación del usuario.
   * **Endpoints que consume**: `POST /api/v1/users/`.
-  * **Datos utilizados**: Mismo payload que en PI-BACK-13 pero con cabeceras de especialista.
-  * **Asserts principales**: `assert response.status_code == 403`.
 
 * **PI-BACK-15 – Crear Usuario con Email Duplicado**
-  * **Qué hace**: Intenta registrar un usuario utilizando un correo electrónico que ya existe en la base de datos.
   * **Qué verifica**: Que el servicio valide la unicidad del email y retorne un error HTTP 409 Conflict.
   * **Endpoints que consume**: `POST /api/v1/users/`.
-  * **Datos utilizados**: Payload con el email `specialist@local.test`.
-  * **Asserts principales**: `assert response.status_code == 409`.
 
 * **PI-BACK-16 – Actualizar Perfil de Usuario**
-  * **Qué hace**: Actualiza las propiedades básicas (nombre, email) de un especialista mediante llamada de perfil.
   * **Qué verifica**: Persistencia en base de datos de los datos actualizados y retorno exitoso del registro modificado.
   * **Endpoints que consume**: `PATCH /api/v1/users/2/profile`.
-  * **Datos utilizados**: `{"first_name": "UpdatedSpecName", ...}`.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert user.first_name == "UpdatedSpecName"`.
 
 * **PI-BACK-17 – Desactivar Cuenta de Usuario**
-  * **Qué hace**: Desactiva la cuenta de un especialista activo e intenta iniciar sesión inmediatamente con esas credenciales.
   * **Qué verifica**: Bloqueo del inicio de sesión para el usuario inhabilitado con un error HTTP 403.
   * **Endpoints que consume**: `POST /api/v1/users/2/deactivate`, `POST /api/v1/auth/login`.
-  * **Datos utilizados**: ID de usuario del especialista.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert login_response.status_code == 403`.
 
 * **PI-BACK-18 – Exportación de Logs de Auditoría**
-  * **Qué hace**: Solicita la exportación CSV de logs de auditoría como Admin y luego como Especialista.
   * **Qué verifica**: Que el Administrador pueda descargar todo el log en formato CSV adjunto y que las descargas de los especialistas devuelvan sus propios eventos filtrados.
   * **Endpoints que consume**: `GET /api/v1/audit-logs/export`.
-  * **Datos utilizados**: Encabezados de Admin y Especialista.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert "text/csv" in response.headers["content-type"]`.
 
 ---
 
@@ -216,46 +151,28 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 #### Casos de prueba implementados:
 * **PI-BACK-19 – Crear Paciente Exitoso**
-  * **Qué hace**: Un especialista autenticado registra un nuevo paciente proporcionando sus datos personales y demográficos.
   * **Qué verifica**: Registro persistido con éxito en la base de datos asociado al especialista que realizó la petición.
   * **Endpoints que consume**: `POST /api/v1/patients/`.
-  * **Datos utilizados**: Payload con nombre, apellido, DNI y fecha de nacimiento.
-  * **Asserts principales**: `assert response.status_code == 201`, `assert data["first_name"] == "Patient"` en base de datos.
 
 * **PI-BACK-20 – Intentar Crear Paciente con Datos Inválidos**
-  * **Qué hace**: Intenta dar de alta a un paciente con datos vacíos o con formato erróneo.
   * **Qué verifica**: Que la capa de validaciones de Pydantic o del servicio arroje un código HTTP 422 Unprocessable Content.
   * **Endpoints que consume**: `POST /api/v1/patients/`.
-  * **Datos utilizados**: Payload con nombres en blanco.
-  * **Asserts principales**: `assert response.status_code == 422`.
 
 * **PI-BACK-21 – Listado de Pacientes Segmentado**
-  * **Qué hace**: Solicita la lista de pacientes con tokens de Administrador y de Especialista.
   * **Qué verifica**: Que el Administrador vea todos los expedientes del sistema mientras que el Especialista reciba únicamente los pacientes que tiene asignados bajo su cuidado.
   * **Endpoints que consume**: `GET /api/v1/patients/`.
-  * **Datos utilizados**: Cabeceras de Administrador y Especialista.
-  * **Asserts principales**: El recuento de pacientes varía de acuerdo a los permisos asociados al token del llamador.
 
 * **PI-BACK-22 – Actualización y Normalización de Pacientes**
-  * **Qué hace**: Modifica el perfil de un paciente agregando espacios en blanco extra en el nombre y modificando campos demográficos.
   * **Qué verifica**: Que el servicio elimine espacios en blanco innecesarios de los campos de texto (`strip()`) y actualice la información de manera limpia en la base de datos.
   * **Endpoints que consume**: `PATCH /api/v1/patients/{patient_id}`.
-  * **Datos utilizados**: Payload con `"first_name": "  Johnny   "`.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert data["first_name"] == "Johnny"`.
 
 * **PI-BACK-23 – Archivar Paciente (Baja Lógica)**
-  * **Qué hace**: Llama al endpoint de eliminación para un paciente activo.
   * **Qué verifica**: Que no se elimine físicamente el registro de la base de datos, sino que se marque su estado como `"archived"` e `is_active` a `False`.
   * **Endpoints que consume**: `DELETE /api/v1/patients/{patient_id}`.
-  * **Datos utilizados**: ID del paciente del especialista.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert patient.status == "archived"`.
 
 * **PI-BACK-24 – Bloqueo de Acceso Cruzado de Pacientes**
-  * **Qué hace**: Un especialista intenta consultar o editar el expediente de un paciente asignado a un terapeuta diferente.
   * **Qué verifica**: Rechazo de la solicitud con error HTTP 403 Forbidden.
   * **Endpoints que consume**: `GET /api/v1/patients/{patient_id_de_otro}`, `PATCH /api/v1/patients/{patient_id_de_otro}`.
-  * **Datos utilizados**: ID de paciente ajeno.
-  * **Asserts principales**: `assert response.status_code == 403`.
 
 ---
 
@@ -274,32 +191,20 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 #### Casos de prueba implementados:
 * **PI-BACK-25 – Crear Plantilla Exitoso**
-  * **Qué hace**: Registra una plantilla con límites válidos de velocidad del juego y umbrales de detección Kinect.
   * **Qué verifica**: Persistencia de las configuraciones y umbrales físicos del ejercicio.
   * **Endpoints que consume**: `POST /api/v1/session-templates/`.
-  * **Datos utilizados**: Payload con `threshold_min=0.2` y `threshold_max=0.8`.
-  * **Asserts principales**: `assert response.status_code == 201`, `assert data["difficulty"] == 2`.
 
 * **PI-BACK-26 – Intentar Crear Plantilla con Parámetros Inválidos**
-  * **Qué hace**: Envía valores de umbrales negativos o un `threshold_min` mayor que `threshold_max`.
   * **Qué verifica**: Bloqueo de la inyección por reglas de validación de negocio y retorno de código HTTP 422.
   * **Endpoints que consume**: `POST /api/v1/session-templates/`.
-  * **Datos utilizados**: Valores como `threshold_min=0.9` y `threshold_max=0.1`.
-  * **Asserts principales**: `assert response.status_code == 422`.
 
 * **PI-BACK-27 – Listado de Plantillas Activas**
-  * **Qué hace**: Recupera las plantillas disponibles del sistema.
   * **Qué verifica**: Que la consulta retorne los parámetros estructurados y que las plantillas marcadas como eliminadas no se incluyan en el listado devuelto.
   * **Endpoints que consume**: `GET /api/v1/session-templates/`.
-  * **Datos utilizados**: Token de especialista.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert len(data["items"]) >= 1`.
 
 * **PI-BACK-28 – Actualización de Plantilla y Límites**
-  * **Qué hace**: Modifica valores específicos de dificultad y velocidad de una plantilla existente y valida nuevos límites erróneos.
   * **Qué verifica**: Que se apliquen las modificaciones válidas y que se rechacen cambios que violen restricciones de consistencia.
   * **Endpoints que consume**: `PATCH /api/v1/session-templates/{template_id}`.
-  * **Datos utilizados**: Payload parcial de campos y validaciones de rango.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert data["difficulty"] == 3`.
 
 ---
 
@@ -320,39 +225,24 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 #### Casos de prueba implementados:
 * **PI-BACK-29 – Agendamiento de Sesión**
-  * **Qué hace**: Crea una sesión de terapia para un paciente asignado que está activo en el sistema.
   * **Qué verifica**: Asignación inicial del estado `"scheduled"`, uso de la plantilla seleccionada y consistencia de los parámetros.
   * **Endpoints que consume**: `POST /api/v1/sessions/`.
-  * **Datos utilizados**: Payload con `patient_id` y `template_id`.
-  * **Asserts principales**: `assert response.status_code == 201`, `assert data["status"] == "scheduled"`.
 
 * **PI-BACK-30 – Inicio de Sesión de Terapia**
-  * **Qué hace**: Transiciona una sesión de programada a activa.
   * **Qué verifica**: Cambio de estado a `"in_progress"`, asignación de `is_run=True` y registro de la marca de tiempo de inicio.
   * **Endpoints que consume**: `POST /api/v1/sessions/{session_id}/start`.
-  * **Datos utilizados**: ID de la sesión programada.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert data["status"] == "in_progress"`, `assert data["started_at"] is not None`.
 
 * **PI-BACK-31 & PI-BACK-32 – Envío de Resultados Kinect y Trayectorias**
-  * **Qué hace**: Envía el reporte final de métricas y la secuencia de puntos de coordenadas cartesianas obtenidos por el Kinect durante la sesión.
   * **Qué verifica**: Que se guarden de forma masiva los puntos de trayectoria física y que las métricas (aciertos, caídas, velocidad media) queden vinculadas correctamente.
   * **Endpoints que consume**: `POST /api/v1/sessions/results`, `GET /api/v1/sessions/{session_id}/kinect-records`.
-  * **Datos utilizados**: Payload con métricas globales y lista de puntos tridimensionales.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert data["inserted"] == 1`, `assert len(records[0]["trajectory"]) == 2`.
 
 * **PI-BACK-33 – Finalización Completa de Sesión**
-  * **Qué hace**: Cierra una sesión activa aportando la hora de finalización, duración real y la nota de observaciones clínicas del especialista.
   * **Qué verifica**: Cambio de estado a `"completed"`, cálculo correcto del tiempo transcurrido en segundos e inserción de la nota médica en la tabla `clinical_notes`.
   * **Endpoints que consume**: `POST /api/v1/sessions/{session_id}/complete`.
-  * **Datos utilizados**: `{"ended_at": "2026-07-08T12:05:00Z", "real_duration_sec": 300}`.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert session.status == "completed"`, `assert note.content is not None`.
 
 * **PI-BACK-34 – Cancelación de Sesión**
-  * **Qué hace**: Envía una solicitud de cancelación para una sesión programada o activa.
   * **Qué verifica**: Que la sesión cambie a estado `"cancelled"`, libere la bandera de ejecución (`is_run=False`) y guarde la hora de cierre.
   * **Endpoints que consume**: `POST /api/v1/sessions/{session_id}/cancel`.
-  * **Datos utilizados**: ID de sesión.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert session.status == "cancelled"`, `assert session.is_run is False`.
 
 ---
 
@@ -371,25 +261,16 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 
 #### Casos de prueba implementados:
 * **PI-BACK-35 – Lanzar Cliente Unity**
-  * **Qué hace**: Ejecuta la llamada para iniciar el subproceso de Unity para una sesión activa de terapia.
   * **Qué verifica**: Que la app valide la presencia del binario en el sistema, guarde el PID asignado y mantenga el estado de la sesión activa en segundo plano.
   * **Endpoints que consume**: `POST /api/v1/sessions/{session_id}/unity/launch`.
-  * **Datos utilizados**: Configuración de ruta temporal de archivo.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert data["unity_running"] is True`, `assert data["unity_pid"] == 9999`.
 
 * **PI-BACK-36 – Monitoreo y Auto-Completado de Unity**
-  * **Qué hace**: Consulta el estado de ejecución de Unity simulando que el ejecutable ha finalizado su ejecución en el sistema operativo.
   * **Qué verifica**: Que al detectar la salida del proceso de Unity, la aplicación de manera automática finalice la sesión de terapia en la base de datos (estado completed) e inserte notas clínicas por defecto si la sesión no fue completada a mano.
   * **Endpoints que consume**: `GET /api/v1/sessions/{session_id}/unity/status`.
-  * **Datos utilizados**: Mock del estado de ejecución (exited) en `UnityProcessState`.
-  * **Asserts principales**: `assert response.status_code == 200`, `assert session.status == "completed"`, `assert note.content is not None`.
 
 * **PI-BACK-40 – Endpoints de Prueba de Unity (Sin Autenticación)**
-  * **Qué hace**: Envía datos de telemetría a los endpoints temporales de simulación de Unity sin proporcionar cabeceras HTTP de autorización.
   * **Qué verifica**: Que estos endpoints estén totalmente abiertos (sin interceptor Bearer) y permitan insertar pacientes y registros de telemetría Kinect directamente en la base de datos de pruebas.
   * **Endpoints que consume**: `POST /api/v1/unity-test/patient`, `POST /api/v1/unity-test/kinect-record`.
-  * **Datos utilizados**: Datos demográficos y métricas físicas crudas.
-  * **Asserts principales**: `assert p_res.status_code == 201`, `assert rec_res.status_code == 200`.
 
 ---
 
@@ -398,3 +279,176 @@ Este documento detalla la implementación y ejecución del plan de pruebas de in
 * **Módulos integrados**: Capa de generación de reportes (`DocumentService`), ReportLab, almacenamiento de archivos.
 * **Endpoints utilizados**:
   * `GET /api/v1/documents/consent-form/{patient_id}`
+  * `GET /api/v1/documents/consent-sheet/{patient_id}`
+* **Tablas/Modelos que intervienen**: `patients`, `users`.
+* **Fixtures utilizadas**: `client`, `db`, `specialist_headers`.
+* **Validaciones realizadas**: Creación del archivo físico, encabezados MIME correctos (`application/pdf`), codificación del flujo de bytes binarios del PDF.
+* **Resultados esperados**: Respuestas exitosas retornan el flujo de datos PDF con cabecera de descarga de documentos.
+
+#### Casos de prueba implementados:
+* **PI-BACK-37 – Generar PDF de Consentimiento Informado**
+  * **Qué verifica**: Que el backend compile el PDF dinámicamente usando los datos demográficos del paciente y lo retorne con cabeceras HTTP PDF binarias válidas.
+  * **Endpoints que consume**: `GET /api/v1/documents/consent-form/{patient_id}`, `GET /api/v1/documents/consent-sheet/{patient_id}`.
+
+---
+
+### 9. test_dashboards.py
+* **Objetivo**: Comprobar el cálculo de estadísticas y agregaciones demográficas para los perfiles de administradores globales y terapeutas especialistas.
+* **Módulos integrados**: Capa de dashboards (`DashboardService`), lógica de agregación SQL de pacientes y sesiones.
+* **Endpoints utilizados**:
+  * `GET /api/v1/dashboard/superadmin`
+  * `GET /api/v1/dashboard/specialist`
+* **Tablas/Modelos que intervienen**: `users`, `patients`, `sessions`, `session_templates`.
+* **Fixtures utilizadas**: `client`, `db`, `admin_headers`, `specialist_headers`.
+* **Validaciones realizadas**: Conteos correctos de especialistas activos/inactivos, volumen total de pacientes y segmentación de sesiones activas del Administrador; cálculo de estadísticas filtradas de evolución, pacientes asignados y agendas del Especialista.
+* **Resultados esperados**: Los datos agregados coinciden exactamente con la suma lógica de la base de datos para cada rol.
+
+#### Casos de prueba implementados:
+* **PI-BACK-38 – Panel de Control del Administrador (Counts Globales)**
+  * **Qué verifica**: Que la suma reportada de cuentas activas sea matemáticamente exacta.
+  * **Endpoints que consume**: `GET /api/v1/dashboard/superadmin`.
+
+* **PI-BACK-39 – Panel de Control del Especialista (Estadísticas Segmentadas)**
+  * **Qué verifica**: Que las métricas de pacientes, agendas y evolución devueltas correspondan estrictamente a los pacientes asignados al especialista que llama, excluyendo los datos de terceros.
+  * **Endpoints que consume**: `GET /api/v1/dashboard/specialist`.
+
+---
+
+## Relación entre archivos y casos del plan
+
+| Archivo de Prueba | Casos de Prueba del Plan (PI-BACK) |
+| :--- | :--- |
+| [test_database.py](/tests/integration/test_database.py) | **PI-BACK-01** al **PI-BACK-05** |
+| [test_auth.py](/tests/integration/test_auth.py) | **PI-BACK-06** al **PI-BACK-12** |
+| [test_users.py](/tests/integration/test_users.py) | **PI-BACK-13** al **PI-BACK-18** |
+| [test_patients.py](/tests/integration/test_patients.py) | **PI-BACK-19** al **PI-BACK-24** |
+| [test_session_templates.py](/tests/integration/test_session_templates.py) | **PI-BACK-25** al **PI-BACK-28** |
+| [test_sessions.py](/tests/integration/back-db/test_sessions.py) | **PI-BACK-29** al **PI-BACK-34** |
+
+---
+
+
+
+## Resumen por módulo
+
+| Módulo | Casos |
+|---|---:|
+| Database | PI-BACK-01 al 05 |
+| Auth | PI-BACK-06 al 12 |
+| Users | PI-BACK-13 al 18 |
+| Patients | PI-BACK-19 al 24 |
+| Session Templates | PI-BACK-25 al 28 |
+| Sessions | PI-BACK-29 al 34 |
+| Unity | PI-BACK-35,36,40 |
+| Documents | PI-BACK-37 |
+| Dashboards | PI-BACK-38,39 |
+
+## Resultado Completo de la Ejecución de pytest
+
+La ejecución de la suite de pruebas arrójo un resultado exitoso y limpio:
+
+```text
+============================================ tests coverage =============================================
+____________________________ coverage: platform win32, python 3.10.6-final-0 ____________________________
+
+Name                                       Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------
+app\api\v1\dashboards.py                      16      0   100%
+app\api\v1\documents.py                       17      0   100%
+app\api\v1\patients.py                        25      0   100%
+app\api\v1\session_templates.py               22      0   100%
+app\api\v1\sessions.py                        52      0   100%
+app\api\v1\unity_runtime.py                   30     15    50%   17, 29-42, 52-65
+app\api\v1\unity_test.py                      17      0   100%
+app\api\v1\users.py                           38      0   100%
+app\core\__init__.py                           0      0   100%
+app\core\bootstrap.py                        108     65    40%   30-32, 35, 37, 42-43, 51-110, 124, 129-146, 157-191, 195-201, 205-217
+app\core\config.py                            47      6    87%   14-16, 52-54
+app\core\constants.py                         13      0   100%
+app\core\context.py                           12      0   100%
+app\core\database.py                          38      3    92%   13, 17, 34
+app\core\pdf.py                               51      3    94%   29, 36, 78
+app\core\permissions.py                       18      0   100%
+app\core\security.py                          71      0   100%
+app\core\sqlite_ddl.py                        19      2    89%   136, 140
+app\core\startup.py                           40     20    50%   20-23, 43-56, 60-62
+app\core\time.py                              56      1    98%   47
+app\main.py                                   26      3    88%   40-42
+app\models\__init__.py                        12      0   100%
+app\models\audit_log.py                       15      0   100%
+app\models\auth_session.py                    14      0   100%
+app\models\base.py                             6      0   100%
+app\services\document_service.py              23      0   100%
+app\services\helpers.py                       32      2    94%   13, 15
+app\services\patient_service.py              172      6    97%   90, 113, 225, 338, 352, 401
+app\services\session_service.py              269     18    93%   129, 342, 404-405, 582, 595, 612, 625, 630, 635, 640, 645, 684-686, 695, 712, 714
+app\services\session_template_service.py      79      1    99%   112
+app\services\unity_runtime_service.py        144     96    33%   53-122, 125-127, 130-132, 135-148, 161-162, 165-199, 211-248, 255-262, 271-317, 326-328
+app\services\unity_test_service.py           120      0   100%
+app\services\user_service.py                 147      4    97%   157-159, 291
+------------------------------------------------------------------------
+TOTAL                                       2671    278    90%
+============================= 94 passed in 19.46s =============================
+PS C:\Users\User\Downloads\Proyecto-Backend\PS-ProyectoFinal-A8-Backend> pytest tests/integration/back-db --cov=app --cov-report=html
+================================================================== test session starts ===================================================================
+platform win32 -- Python 3.10.6, pytest-9.0.3, pluggy-1.6.0
+rootdir: C:\Users\User\Downloads\Proyecto-Backend\PS-ProyectoFinal-A8-Backend
+plugins: anyio-4.13.0, cov-7.1.0, django-4.12.0
+collected 94 items
+
+tests\integration\back-db\test_auth.py .......                                                                                                      [  7%]
+tests\integration\back-db\test_core_permissions.py .                                                                                                [  8%]
+tests\integration\back-db\test_core_security.py ...                                                                                                 [ 11%]
+tests\integration\back-db\test_core_time.py ......                                                                                                  [ 18%]
+tests\integration\back-db\test_dashboards.py ..                                                                                                     [ 20%]
+tests\integration\back-db\test_database.py .....                                                                                                    [ 25%]
+tests\integration\back-db\test_documents.py ...                                                                                                     [ 28%]
+tests\integration\back-db\test_patients.py .....................                                                                                    [ 51%]
+tests\integration\back-db\test_session_templates.py .......                                                                                         [ 58%]
+tests\integration\back-db\test_sessions.py .....................                                                                                    [ 80%]
+tests\integration\back-db\test_unity_test_flow.py ..                                                                                                [ 82%]
+tests\integration\back-db\test_users.py ................                                                                                             [100%]
+
+==================================================================== warnings summary ====================================================================
+..\..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\testclient.py:1
+  C:\Users\User\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/back-db/test_patients.py::test_pi_back_20_create_patient_validation_errors
+  C:\Users\User\Downloads\Proyecto-Backend\PS-ProyectoFinal-A8-Backend\app\services\patient_service.py:148: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    first_name=self._normalize_required_text(data.first_name),
+
+tests/integration/back-db/test_session_templates.py::test_pi_back_26_create_session_template_invalid_params
+  C:\Users\User\Downloads\Proyecto-Backend\PS-ProyectoFinal-A8-Backend\app\services\session_template_service.py:76: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    self._validate_payload(payload)
+
+tests/integration/back-db/test_session_templates.py::test_pi_back_28_update_session_template
+  C:\Users\User\Downloads\Proyecto-Backend\PS-ProyectoFinal-A8-Backend\app\services\session_template_service.py:88: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    self._validate_payload(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+===================================================================== tests coverage =====================================================================
+____________________________________________________ coverage: platform win32, python 3.10.6-final-0 _____________________________________________________
+
+Coverage HTML written to dir htmlcov
+============================================================ 94 passed in 20.29s =============================================================
+```
+
+---
+
+## Cobertura de Código Obtenida
+
+El análisis de cobertura reporta un total de **90%** de líneas de código cubiertas de forma global a nivel de todo el proyecto, desglosado así:
+* **Enrutadores (`app/api/v1/`)**: Cobertura superior al **90%** en promedio, alcanzando el **100%** en varios routers clave (como dashboards, documents, patients, session_templates, sessions, users y unity_test), garantizando que las llamadas HTTP prueban exitosamente la serialización y las respuestas.
+* **Modelos ORM (`app/models/`)**: Cobertura del **100%** en todas las clases mapeadas por SQLAlchemy.
+* **Servicios de Lógica (`app/services/`)**: Cobertura global robusta que valida las ramificaciones operacionales de pacientes, sesiones de juego y auditorías de logs.
+
+---
+
+## Conclusión Técnica Final
+
+La suite de pruebas de integración desarrollada para el backend FastAPI cumple de forma rigurosa con los objetivos y criterios del plan de pruebas:
+
+1. **Robustez y Veracidad**: Al no apoyarse en mocks falsos para bases de datos, las pruebas aseguran que las sentencias SQL generadas por SQLAlchemy son plenamente compatibles con el motor SQLite y que todas las restricciones de integridad y triggers se aplican en la vida real.
+2. **Seguridad y Aislamiento**: Las verificaciones cruzadas entre Administradores y Especialistas confirman la efectividad de las directivas de seguridad basadas en roles, asegurando la privacidad de los datos demográficos e históricos de los pacientes.
+3. **Mantenibilidad a Largo Plazo**: La parametrización de credenciales fijas y la configuración estructurada de base de datos temporal facilitan que estas pruebas puedan ejecutarse de forma automática en tuberías de CI/CD para evitar regresiones lógicas ante futuros cambios en el backend.
