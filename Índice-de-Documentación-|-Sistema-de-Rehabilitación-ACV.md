@@ -27,5 +27,6 @@
 - [[Informe de Pruebas de Integración: Backend / Unity]]
 - [[Plan de Pruebas de Sistema]]
 - [[Informe de Pruebas de Sistema]]
+- [[Informe de Pruebas de Sistema Automatizadas con Playwright]]
 - [[Plan de Pruebas de Aceptación]]
 - [[Informe de Pruebas de Aceptación]]
