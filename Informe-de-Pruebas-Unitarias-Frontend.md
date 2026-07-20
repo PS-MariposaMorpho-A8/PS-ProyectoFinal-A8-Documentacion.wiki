@@ -218,7 +218,9 @@ La cobertura es medida utilizando Vitest y su integración con V8 Coverage, gene
 <br>
 
 <p align="center">
-  <img width="800" height="400" src="https://github.com/user-attachments/assets/380cfd02-27bc-470a-b4c5-e850f137a237" />
+  
+<img width="800" height="400" alt="Captura de pantalla 2026-07-19 225544" src="https://github.com/user-attachments/assets/a987124b-a86d-4f41-85ee-91acce049c88" />
+
   <br>
   <b>Figura 2:</b> Cobertura de pruebas
 </p>
